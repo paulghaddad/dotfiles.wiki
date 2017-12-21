@@ -1,11 +1,11 @@
 # Commands
 
-* Swap panes: <prefix> {
-* Switch sessions using Choose Tree: bind-key <ctr> - t
-* Open new window: <ctr> - c: open new window (bind c new-window -c "#{pane_current_path}”)
-* Rename window: bind-key ,
-* Zoom into/out of pane: bind-key - z 
-* Break pane out into new window: bind-key - d
+* Swap panes: `<prefix> {`
+* Switch sessions using Choose Tree: `<prefix> <ctr> - t`
+* Open new window: `<ctr> c`
+* Rename window: `<prefix> ,`
+* Zoom into/out of pane: `<prefix> z`
+* Break pane out into new window: `<prefix> d`
 * Select text in copy mode: v to start selection
 * Yank text in copy mode: y to copy the highlighted/selected text
 
