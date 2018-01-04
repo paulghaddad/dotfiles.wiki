@@ -1,4 +1,6 @@
-# Plugin: Fuzzy Finder
+# Plugins
+
+## Fuzzy Finder
 * Open the highlighted file in a new tab: `<C-t>` 
 * Open the highlighted file in a new split: `<C-s>` 
 * Open the highlighted file in a new vertical split: `<C-v>` 
