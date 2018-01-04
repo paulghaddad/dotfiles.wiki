@@ -1,3 +1,9 @@
+# Plugin: Fuzzy Finder
+* Open the highlighted file in a new tab: `<C-t>` 
+* Open the highlighted file in a new split: `<C-s>` 
+* Open the highlighted file in a new vertical split: `<C-v>` 
+* Cycle through previous CtrlP searches (<C-n> goes forward): `<C-p>, <C-n>` 
+
 * Vim: =, == - reformat (reindent, break long lines, etc)
 * Vim: e -move forward to the (e)nd a word
 * Vim: ;  -repeat last f, t, F, or T command
@@ -48,10 +54,6 @@
 * Vim: <C-v> - Visual block mode with x, c, r, I (insert text before the block) or A (insert text after the block)
 * Vim: <space> - Leader key
 * Vim: <leader><leader> <c-^> - switch between last two files
-* Vim Fuzzy Finder: <C-t> Open the highlighted file in a new tab
-* Vim Fuzzy Finder: <C-s> Open the highlighted file in a new split
-* Vim Fuzzy Finder: <C-v> Open the highlighted file in a new vertical split
-* Vim Fuzzy Finder: <C-p>, <C-n> -  Cycle through previous CtrlP searches (<C-n> goes forward)
 * Vim Commentary: https://github.com/tpope/vim-commentary
 * Vim Repeat: https://github.com/tpope/vim-repeat
 * Vim Surround: https://github.com/tpope/vim-surround
