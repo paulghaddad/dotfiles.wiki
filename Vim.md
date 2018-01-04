@@ -4,6 +4,7 @@
 * Open the highlighted file in a new vertical split: `<C-v>` 
 * Cycle through previous CtrlP searches (<C-n> goes forward): `<C-p>, <C-n>` 
 
+# Others
 * Vim: =, == - reformat (reindent, break long lines, etc)
 * Vim: e -move forward to the (e)nd a word
 * Vim: ;  -repeat last f, t, F, or T command
