@@ -9,7 +9,7 @@ A short list of things to learn:
 
 ## Lists
 
-[Aliases](https://github.com/paulghaddad/dotfiles/wiki/Aliases)
-[Git](https://github.com/paulghaddad/dotfiles/wiki/Git)
-[Tmux](https://github.com/paulghaddad/dotfiles/wiki/Tmux)
-[Vim](https://github.com/paulghaddad/dotfiles/wiki/Vim)
+* [Aliases](https://github.com/paulghaddad/dotfiles/wiki/Aliases)
+* [Git](https://github.com/paulghaddad/dotfiles/wiki/Git)
+* [Tmux](https://github.com/paulghaddad/dotfiles/wiki/Tmux)
+* [Vim](https://github.com/paulghaddad/dotfiles/wiki/Vim)
