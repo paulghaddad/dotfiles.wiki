@@ -3,8 +3,22 @@
 ## Motions
 * Move forward to the (e)nd a word: `e`
 
+## Text Objects
+* "inner word"; "a word" (a word includes the space): `iw; aw`
+* "inner paragraph", "a paragraph" ("a" includes the newline): `ip; ap`
+* "inner parenthesis", "a parenthesis" (includes the parens): `i); a)` 
+* "inner single quote", "a single quote" (includes the quotes): `i’, a’` 
+* "inner double quote", "a double quote" (includes the quotes): `i”, a”`
+* "inner tag", "a tag" (includes the open and closing tag): `it, at`  
+* Operator for Swap case on a text object: `g~` 
+* Operator to make text object lowercase: `gu` 
+* Operator to make text object uppercase: `gU` 
+
 ## Views
 * Move (H)igh, (M)iddle, or (L)ow within the viewport: `H, M, L`
+* Center the current line within the window: `zz` 
+* Bring the current line to the top of the window: `zt` 
+* Bring the current line to the bottom of the window: `zb` 
 
 ## Windows
 * Open a new window above the current window: `:new [filename]`
@@ -63,12 +77,7 @@
 * Vim: de - Delete to the end of the current word
 * Vim: d2e - Delete to the end of next word
 * Vim: de) - Delete up until next closing parenthesis
-* Vim: iw; aw - "inner word", "a word" (a word includes the space)
-* Vim: ip; ap - "inner paragraph", "a paragraph" ("a" includes the newline)
-* Vim: i); a) - "inner parenthesis", "a parenthesis" (includes the parens)
-* Vim: i’, a’ - "inner single quote", "a single quote" (includes the quotes)
-* Vim: i”, a” - "inner double quote", "a double quote" (includes the quotes)
-* Vim: it, at -  "inner tag", "a tag" (includes the open and closing tag)
+
 * Vim: dot command
 * Vim: A - append
 * Vim: p (put operator)
@@ -76,9 +85,7 @@
 * Vim: o - Add new line under the line you are currently on and enter insert mode
 
 
-* Vim: zz - Center the current line within the window
-* Vim: zt - Bring the current line to the top of the window
-* Vim: zb - Bring the current line to the bottom of the window
+
 * Vim: Absolute line numbers: d25G (delete to line 25)
 * Vim: <C-w> = - Equalize the width and height of all windows
 * Vim: <C-w> <C-]> - Split go to into horizontal split
@@ -106,9 +113,7 @@
 * Vim <leader> - :  Zoom a Vim pane
 * Vim <leader> = : Unzoom and equalize Vim panes
 * Vim: u - undo command; the granularity of this command is dependent on exiting insert mode; an “undo chunk” consists of entering insert mode and then exiting.
-* Vim: g~ Operator for Swap case on a text object
-* Vim: gu: Operator to make text object lowercase
-* Vim: gU: Operator to make text object uppercase
+
 * Vim: Suspend vim with ctrl-z; go back by typing fg
 * Vim: Mapping: :map ,t :w\|:!ruby test_spec.rb<cr>
 
