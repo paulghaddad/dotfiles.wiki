@@ -21,6 +21,9 @@
 
 # Plugins
 
+## [Exuberant Ctags](http://ctags.sourceforge.net/)
+* Re-index: `<leader>ct`
+
 ## [Vim RSpec](https://github.com/thoughtbot/vim-rspec)
 * Run all specs: `map <Leader>a`
 * Run current spec file: `map <Leader>t`
