@@ -3,7 +3,7 @@
 ## Motions
 * Move forward to the (e)nd a word: `e`
 
-# Views
+## Views
 * Move (H)igh, (M)iddle, or (L)ow within the viewport: `H, M, L`
 
 ## Windows
