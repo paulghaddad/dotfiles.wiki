@@ -15,6 +15,15 @@
 
 ## Motions
 * Move forward to the (e)nd a word: `e`
+* Vim: N - repeat last search in opposite direction
+* Vim: C-u, C-d - move (u)p or (d)own
+* Vim: dj - Delete down a line (current and one below)
+* Vim: d/world - Delete up until the first search match for "world"
+* Vim: de - Delete to the end of the current word
+* Vim: d2e - Delete to the end of next word
+* Vim: de) - Delete up until next closing parenthesis
+* Vim: ;  -repeat last f, t, F, or T command
+* Vim: , -repeat last f, t, F, or T command, but in opposite direction
 
 ## Text Objects
 * "inner word"; "a word" (a word includes the space): `iw; aw`
@@ -73,17 +82,6 @@
 * Cycle through previous CtrlP searches (<C-n> goes forward): `<C-p>, <C-n>` 
 
 # Others
-
-
-* Vim: ;  -repeat last f, t, F, or T command
-* Vim: , -repeat last f, t, F, or T command, but in opposite direction
-* Vim: N - repeat last search in opposite direction
-* Vim: C-u, C-d - move (u)p or (d)own
-* Vim: dj - Delete down a line (current and one below)
-* Vim: d/world - Delete up until the first search match for "world"
-* Vim: de - Delete to the end of the current word
-* Vim: d2e - Delete to the end of next word
-* Vim: de) - Delete up until next closing parenthesis
 
 * Vim: Absolute line numbers: d25G (delete to line 25)
 * Vim: <C-w> = - Equalize the width and height of all windows
