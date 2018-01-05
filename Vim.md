@@ -22,10 +22,10 @@
 # Plugins
 
 ## [Vim RSpec](https://github.com/thoughtbot/vim-rspec)
-* Vim Spec: map <Leader>s :call RunNearestSpec()<CR>
-* Vim Spec: map <Leader>a :call RunAllSpecs()<CR>d
-* Vim Spec: map <Leader>t :call RunCurrentSpecFile()<CR>
-* Vim Spec: map <Leader>l :call RunLastSpec()<CR>
+* Run all specs: `map <Leader>a`
+* Run current spec file: `map <Leader>t`
+* Run nearest spec: `map <Leader>s`
+* Run last spec: `map <Leader>l`
 
 ## Fuzzy Finder
 * Open the highlighted file in a new tab: `<C-t>` 
