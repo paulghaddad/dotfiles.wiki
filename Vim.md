@@ -1,5 +1,16 @@
 # Native Vim
 
+## Commands
+* Change command; change an entire line: `c and cc`
+* Yank (copy) command; copy an entire line: `y and yy`
+* Delete command; delete an entire line: `d and dd`
+* Reformat (reindent, break long lines, etc): `=, ==`
+* Repeat the last command: `.`
+* Append: `A`
+* Put: `p` 
+* Replace: `r` 
+* Add new line under the line you are currently on and enter insert mode: `o` 
+
 ## Motions
 * Move forward to the (e)nd a word: `e`
 
@@ -60,16 +71,13 @@
 * Cycle through previous CtrlP searches (<C-n> goes forward): `<C-p>, <C-n>` 
 
 # Others
-* Vim: =, == - reformat (reindent, break long lines, etc)
+
 
 * Vim: ;  -repeat last f, t, F, or T command
 * Vim: , -repeat last f, t, F, or T command, but in opposite direction
-
 * Vim: N - repeat last search in opposite direction
-* Vim: d and dd - Delete command; delete an entire line
 * Vim: C-u, C-d - move (u)p or (d)own
-* Vim: c and cc - Change command; change an entire line
-* Vim: y and yy - yank (copy) command; copy an entire line
+
 * Vim: v - visually select
 * Vim: >>, << - indent, dedent
 * Vim: dj - Delete down a line (current and one below)
@@ -77,14 +85,6 @@
 * Vim: de - Delete to the end of the current word
 * Vim: d2e - Delete to the end of next word
 * Vim: de) - Delete up until next closing parenthesis
-
-* Vim: dot command
-* Vim: A - append
-* Vim: p (put operator)
-* Vim: r (replace operator)
-* Vim: o - Add new line under the line you are currently on and enter insert mode
-
-
 
 * Vim: Absolute line numbers: d25G (delete to line 25)
 * Vim: <C-w> = - Equalize the width and height of all windows
