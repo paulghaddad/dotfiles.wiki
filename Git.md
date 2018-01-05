@@ -1,6 +1,4 @@
 # Aliases
-* Make a directory and change into it: `mcd`
-* `g`: With no arguments is git status and with arguments acts like git.
 * Add with Patch: `git ap = add --patch`
 * Force push with lease: `git pf = push --force-with-lease`
 
