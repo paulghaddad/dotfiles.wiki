@@ -19,6 +19,9 @@
 * Go directly to a  tab: `2gt; 3gt, etc.`
 * Move tabs (will move the current tab after the first tab; use 0 to move it to the front): `:tabm 1` 
 
+## Grep/Ag
+* Grep word under cursor: `K`
+
 # Plugins
 
 ## [Exuberant Ctags](http://ctags.sourceforge.net/)
@@ -102,7 +105,6 @@
 * Vim: gU: Operator to make text object uppercase
 * Vim: Suspend vim with ctrl-z; go back by typing fg
 * Vim: Mapping: :map ,t :w\|:!ruby test_spec.rb<cr>
-* Vim: K to grep word under cursor
-* Vim: Use ag instead of grep in Vim
+
 * Vim/Unix: Correct typing in Insert mode: C-h (backspace); C-w (delete backward one word); C-u (delete to beginning of line)
 * Vim:  Execute one command, return to Insert mode: CTRL-O (useful with zz)
