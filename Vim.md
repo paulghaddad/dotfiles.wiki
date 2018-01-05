@@ -1,5 +1,11 @@
 # Native Vim
 
+## Motions
+* Move forward to the (e)nd a word: `e`
+
+# Views
+* Move (H)igh, (M)iddle, or (L)ow within the viewport: `H, M, L`
+
 ## Windows
 * Open a new window above the current window: `:new [filename]`
 * Open a new window beside the current window: `:vnew [filename]`
@@ -41,10 +47,10 @@
 
 # Others
 * Vim: =, == - reformat (reindent, break long lines, etc)
-* Vim: e -move forward to the (e)nd a word
+
 * Vim: ;  -repeat last f, t, F, or T command
 * Vim: , -repeat last f, t, F, or T command, but in opposite direction
-* Vim: H, M, L -move (H)igh, (M)iddle, or (L)ow within the viewport
+
 * Vim: N - repeat last search in opposite direction
 * Vim: d and dd - Delete command; delete an entire line
 * Vim: C-u, C-d - move (u)p or (d)own
