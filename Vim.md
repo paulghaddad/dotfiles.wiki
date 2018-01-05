@@ -1,3 +1,9 @@
+# Native Vim
+
+## Tabs
+* Open a new tab: `tabnew or :tabe`
+* Edit the file with the provided name in a new tab: `tabedit <filename>`
+
 # Plugins
 
 ## Fuzzy Finder
@@ -43,8 +49,7 @@
 * Vim: <C-w>H,J,K,L - Move the current window in the given direction (<C-w>J moves it down)
 * Vim: [count]<C-w>- or + - Decrease/Increase the height of the current window by count
 * Vim: [count]<C-w>< or > - Decrease/Increase the width of the current window by count
-* Vim: :tabnew or :tabe -  Open a new tab
-* Vim: :tabedit <filename> - Edit the file with the provided name in a new tab
+
 * Vim: gt - Go to next tab (wraps around to beginning)
 * Vim: gT - Go to previous tab (wraps around to end)
 * Vim: zz - Center the current line within the window
