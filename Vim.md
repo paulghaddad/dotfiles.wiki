@@ -27,7 +27,7 @@
 * Run nearest spec: `map <Leader>s`
 * Run last spec: `map <Leader>l`
 
-## Fuzzy Finder
+## [CtlP](https://github.com/ctrlpvim/ctrlp.vim)
 * Open the highlighted file in a new tab: `<C-t>` 
 * Open the highlighted file in a new split: `<C-s>` 
 * Open the highlighted file in a new vertical split: `<C-v>` 
