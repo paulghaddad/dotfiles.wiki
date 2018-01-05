@@ -9,7 +9,9 @@
 * Append: `A`
 * Put: `p` 
 * Replace: `r` 
-* Add new line under the line you are currently on and enter insert mode: `o` 
+* Add new line under the line you are currently on and enter insert mode: `o`
+* Visually select: `v` 
+* Indent, Dedent: `>>, <<`
 
 ## Motions
 * Move forward to the (e)nd a word: `e`
@@ -77,9 +79,6 @@
 * Vim: , -repeat last f, t, F, or T command, but in opposite direction
 * Vim: N - repeat last search in opposite direction
 * Vim: C-u, C-d - move (u)p or (d)own
-
-* Vim: v - visually select
-* Vim: >>, << - indent, dedent
 * Vim: dj - Delete down a line (current and one below)
 * Vim: d/world - Delete up until the first search match for "world"
 * Vim: de - Delete to the end of the current word
