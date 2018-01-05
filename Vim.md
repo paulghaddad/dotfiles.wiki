@@ -21,6 +21,12 @@
 
 # Plugins
 
+## [Vim RSpec](https://github.com/thoughtbot/vim-rspec)
+* Vim Spec: map <Leader>s :call RunNearestSpec()<CR>
+* Vim Spec: map <Leader>a :call RunAllSpecs()<CR>d
+* Vim Spec: map <Leader>t :call RunCurrentSpecFile()<CR>
+* Vim Spec: map <Leader>l :call RunLastSpec()<CR>
+
 ## Fuzzy Finder
 * Open the highlighted file in a new tab: `<C-t>` 
 * Open the highlighted file in a new split: `<C-s>` 
@@ -71,14 +77,12 @@
 * Vim Commentary: https://github.com/tpope/vim-commentary
 * Vim Repeat: https://github.com/tpope/vim-repeat
 * Vim Surround: https://github.com/tpope/vim-surround
-* Vim Spec: map <Leader>s :call RunNearestSpec()<CR>
+
 * Vim: jk or kj - rapidly exit insert model
 * Vim: <leader>nh - toggle off search highlighting
 * Vim: <leader>vr - open vimrc
 * Vim: <leader>so - reload vimrc
-* Vim Spec: map <Leader>a :call RunAllSpecs()<CR>d
-* Vim Spec: map <Leader>t :call RunCurrentSpecFile()<CR>
-* Vim Spec: map <Leader>l :call RunLastSpec()<CR>
+
 * Vim C - equivalent to c$ (Change to EOL)
 * Vim S - equivalent to ^c (Substitute Line)
 * Vim I - equivalent to ^i (Insert at BOL)
