@@ -1,8 +1,23 @@
 # Native Vim
 
+## Windows
+* Open a new window above the current window: `:new [filename]`
+* Open a new window beside the current window: `:vnew [filename]`
+* Edit the specified file in new window above the current window: `:split <filename>`
+* Edit the specified file in new window beside the current window: `:vsplit <filename>` 
+* Navigate to the window in the given direction (<C-w>j navigates down): `<C-w>h,j,k,l`
+* Move the current window in the given direction (<C-w>J moves it down): `<C-w>H,J,K,L`
+* Decrease/Increase the height of the current window by count: `[count]<C-w>- or +`
+* Decrease/Increase the width of the current window by count: `[count]<C-w>< or >`
+
 ## Tabs
-* Open a new tab: `tabnew or :tabe`
-* Edit the file with the provided name in a new tab: `tabedit <filename>`
+* Open a new tab: `:tabnew or :tabe`
+* Edit the file with the provided name in a new tab: `:tabedit <filename>`
+* Go to next tab (wraps around to beginning): `gt` 
+* Go to previous tab (wraps around to end): `gT`
+* Break the current window out to a new tab: `<C-w>T`
+* Go directly to a  tab: `2gt; 3gt, etc.`
+* Move tabs (will move the current tab after the first tab; use 0 to move it to the front): `:tabm 1` 
 
 # Plugins
 
@@ -41,24 +56,15 @@
 * Vim: p (put operator)
 * Vim: r (replace operator)
 * Vim: o - Add new line under the line you are currently on and enter insert mode
-* Vim: :new [filename] - Open a new window above the current window
-* Vim: :vnew [filename] - Open a new window beside the current window
-* Vim: :split <filename> - Edit the specified file in new window above the current window
-* Vim: :vsplit <filename> - Edit the specified file in new window beside the current window
-* Vim: <C-w>h,j,k,l - Navigate to the window in the given direction (<C-w>j navigates down)
-* Vim: <C-w>H,J,K,L - Move the current window in the given direction (<C-w>J moves it down)
-* Vim: [count]<C-w>- or + - Decrease/Increase the height of the current window by count
-* Vim: [count]<C-w>< or > - Decrease/Increase the width of the current window by count
 
-* Vim: gt - Go to next tab (wraps around to beginning)
-* Vim: gT - Go to previous tab (wraps around to end)
+
 * Vim: zz - Center the current line within the window
 * Vim: zt - Bring the current line to the top of the window
 * Vim: zb - Bring the current line to the bottom of the window
 * Vim: Absolute line numbers: d25G (delete to line 25)
 * Vim: <C-w> = - Equalize the width and height of all windows
 * Vim: <C-w> <C-]> - Split go to into horizontal split
-* Vim: <C-w>T - Break the current window out to a new tab
+
 * Vim: <C-v> - Visual block mode with x, c, r, I (insert text before the block) or A (insert text after the block)
 * Vim: <space> - Leader key
 * Vim: <leader><leader> <c-^> - switch between last two files
