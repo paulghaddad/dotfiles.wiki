@@ -2,6 +2,10 @@
 
 ## Packages
 
+For the sake if this demo, I'm starting out with a fresh installation of Vim 8 and no plugins.
+
+If we inspect the `runtimepath` we'll see that it includes the default directories for configuring Vim, but it does not reference any plugins.
+
 ## Minpac
 
 ## Meet Neovim
