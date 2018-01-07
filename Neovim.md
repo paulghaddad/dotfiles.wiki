@@ -2,7 +2,7 @@
 
 [Packages](https://github.com/paulghaddad/dotfiles/wiki/Neovim#packages)
 
-
+## Packages
 
 For the sake if this demo, I'm starting out with a fresh installation of Vim 8 and no plugins.
 
@@ -151,7 +151,6 @@ Before version 8 came out, Vim's built-in support for installing `plugins` was l
 
 If you're currently using a package manager such as `vim-plug` or `Vundle`, check out the next video on `minpac` for a modern alternative.
 
-## Packages
 ## Minpac
 
 ## Meet Neovim
