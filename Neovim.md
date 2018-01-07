@@ -1,8 +1,8 @@
 # Sections
 
-[Packages](https://github.com/paulghaddad/dotfiles/wiki/Neovim#Packages)
+[Packages](https://github.com/paulghaddad/dotfiles/wiki/Neovim#packages)
 
-## Packages
+[Packages](#packages)
 
 For the sake if this demo, I'm starting out with a fresh installation of Vim 8 and no plugins.
 
