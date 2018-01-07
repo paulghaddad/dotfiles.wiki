@@ -2,7 +2,7 @@
 
 [Packages](https://github.com/paulghaddad/dotfiles/wiki/Neovim#packages)
 
-[Packages](#packages)
+
 
 For the sake if this demo, I'm starting out with a fresh installation of Vim 8 and no plugins.
 
@@ -133,7 +133,7 @@ It includes the plugins from our `start` subdirectory, but not `scriptease`. And
 :Scriptnames
 E492: Not an editor command: Scriptnames
 ```
-
+[Packages](#packages)
 We can activate this optional plugin using the :packadd command: `:packadd vim-scriptease`
 
 Now `scriptease` appears in our runtimepath:
