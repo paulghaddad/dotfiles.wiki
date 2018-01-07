@@ -2,7 +2,7 @@
 
 
 
-[Packages](## Packages)
+[Packages](https://github.com/paulghaddad/dotfiles/wiki/Neovim#Packages)
 
 For the sake if this demo, I'm starting out with a fresh installation of Vim 8 and no plugins.
 
