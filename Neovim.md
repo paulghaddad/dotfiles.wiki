@@ -133,7 +133,7 @@ It includes the plugins from our `start` subdirectory, but not `scriptease`. And
 :Scriptnames
 E492: Not an editor command: Scriptnames
 ```
-[Packages](#packages)
+
 We can activate this optional plugin using the :packadd command: `:packadd vim-scriptease`
 
 Now `scriptease` appears in our runtimepath:
@@ -151,6 +151,7 @@ Before version 8 came out, Vim's built-in support for installing `plugins` was l
 
 If you're currently using a package manager such as `vim-plug` or `Vundle`, check out the next video on `minpac` for a modern alternative.
 
+## Packages
 ## Minpac
 
 ## Meet Neovim
