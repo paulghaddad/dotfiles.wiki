@@ -6,6 +6,9 @@ For the sake if this demo, I'm starting out with a fresh installation of Vim 8 a
 
 If we inspect the `runtimepath` we'll see that it includes the default directories for configuring Vim, but it does not reference any plugins.
 
+`:set rtp?`
+`runtimepath=~/.vim,/usr/local/share/vim/vimfiles,/usr/local/share/vim/vim80,/usr/local/share/vim/vimfiles/after,~/.vim/after`
+
 ## Minpac
 
 ## Meet Neovim
