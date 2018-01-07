@@ -1,7 +1,7 @@
 # Sections
 
-[Packages](https://github.com/paulghaddad/dotfiles/wiki/Neovim#packages)
-[minpac](https://github.com/paulghaddad/dotfiles/wiki/Neovim#minpac)
+* [Packages](https://github.com/paulghaddad/dotfiles/wiki/Neovim#packages)
+* [minpac](https://github.com/paulghaddad/dotfiles/wiki/Neovim#minpac)
 
 ## Packages
 
