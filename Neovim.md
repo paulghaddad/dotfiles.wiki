@@ -1,4 +1,4 @@
-Packages
+> Packages
 Minpac
 Meet Neovim
 :checkhealth
@@ -8,3 +8,4 @@ Creating mappings for terminal
 Pasting into a terminal buffer
 Sending commands to a terminal buffer
 Neovim-remote as preferred editor
+
