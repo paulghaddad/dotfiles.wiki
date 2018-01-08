@@ -17,6 +17,7 @@
 * Insert at BOL (equivalent to ^i ): `I`
 * Append after current cursor position (this is a big one so I don’t need to use i and than space over): `a`
 * Delete character and entere insert mode; this help in swapping text out and making it repeatable, so you can use the `.` command: `s`
+* Correct typing in Insert mode::  `C-h` (backspace); `C-w` (delete backward one word); `C-u` (delete to beginning of line)
 
 ## Motions
 * Move forward to the (e)nd a word: `e`
@@ -115,5 +116,4 @@
 * Vim: Suspend vim with ctrl-z; go back by typing fg
 * Vim: Mapping: :map ,t :w\|:!ruby test_spec.rb<cr>
 
-* Vim/Unix: Correct typing in Insert mode: C-h (backspace); C-w (delete backward one word); C-u (delete to beginning of line)
-* Vim:  Execute one command, return to Insert mode: CTRL-O (useful with zz)
+
