@@ -79,6 +79,10 @@
 * Search file for word under cursor: `*`
 * Cycle through search results: `n`
 
+## Substitutions
+* Substitution: `:%s/content/copy/g`
+* Repeat a substitution command: `&`
+
 ## Mapping
 * Example: `:map ,t :w\|:!python3 test_file.py<cr>`
 
@@ -120,9 +124,7 @@
 * [Vim Repeat](https://github.com/tpope/vim-repeat)
 * [Vim Surround](https://github.com/tpope/vim-surround)
 
-* Vim: Absolute line numbers: d25G (delete to line 25)
-* Vim :%s/content/copy/g : Substitution
-* Vim & - repeat a substitution command (:s/target/replacement)
+
 
 
 
