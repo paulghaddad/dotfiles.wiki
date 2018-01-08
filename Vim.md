@@ -75,6 +75,9 @@
 ## Mapping
 * Example: `:map ,t :w\|:!python3 test_file.py<cr>`
 
+## Interacting with the Shell
+* Suspend vim:  `ctrl-z` (go back by typing `fg`)
+
 ## Vimrc
 * Open vimrc: `<leader>vr`
 * Reload vimrc: `<leader>so`
@@ -121,7 +124,7 @@
 
 * Vim: u - undo command; the granularity of this command is dependent on exiting insert mode; an “undo chunk” consists of entering insert mode and then exiting.
 
-* Vim: Suspend vim with ctrl-z; go back by typing fg
+
 
 
 
