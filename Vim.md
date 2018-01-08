@@ -79,6 +79,11 @@
 * Open vimrc: `<leader>vr`
 * Reload vimrc: `<leader>so`
 
+## Leaders
+* Zoom a Vim pane: `<leader> -`
+* Unzoom and equalize Vim panes: `<leader> =`
+* Toggle off search highlighting: `<leader>nh`
+
 # Plugins
 
 ## [Exuberant Ctags](http://ctags.sourceforge.net/)
@@ -109,12 +114,11 @@
 * Vim: <leader><leader> <c-^> - switch between last two files
 
 * Vim: jk or kj - rapidly exit insert model
-* Vim: <leader>nh - toggle off search highlighting
+
 * Vim :%s/content/copy/g : Substitution
 * Vim & - repeat a substitution command (:s/target/replacement)
 * Vim: Place cursor under word to find and press *: searches file for that word; you can then press n to cycle through.
-* Vim <leader> - :  Zoom a Vim pane
-* Vim <leader> = : Unzoom and equalize Vim panes
+
 * Vim: u - undo command; the granularity of this command is dependent on exiting insert mode; an “undo chunk” consists of entering insert mode and then exiting.
 
 * Vim: Suspend vim with ctrl-z; go back by typing fg
