@@ -74,8 +74,10 @@
 * Go directly to a  tab: `2gt; 3gt, etc.`
 * Move tabs (will move the current tab after the first tab; use 0 to move it to the front): `:tabm 1` 
 
-## Grep/Ag
+## Searching
 * Grep word under cursor: `K`
+* Search file for word under cursor: `*`
+* Cycle through search results: `n`
 
 ## Mapping
 * Example: `:map ,t :w\|:!python3 test_file.py<cr>`
@@ -121,7 +123,7 @@
 * Vim: Absolute line numbers: d25G (delete to line 25)
 * Vim :%s/content/copy/g : Substitution
 * Vim & - repeat a substitution command (:s/target/replacement)
-* Vim: Place cursor under word to find and press *: searches file for that word; you can then press n to cycle through.
+
 
 
 
