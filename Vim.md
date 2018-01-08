@@ -16,7 +16,7 @@
 * Substitute Line (equivalent to ^c): `S`
 * Insert at BOL (equivalent to ^i ): `I`
 * Append after current cursor position (this is a big one so I don’t need to use i and than space over): `a`
-* Delete character and entere insert mode; this help in swapping text out and making it repeatable, so you can use the . command: `s`
+* Delete character and entere insert mode; this help in swapping text out and making it repeatable, so you can use the `.` command: `s`
 
 ## Motions
 * Move forward to the (e)nd a word: `e`
