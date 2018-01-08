@@ -57,6 +57,8 @@
 * Move the current window in the given direction (<C-w>J moves it down): `<C-w>H,J,K,L`
 * Decrease/Increase the height of the current window by count: `[count]<C-w>- or +`
 * Decrease/Increase the width of the current window by count: `[count]<C-w>< or >`
+* Equalize the width and height of all windows: `<C-w> =`
+* Split go to into horizontal split: `<C-w> <C-]>`
 
 ## Tabs
 * Open a new tab: `:tabnew or :tabe`
@@ -100,8 +102,7 @@
 * [Vim Surround](https://github.com/tpope/vim-surround)
 
 * Vim: Absolute line numbers: d25G (delete to line 25)
-* Vim: <C-w> = - Equalize the width and height of all windows
-* Vim: <C-w> <C-]> - Split go to into horizontal split
+
 
 * Vim: <C-v> - Visual block mode with x, c, r, I (insert text before the block) or A (insert text after the block)
 * Vim: <space> - Leader key
