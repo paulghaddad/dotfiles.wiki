@@ -70,6 +70,9 @@
 ## Grep/Ag
 * Grep word under cursor: `K`
 
+## Mapping
+* Example: `:map ,t :w\|:!python3 test_file.py<cr>`
+
 ## Vimrc
 * Open vimrc: `<leader>vr`
 * Reload vimrc: `<leader>so`
@@ -114,6 +117,6 @@
 * Vim: u - undo command; the granularity of this command is dependent on exiting insert mode; an “undo chunk” consists of entering insert mode and then exiting.
 
 * Vim: Suspend vim with ctrl-z; go back by typing fg
-* Vim: Mapping: :map ,t :w\|:!ruby test_spec.rb<cr>
+
 
 
