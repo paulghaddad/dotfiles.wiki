@@ -18,6 +18,7 @@
 * Append after current cursor position (this is a big one so I don’t need to use i and than space over): `a`
 * Delete character and entere insert mode; this help in swapping text out and making it repeatable, so you can use the `.` command: `s`
 * Correct typing in Insert mode::  `C-h` (backspace); `C-w` (delete backward one word); `C-u` (delete to beginning of line)
+* Undo: `u` (the granularity of this command is dependent on exiting insert mode; an “undo chunk” consists of entering insert mode and then exiting)
 
 ## Motions
 * Move forward to the (e)nd a word: `e`
@@ -41,6 +42,10 @@
 * Operator for Swap case on a text object: `g~` 
 * Operator to make text object lowercase: `gu` 
 * Operator to make text object uppercase: `gU` 
+
+## Visual Block Mode
+* Enter visual block mode: `<C-v>`
+* Visual block mode with `x`, `c`, `r`, `I` (insert text before the block) or `A` (insert text after the block)
 
 ## Views
 * Move (H)igh, (M)iddle, or (L)ow within the viewport: `H, M, L`
@@ -76,16 +81,20 @@
 * Example: `:map ,t :w\|:!python3 test_file.py<cr>`
 
 ## Interacting with the Shell
-* Suspend vim:  `ctrl-z` (go back by typing `fg`)
+* Suspend Vim:  `ctrl-z` (go back by typing `fg`)
 
 ## Vimrc
 * Open vimrc: `<leader>vr`
 * Reload vimrc: `<leader>so`
 
 ## Leaders
+* Leader key: <space>
 * Zoom a Vim pane: `<leader> -`
 * Unzoom and equalize Vim panes: `<leader> =`
 * Toggle off search highlighting: `<leader>nh`
+* Switch between last two files: `<leader><leader>`
+
+* Vim: jk or kj - rapidly exit insert mode
 
 # Plugins
 
@@ -110,19 +119,11 @@
 * [Vim Surround](https://github.com/tpope/vim-surround)
 
 * Vim: Absolute line numbers: d25G (delete to line 25)
-
-
-* Vim: <C-v> - Visual block mode with x, c, r, I (insert text before the block) or A (insert text after the block)
-* Vim: <space> - Leader key
-* Vim: <leader><leader> <c-^> - switch between last two files
-
-* Vim: jk or kj - rapidly exit insert model
-
 * Vim :%s/content/copy/g : Substitution
 * Vim & - repeat a substitution command (:s/target/replacement)
 * Vim: Place cursor under word to find and press *: searches file for that word; you can then press n to cycle through.
 
-* Vim: u - undo command; the granularity of this command is dependent on exiting insert mode; an “undo chunk” consists of entering insert mode and then exiting.
+
 
 
 
