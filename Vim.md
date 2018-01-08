@@ -91,6 +91,9 @@
 * Cycle through previous CtrlP searches (<C-n> goes forward): `<C-p>, <C-n>` 
 
 # Others
+* [Vim Commentary](https://github.com/tpope/vim-commentary)
+* [Vim Repeat](https://github.com/tpope/vim-repeat)
+* [Vim Surround](https://github.com/tpope/vim-surround)
 
 * Vim: Absolute line numbers: d25G (delete to line 25)
 * Vim: <C-w> = - Equalize the width and height of all windows
@@ -99,9 +102,7 @@
 * Vim: <C-v> - Visual block mode with x, c, r, I (insert text before the block) or A (insert text after the block)
 * Vim: <space> - Leader key
 * Vim: <leader><leader> <c-^> - switch between last two files
-* Vim Commentary: https://github.com/tpope/vim-commentary
-* Vim Repeat: https://github.com/tpope/vim-repeat
-* Vim Surround: https://github.com/tpope/vim-surround
+
 * Vim: jk or kj - rapidly exit insert model
 * Vim: <leader>nh - toggle off search highlighting
 * Vim :%s/content/copy/g : Substitution
