@@ -69,6 +69,10 @@
 ## Grep/Ag
 * Grep word under cursor: `K`
 
+## Vimrc
+* Open vimrc: `<leader>vr`
+* Reload vimrc: `<leader>so`
+
 # Plugins
 
 ## [Exuberant Ctags](http://ctags.sourceforge.net/)
@@ -98,13 +102,8 @@
 * Vim Commentary: https://github.com/tpope/vim-commentary
 * Vim Repeat: https://github.com/tpope/vim-repeat
 * Vim Surround: https://github.com/tpope/vim-surround
-
 * Vim: jk or kj - rapidly exit insert model
 * Vim: <leader>nh - toggle off search highlighting
-* Vim: <leader>vr - open vimrc
-* Vim: <leader>so - reload vimrc
-
-
 * Vim :%s/content/copy/g : Substitution
 * Vim & - repeat a substitution command (:s/target/replacement)
 * Vim: Place cursor under word to find and press *: searches file for that word; you can then press n to cycle through.
