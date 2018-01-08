@@ -12,6 +12,11 @@
 * Add new line under the line you are currently on and enter insert mode: `o`
 * Visually select: `v` 
 * Indent, Dedent: `>>, <<`
+* Change to EOL (equivalent to c$): `C`
+* Substitute Line (equivalent to ^c): `S`
+* Insert at BOL (equivalent to ^i ): `I`
+* Append after current cursor position (this is a big one so I don’t need to use i and than space over): `a`
+* Delete character and entere insert mode; this help in swapping text out and making it repeatable, so you can use the . command: `s`
 
 ## Motions
 * Move forward to the (e)nd a word: `e`
@@ -99,11 +104,7 @@
 * Vim: <leader>vr - open vimrc
 * Vim: <leader>so - reload vimrc
 
-* Vim C - equivalent to c$ (Change to EOL)
-* Vim S - equivalent to ^c (Substitute Line)
-* Vim I - equivalent to ^i (Insert at BOL)
-* Vim a - append after current cursor position (this is a big one so I don’t need to use i and than space over)
-* Vim s - deletes character and enters insert mode; this help in swapping text out and making it repeatable, so you can use the . command
+
 * Vim :%s/content/copy/g : Substitution
 * Vim & - repeat a substitution command (:s/target/replacement)
 * Vim: Place cursor under word to find and press *: searches file for that word; you can then press n to cycle through.
