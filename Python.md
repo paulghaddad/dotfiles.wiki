@@ -110,6 +110,8 @@ try:
     raise MyError("Some information about what went wrong")
 except MyError as error:
     print("Situation:", error)
+
+=> Situation: Some information about what went wrong
 ```
 
 If there is multiple arguments, they are available as a tuple:
@@ -121,4 +123,7 @@ except MyError as error:
     print("Situation: {0} with file {1}\n error code: {2}".format(
         error.args[0],
  error.args[1], error.args[2]))
+
+=> Situation: Some information with file my_filename
+error code: 3
 ```
