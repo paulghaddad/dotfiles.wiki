@@ -1,6 +1,13 @@
 ## Exceptions
 
-Types of Python Exceptions:
+### Raise an Exception
+
+```
+raise exception(args)
+```
+
+### Types of Python Exceptions
+
 ```
 BaseException
     SystemExit
