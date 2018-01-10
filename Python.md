@@ -24,7 +24,7 @@ except exception_type2 as var2:
 except:
     default_exception_code
 else:
-    else_body
+    else_body # rarely used; only executes if the try body of the code is successful
 finally:
     finally_body
 ```
