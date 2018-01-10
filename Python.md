@@ -1,5 +1,14 @@
 ## Exceptions
 
+### Catch an Exception
+
+```
+try:
+    # do stuff
+except Exception:
+    # handle exceptions
+```
+
 ### Raise an Exception
 
 ```
