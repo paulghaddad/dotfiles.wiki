@@ -1,3 +1,6 @@
+# Contents
+* [Exceptions](https://github.com/paulghaddad/dotfiles/wiki/Python#exceptions)
+
 ## Exceptions
 
 ### Catch an Exception
