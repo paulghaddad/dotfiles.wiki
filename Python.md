@@ -26,7 +26,7 @@ except:
 else:
     else_body # rarely used; only executes if the try body of the code is successful
 finally:
-    finally_body
+    finally_body # executes after the try, except and else blocks are finished
 ```
 
 
