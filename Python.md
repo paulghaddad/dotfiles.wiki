@@ -91,3 +91,34 @@ BaseException
             UnicodeWarning
              BytesWarningException
 ```
+
+### Custom Exceptions
+
+To create a custom exception:
+
+```
+class MyError(Exception):
+    pass
+```
+
+This will make MyError a subclass of Exception.
+
+You can pass along information in the exception which can be accessed through the handler:
+
+```
+try:
+    raise MyError("Some information about what went wrong")
+except MyError as error:
+    print("Situation:", error)
+```
+
+If there is multiple arguments, they are available as a tuple:
+
+```
+try:
+    raise MyError("Some information", "my_filename", 3)
+except MyError as error:
+    print("Situation: {0} with file {1}\n error code: {2}".format(
+        error.args[0],
+ error.args[1], error.args[2]))
+```
