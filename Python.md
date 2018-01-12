@@ -1,5 +1,6 @@
 # Contents
 * [Exceptions](https://github.com/paulghaddad/dotfiles/wiki/Python#exceptions)
+* [Classes](https://github.com/paulghaddad/dotfiles/wiki/Python#classes)
 
 ## Exceptions
 
@@ -129,4 +130,14 @@ except MyError as error:
 
 => Situation: Some information with file my_filename
 error code: 3
+```
+
+## Classes
+
+To define a class and initialize instance variables:
+
+```
+class Circle:
+    def __init__(self, radius):
+        self.radius = radius
 ```
