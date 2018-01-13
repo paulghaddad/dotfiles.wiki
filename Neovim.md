@@ -914,8 +914,19 @@ I like the incremental search feature in bash and I've already got muscle memory
 
 The right-hand side of this mapping is tricky to parse! We're building a string will be evaluated as an expression. If we switch the function calls for a `{register}` placeholder, the meaning should become clearer.
 
+```
+<C-\><C-n>"[reg]pi
+```
 
+We're exiting terminal mode, then pasting the specified register, then switching back into Terminal mode.
 
+Let's write and reload our vimrc:
+
+```
+:source %
+```
+
+And let's see this new mapping in action... I'll yank some text from this regular buffer. Then switch to Terminal mode... When I press alt-r, Neovim waits for me to specify a register, in this case I'll use zero to specify the yank register. There we have it: we've pasted the contents of a register without having to leave Terminal mode.
 
 ## Sending commands to a terminal buffer
 
