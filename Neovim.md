@@ -3,7 +3,7 @@
 * [Packages](https://github.com/paulghaddad/dotfiles/wiki/Neovim#packages)
 * [minpac](https://github.com/paulghaddad/dotfiles/wiki/Neovim#minpac)
 * [Meet Neovim](https://github.com/paulghaddad/dotfiles/wiki/Neovim#meet-neovim)
-* [:CheckHealth](https://github.com/paulghaddad/dotfiles/wiki/Neovim#:checkhealth)
+* [:CheckHealth](https://github.com/paulghaddad/dotfiles/wiki/Neovim#checkhealth)
 
 
 ***
@@ -394,7 +394,7 @@ On the wiki, there's a [list of plugins](https://github.com/neovim/neovim/wiki/R
 
 The unite.vim plugin by Shougo makes an interesting case study. This is a popular plugin, but it's always been plagued by poor performance. It's implemented in Vimscript, which is very slow for the kind of work that unite does. The author has given up on trying to fix these performance issues, and started a new plugin called Denite. All of the heavy-lifting is now performed in a separate Python process. Denite does not yet support all of the features of unite.vim, but it performs much more snappily. If you want to extend the functionality of Denite, you can do so by writing your own plugin in Python. It's a good showcase for NeoVim's remote plugins.
 
-## :checkhealth
+## CheckHealth
 
 Let's run the `:CheckHealth` command to see what happens.
 
