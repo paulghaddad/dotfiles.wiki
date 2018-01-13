@@ -3,7 +3,7 @@
 * [Packages](https://github.com/paulghaddad/dotfiles/wiki/Neovim#packages)
 * [minpac](https://github.com/paulghaddad/dotfiles/wiki/Neovim#minpac)
 * [Meet Neovim](https://github.com/paulghaddad/dotfiles/wiki/Neovim#meet-neovim)
-* [Meet Neovim](https://github.com/paulghaddad/dotfiles/wiki/Neovim#:checkhealth)
+* [:CheckHealth](https://github.com/paulghaddad/dotfiles/wiki/Neovim#:checkhealth)
 
 
 ***
