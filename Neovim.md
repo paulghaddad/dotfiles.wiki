@@ -2,7 +2,7 @@
 
 * [Packages](https://github.com/paulghaddad/dotfiles/wiki/Neovim#packages)
 * [minpac](https://github.com/paulghaddad/dotfiles/wiki/Neovim#minpac)
-* [Meet Neovim](https://github.com/paulghaddad/dotfiles/wiki/Neovim#Meet Neovim)
+* [Meet Neovim](https://github.com/paulghaddad/dotfiles/wiki/Neovim#Meet-Neovim)
 
 
 ***
