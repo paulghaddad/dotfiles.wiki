@@ -6,7 +6,7 @@
 * [:CheckHealth](https://github.com/paulghaddad/dotfiles/wiki/Neovim#checkhealth)
 * [New Little Neovim Features](https://github.com/paulghaddad/dotfiles/wiki/Neovim#neat-little-neovim-features)
 * [Neovim Terminal Emulator](https://github.com/paulghaddad/dotfiles/wiki/Neovim#neovim-terminal-emulator)
-* [Creating mappings for terminal](https://github.com/paulghaddad/dotfiles/wiki/Neovim#creating-mappings_for_terminal)
+* [Creating mappings for terminal](https://github.com/paulghaddad/dotfiles/wiki/Neovim#creating-mappings-for-terminal)
 
 
 ***
