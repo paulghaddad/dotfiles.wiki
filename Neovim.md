@@ -4,7 +4,7 @@
 * [minpac](https://github.com/paulghaddad/dotfiles/wiki/Neovim#minpac)
 * [Meet Neovim](https://github.com/paulghaddad/dotfiles/wiki/Neovim#meet-neovim)
 * [:CheckHealth](https://github.com/paulghaddad/dotfiles/wiki/Neovim#checkhealth)
-* [:CheckHealth](https://github.com/paulghaddad/dotfiles/wiki/Neovim#neat-little-neovim-features)
+* [New Little Neovim Features](https://github.com/paulghaddad/dotfiles/wiki/Neovim#neat-little-neovim-features)
 
 ***
 
