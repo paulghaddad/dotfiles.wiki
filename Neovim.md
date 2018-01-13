@@ -2,7 +2,7 @@
 
 * [Packages](https://github.com/paulghaddad/dotfiles/wiki/Neovim#packages)
 * [minpac](https://github.com/paulghaddad/dotfiles/wiki/Neovim#minpac)
-* [Meet Neovim](https://github.com/paulghaddad/dotfiles/wiki/Neovim#Meet-Neovim)
+* [Meet Neovim](https://github.com/paulghaddad/dotfiles/wiki/Neovim#meet-neovim)
 
 
 ***
@@ -334,7 +334,7 @@ Minpac can install and update plugins in parallel. This is made possible by Vim'
 
 By building on top of native functionality, `minpac` is able to provide the basic features of a package manager with a very minimal codebase.
 
-## Meet-Neovim
+## Meet Neovim
 
 ### Installing NeoVim
 
