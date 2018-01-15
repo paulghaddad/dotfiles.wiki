@@ -64,3 +64,29 @@ In this exercise, you'll use simple stubs to clean up some tests.
 ### Exercise instructions
 
 After running bin/setup, edit spec/dashboard_spec.rb and look for test logic which is duplicated from spec/post_spec.rb. Use double and allow to create a stub for posts and eliminate this duplication.
+
+## Stubs with Constraints
+
+When stubbing out a method, sometimes the arguments to that method are important for producing the correct result. For example, you may want to make sure a query has a LIMIT clause set on it:
+
+```
+Post.limit(per_page)
+```
+
+This stub won't be enough:
+
+```
+allow(Post).to receive(:limit).and_return(posts)
+```
+
+Calling limit with a different number (or even no number at all!) would still cause this test to pass. You need to set a constraint on the arguments:
+
+```
+allow(Post).to receive(:limit).with(10).and_return(posts)
+```
+
+In this exercise, you'll use with in order to test methods with important arguments.
+
+### Exercise instructions
+
+After running bin/setup, edit spec/dashboard_spec.rb and use double, allow, and with to clean up test logic duplicated from spec/post_spec.rb.
