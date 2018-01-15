@@ -90,3 +90,72 @@ In this exercise, you'll use with in order to test methods with important argume
 ### Exercise instructions
 
 After running bin/setup, edit spec/dashboard_spec.rb and use double, allow, and with to clean up test logic duplicated from spec/post_spec.rb.
+
+## Setting Expectations with Mocks
+
+You've already learned how to create and use stubs with the double and allow methods. Stubs can be used to unit test objects which use query methods from other objects:
+
+```
+describe Signup do
+  context "#email" do
+    it "delegates to the user" do
+      user = double("user")
+      allow(user).to receive(:email).and_return("user@example.com")
+      signup = Signup.new(user: user)
+
+      expect(signup.email).to eq(user.email)
+    end
+  end
+end
+```
+
+In this example, we're testing that the Signup class uses the value from the email method on User. We call email a "query method," because it asks a question ("hey user, what is your email?") but doesn't tell the user to do anything.
+
+In real life, however, your objects will also have command methods: methods which mutate or perform other side effects. When testing these methods, stubs will not suffice.
+
+Here's an example of attempting to use a stub to test that we're invoking the update_attributes method on a user:
+
+```
+describe Signup do
+  context "#update_attributes" do
+    it "sets attributes on the user" do
+      user = double("user")
+      allow(user).to receive(:update_attributes)
+      signup = Signup.new(user: user)
+
+      signup.update_attributes(email: "new_user@example.com")
+    end
+  end
+end
+```
+
+Although the test will pass if Signup correctly calls update_attributes, it will also pass if update_attributes is never called at all. This is where a mock comes in.
+
+A mock is just like a stub, except that it doesn't just allow methods to be invoked; it expects it.
+
+Here's the same test using a mock:
+
+```
+describe Signup do
+  context "#update_attributes" do
+    it "sets attributes on the user" do
+      user = double("user")
+      expect(user).to receive(:update_attributes).
+        with(email: "new_user@example.com")
+      signup = Signup.new(user: user)
+
+      signup.update_attributes(email: "new_user@example.com")
+    end
+  end
+end
+```
+
+Mocks are auto-verifying. You set the expectation when mocking out the method, and RSpec will automatically verify that all mocked methods were invoked as expected at the end of the test. If the update_attributes method is never invoked, the test will fail.
+
+In this exercise, you'll use mocks to verify that a command method is invoked as expected.
+
+### Exercise instructions
+
+After running bin/setup, edit spec/signup_spec.rb and refactor the tests to use mocks instead of hitting the database.
+
+Use expect when necessary to test command methods, and use allow when you only need to use the return value.
