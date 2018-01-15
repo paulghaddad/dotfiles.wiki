@@ -61,6 +61,6 @@ Using the double and allow methods, you can create simple stubs.
 
 In this exercise, you'll use simple stubs to clean up some tests.
 
-###Exercise instructions
+### Exercise instructions
 
 After running bin/setup, edit spec/dashboard_spec.rb and look for test logic which is duplicated from spec/post_spec.rb. Use double and allow to create a stub for posts and eliminate this duplication.
