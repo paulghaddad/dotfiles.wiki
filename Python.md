@@ -159,4 +159,5 @@ To get help on an object at the REPL:
 
 ```
 help(math)
+help(math.factorial)
 ```
