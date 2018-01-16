@@ -1,6 +1,17 @@
 # Contents
+* [Modules](https://github.com/paulghaddad/dotfiles/wiki/Python#modules)
 * [Exceptions](https://github.com/paulghaddad/dotfiles/wiki/Python#exceptions)
 * [Classes](https://github.com/paulghaddad/dotfiles/wiki/Python#classes)
+* [Tips](https://github.com/paulghaddad/dotfiles/wiki/Python#tips)
+
+## Modules
+
+Importing modules:
+
+```
+import math
+math.sqrt(25)
+```
 
 ## Exceptions
 
@@ -140,4 +151,12 @@ To define a class and initialize instance variables:
 class Circle:
     def __init__(self, radius):
         self.radius = radius
+```
+
+## Tips
+
+To get help on an object at the REPL:
+
+```
+help(math)
 ```
