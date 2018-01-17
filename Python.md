@@ -9,8 +9,17 @@
 Importing modules:
 
 ```
-import math
-math.sqrt(25)
+# this method requires you to precede method calls with the module name
+import math 
+math.sqrt(25) 
+
+# this imports the factorial method into the current namespace
+from math import factorial
+factorial(4)
+
+# rename imported methods for readability or namespace clashes
+from math import factorial as fac # recommend to rarely use this
+fac(25)
 ```
 
 ## Exceptions
