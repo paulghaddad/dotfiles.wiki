@@ -85,8 +85,8 @@
 
 ## Buffers
 * List buffers: `:ls`
-* Switch to next buffer: `:bnext`
-* Switch to previous buffer: `:bprev`
+* Switch to next buffer: `:bnext` or `:bn`
+* Switch to previous buffer: `:bprev` or `:bp`
 * Switch to first buffer in the buffer list: `:bfirst`:
 * Switch to last buffer in the buffer list: `:blast`:
 * Toggle between buffers: `<ctl> ^`
