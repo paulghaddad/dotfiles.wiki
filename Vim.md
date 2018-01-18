@@ -84,7 +84,13 @@
 * Repeat a substitution command: `&`
 
 ## Buffers
-
+* List buffers: `:ls`
+* Switch to next buffer: `:bnext`
+* Switch to previous buffer: `:bprev`
+* Switch to first buffer in the buffer list: `:bfirst`:
+* Switch to last buffer in the buffer list: `:blast`:
+* Toggle between buffers: `<ctl> ^`
+* Go to a buffer by number: `:buffer N`
 
 ## Mapping
 * Example: `:map ,t :w\|:!python3 test_file.py<cr>`
