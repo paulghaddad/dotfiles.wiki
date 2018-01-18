@@ -83,6 +83,9 @@
 * Substitution: `:%s/content/copy/g`
 * Repeat a substitution command: `&`
 
+## Buffers
+
+
 ## Mapping
 * Example: `:map ,t :w\|:!python3 test_file.py<cr>`
 
