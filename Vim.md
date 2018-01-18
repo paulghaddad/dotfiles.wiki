@@ -91,6 +91,8 @@
 * Switch to last buffer in the buffer list: `:blast`:
 * Toggle between buffers: `<ctl> ^`
 * Go to a buffer by number: `:buffer N`
+* Go a buffer by fuzzy search: `:buffer {name}`
+* Delete a buffer (only the in-memory representation; not the file): `:bdelete N1, N2` 
 
 ## Mapping
 * Example: `:map ,t :w\|:!python3 test_file.py<cr>`
