@@ -1,3 +1,5 @@
+[Commands](https://github.com/paulghaddad/dotfiles/wiki/Vim#commands)
+
 # Native Vim
 
 ## Commands
