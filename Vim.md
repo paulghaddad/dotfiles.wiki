@@ -1,4 +1,23 @@
 [Commands](https://github.com/paulghaddad/dotfiles/wiki/Vim#commands)
+[Motions](https://github.com/paulghaddad/dotfiles/wiki/Vim#motions)
+[Text Objects](https://github.com/paulghaddad/dotfiles/wiki/Vim#commands)
+[Visual Block Mode](https://github.com/paulghaddad/dotfiles/wiki/Vim#motions)
+[Views](https://github.com/paulghaddad/dotfiles/wiki/Vim#commands)
+[Windows](https://github.com/paulghaddad/dotfiles/wiki/Vim#motions)
+[Tabs](https://github.com/paulghaddad/dotfiles/wiki/Vim#commands)
+[Searching](https://github.com/paulghaddad/dotfiles/wiki/Vim#motions)
+[Substitutions](https://github.com/paulghaddad/dotfiles/wiki/Vim#commands)
+[Buffers](https://github.com/paulghaddad/dotfiles/wiki/Vim#motions)
+[Mapping](https://github.com/paulghaddad/dotfiles/wiki/Vim#commands)
+[Interacting with the Shell](https://github.com/paulghaddad/dotfiles/wiki/Vim#motions)
+[Vimrc](https://github.com/paulghaddad/dotfiles/wiki/Vim#motions)
+[Mapping](https://github.com/paulghaddad/dotfiles/wiki/Vim#commands)
+[Buffers](https://github.com/paulghaddad/dotfiles/wiki/Vim#motions)
+[Leaders](https://github.com/paulghaddad/dotfiles/wiki/Vim#commands)
+[Buffers](https://github.com/paulghaddad/dotfiles/wiki/Vim#motions)
+[Mapping](https://github.com/paulghaddad/dotfiles/wiki/Vim#commands)
+[Buffers](https://github.com/paulghaddad/dotfiles/wiki/Vim#motions)
+[Mapping](https://github.com/paulghaddad/dotfiles/wiki/Vim#commands)
 
 # Native Vim
 
@@ -76,7 +95,7 @@
 * Go directly to a  tab: `2gt; 3gt, etc.`
 * Move tabs (will move the current tab after the first tab; use 0 to move it to the front): `:tabm 1` 
 
-## Searching
+## Search
 * Grep word under cursor: `K`
 * Search file for word under cursor: `*`
 * Cycle through search results: `n`
