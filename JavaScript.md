@@ -6,3 +6,4 @@
 
 ## LambdaCS JavaScript Notes
 
+* [Introduction](https://github.com/paulghaddad/dotfiles/wiki/Introduction-to-Javascript)
