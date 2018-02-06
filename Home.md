@@ -1,4 +1,8 @@
-This wiki has a list of commands and shortcuts for all my workflow tools:
+This wiki has a list of commands and shortcuts for all my workflow tools and documentation for the languages and tools I use.
+
+## Languages
+
+* [JavaScript](https://github.com/paulghaddad/dotfiles/wiki/JavaScript)
 
 ## Workflow Tools
 
