@@ -6,7 +6,7 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 
 ## Unix Command Line
 
-* Shell Operators(https://github.com/paulghaddad/dotfiles/wiki/JavaScript)
+* [Shell Operators](https://github.com/paulghaddad/dotfiles/wiki/Shell-Operators)
 
 ## Workflow Tools
 
