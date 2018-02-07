@@ -1,5 +1,6 @@
 # JavaScript
 * [Grammar and Types](#grammar-and-types)
+* [Functions](#functions)
 
 ## Grammar and Types
 
