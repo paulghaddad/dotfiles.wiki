@@ -1,4 +1,5 @@
 # JavaScript
+* [Grammar and Types](#grammar-and-types)
 
 ## Grammar and Types
 
