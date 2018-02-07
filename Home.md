@@ -10,5 +10,6 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 * [Git](https://github.com/paulghaddad/dotfiles/wiki/Git)
 * [Tmux](https://github.com/paulghaddad/dotfiles/wiki/Tmux)
 * [Vim](https://github.com/paulghaddad/dotfiles/wiki/Vim)
+* [Gitsh](https://github.com/paulghaddad/dotfiles/wiki/Gitsh)
 
 ## Notes
