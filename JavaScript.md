@@ -9,15 +9,15 @@
 * Callback functions (3.1.2)
 * Functions as objects (3.2)
 * Defining functions (3.3)
-** Function declarations (3.3.1)
-** Function expressions (3.3.1)
-*** IIFEs
-** Function constructors (rarely used)
-** Generator functions
+  * Function declarations (3.3.1)
+  * Function expressions (3.3.1)
+    * IIFEs
+  * Function constructors (rarely used)
+  * Generator functions
 * Arguments and function parameters (3.4)
-** Supplying fewer or more arguments than the number of function arguments
-** Rest parameters (3.4.1)
-** Default parameters (3.4.2)
+  * Supplying fewer or more arguments than the number of function arguments
+  * Rest parameters (3.4.1)
+  * Default parameters (3.4.2)
 
 ## LambdaCS JavaScript Notes
 
