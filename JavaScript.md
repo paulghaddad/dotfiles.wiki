@@ -45,7 +45,7 @@
   * [Calling Functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions#Calling_functions)
   * [The Arguments Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions#Using_the_arguments_object)
   * [Function Parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions#Function_parameters)
-  * [The this parameter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this)
+  * [this](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this)
   * [#bind](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind)
   * [#call](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/call)
   * [#apply](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/apply)
