@@ -20,6 +20,23 @@
   * Supplying fewer or more arguments than the number of function arguments
   * Rest parameters (3.4.1)
   * Default parameters (3.4.2)
+* Implicit function parameters (4.1)
+  * The `arguments` parameter (4.1.1)
+  * The `this` parameter (associated with function invocation / function context)
+* Four rules for `this`:
+  * Rule 1: New binding - invocation as a constructor
+    * What happens when a constructor function is called:
+      1. A new empty object is created.
+      2. The object is passed to the constructor as the `this` parameter, and becomes the constructor function's function context.
+      3. The newly constructed object is returned as the invocation's return value.
+  * Rule 2: Explicit binding - Invocation with `apply` and `call`.
+  * Rule 3: Implicit binding - Invocation as a method
+    * `obj.foo()` -> `this` is the object the method is called on.
+  * Rule 4: Default binding - Invocation as a function.
+    * `foo()` -> `this` is `window` is non-strict mode, `undefined` in strict mode.
+* Dealing with function context.
+  * Arrow functions: They use the value of the `this` parameter at the time of their definition (they are lexically bound).
+  * The `bind` method.
 
 ## LambdaCS JavaScript Notes
 
