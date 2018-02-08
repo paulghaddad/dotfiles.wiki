@@ -6,6 +6,8 @@
 
 * [Basic Syntax and Comments](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#Basics)
 
+***
+
 ## Functions
 
 * Callback functions (3.1.2)
@@ -37,6 +39,16 @@
 * Dealing with function context.
   * Arrow functions: They use the value of the `this` parameter at the time of their definition (they are lexically bound).
   * The `bind` method.
+
+### MDN Reference
+  * [Defining Functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions#Defining_functions)
+  * [Calling Functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions#Calling_functions)
+  * [The Arguments Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions#Using_the_arguments_object)
+  * [Function Parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions#Function_parameters)
+  * [The this parameter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this)
+  * [#bind](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind)
+  * [#call](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/call)
+  * [#apply](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/apply)
 
 ## LambdaCS JavaScript Notes
 
