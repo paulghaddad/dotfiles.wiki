@@ -1,8 +1,14 @@
 # Contents
+
+* [Loops](https://github.com/paulghaddad/dotfiles/wiki/Python#loops)
 * [Modules](https://github.com/paulghaddad/dotfiles/wiki/Python#modules)
 * [Exceptions](https://github.com/paulghaddad/dotfiles/wiki/Python#exceptions)
 * [Classes](https://github.com/paulghaddad/dotfiles/wiki/Python#classes)
 * [Tips](https://github.com/paulghaddad/dotfiles/wiki/Python#tips)
+
+## Loops
+
+The `break` keyword exits out of the innermost loop.
 
 ## Modules
 
