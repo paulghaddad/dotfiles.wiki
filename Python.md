@@ -134,6 +134,8 @@ import sys
 command_line_options = sys.argv[1]
 ```
 
+For advanced command line argument parsing, look at the argparse or docopt modules.
+
 ## Exceptions
 
 ### Catch an Exception
