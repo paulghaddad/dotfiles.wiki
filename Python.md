@@ -140,7 +140,7 @@ def my_function(x)"
     """
 ```
 
-Then you can access this from the REPL using `help(my_function)`.
+Then you can access this from the REPL using `help(my_function)`. You can also get help for an entire module with `help(my_module)`.
 
 ## Command Line
 
