@@ -1,10 +1,29 @@
 # Contents
 
+* [Strings](https://github.com/paulghaddad/dotfiles/wiki/Python#strings)
 * [Loops](https://github.com/paulghaddad/dotfiles/wiki/Python#loops)
 * [Modules](https://github.com/paulghaddad/dotfiles/wiki/Python#modules)
 * [Exceptions](https://github.com/paulghaddad/dotfiles/wiki/Python#exceptions)
 * [Classes](https://github.com/paulghaddad/dotfiles/wiki/Python#classes)
 * [Tips](https://github.com/paulghaddad/dotfiles/wiki/Python#tips)
+
+## Strings
+
+* Have the data type: `str`.
+
+### Multiline Strings
+
+Use the `'''` or `"""`:
+
+```
+"""
+This is a multi-
+line string!
+"""
+
+### Escape Sequences
+
+Such as `\n` and `\t. See the documentation [here](https://docs.python.org/3/reference/lexical_analysis.html#string-and-bytes-literals).
 
 ## Loops
 
