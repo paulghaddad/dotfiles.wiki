@@ -20,6 +20,7 @@ Use the `'''` or `"""`:
 This is a multi-
 line string!
 """
+```
 
 ### Escape Sequences
 
