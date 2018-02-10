@@ -5,6 +5,7 @@
 * [Lists](https://github.com/paulghaddad/dotfiles/wiki/Python#lists)
 * [Dictionaries](https://github.com/paulghaddad/dotfiles/wiki/Python#dictionaries)
 * [Modules](https://github.com/paulghaddad/dotfiles/wiki/Python#modules)
+* [Command Line](https://github.com/paulghaddad/dotfiles/wiki/Python#command-line)
 * [Exceptions](https://github.com/paulghaddad/dotfiles/wiki/Python#exceptions)
 * [Classes](https://github.com/paulghaddad/dotfiles/wiki/Python#classes)
 * [Tips](https://github.com/paulghaddad/dotfiles/wiki/Python#tips)
@@ -109,6 +110,12 @@ factorial(4)
 # rename imported methods for readability or namespace clashes
 from math import factorial as fac # recommend to rarely use this
 fac(25)
+
+# import multiple functions from a module. The parentheses are options and allow for the functions to be split across multiple lines.
+from math import (factorial, sqrt)
+
+# import all functions from a modules (recommend to not use this)
+form math import *
 ```
 
 The `__name__` idiom. When run as a script on the command line instead of being imported as a module, `__name__` will evaluate to `__main__`. The below idiom will execute the `run` method when executed on the command line. This allows you to run the functions in a module yourself from the REPL or when testing.
@@ -116,6 +123,15 @@ The `__name__` idiom. When run as a script on the command line instead of being 
 ```
 if __name__ == __main__:
     run()
+```
+
+## Command Line
+
+To access arguments from the command line, use the sys module:
+
+```
+import sys
+command_line_options = sys.argv[1]
 ```
 
 ## Exceptions
