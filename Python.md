@@ -26,6 +26,33 @@ line string!
 
 Such as `\n` and `\t. See the documentation [here](https://docs.python.org/3/reference/lexical_analysis.html#string-and-bytes-literals).
 
+Python also supports raw strings, which don't respect escape sequences:
+
+```
+path = r'C:\Users\Paul'
+=> 'C:\\Users\\Paul'
+```
+
+### String Constructor
+
+Use `str` to construct strings from other types:
+
+```
+str(16) => '16'
+str(16.0) => '16.0'
+```
+
+### Bytes
+
+Similar to strings, except they are not immutable sequences of unicode codepoints, they are sequences of immutable bytes.
+
+```
+# Byte literals:
+byte_literal = b'data'
+type(byte_literal) => <class 'bytes'>
+```
+
+
 ## Loops
 
 The `break` keyword exits out of the innermost loop.
