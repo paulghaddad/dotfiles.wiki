@@ -142,6 +142,14 @@ def my_function(x)"
 
 Then you can access this from the REPL using `help(my_function)`. You can also get help for an entire module with `help(my_module)`.
 
+### Shebangs
+
+Allows the interpreter to identify the intepreter to execute the file. 
+
+```
+#!/usr/bin/env python3
+```
+
 ## Command Line
 
 To access arguments from the command line, use the sys module:
