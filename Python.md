@@ -52,6 +52,18 @@ byte_literal = b'data'
 type(byte_literal) => <class 'bytes'>
 ```
 
+[Documentation of unicode encodings](https://docs.python.org/3/howto/unicode.html)
+
+To convert between strings and bytes, you must know the encodings.
+
+```
+string = 'Paul'
+data = string.encode('utf-8')
+=> b'Paul'
+data.decode('utf-8')
+=> 'Paul'
+```
+
 
 ## Loops
 
