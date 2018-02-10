@@ -125,6 +125,23 @@ if __name__ == __main__:
     run()
 ```
 
+### Docstrings
+
+Use triple-quoted strings:
+
+```
+def my_function(x)"
+    """This function performs some work!
+    Args:
+        x: the main argument
+
+    Returns:
+        A list of words
+    """
+```
+
+Then you can access this from the REPL using `help(my_function)`.
+
 ## Command Line
 
 To access arguments from the command line, use the sys module:
