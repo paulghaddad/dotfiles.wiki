@@ -111,6 +111,13 @@ from math import factorial as fac # recommend to rarely use this
 fac(25)
 ```
 
+The `__name__` idiom. When run as a script on the command line instead of being imported as a module, `__name__` will evaluate to `__main__`. The below idiom will execute the `run` method when executed on the command line.
+
+```
+if __name__ == __main__:
+    run()
+```
+
 ## Exceptions
 
 ### Catch an Exception
