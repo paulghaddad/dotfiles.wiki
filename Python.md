@@ -3,6 +3,7 @@
 * [Strings](https://github.com/paulghaddad/dotfiles/wiki/Python#strings)
 * [Loops](https://github.com/paulghaddad/dotfiles/wiki/Python#loops)
 * [Lists](https://github.com/paulghaddad/dotfiles/wiki/Python#lists)
+* [Dictionaries](https://github.com/paulghaddad/dotfiles/wiki/Python#dictionaries)
 * [Modules](https://github.com/paulghaddad/dotfiles/wiki/Python#modules)
 * [Exceptions](https://github.com/paulghaddad/dotfiles/wiki/Python#exceptions)
 * [Classes](https://github.com/paulghaddad/dotfiles/wiki/Python#classes)
@@ -69,6 +70,10 @@ Remember that the byte type is important because Files, Network Resources and HT
 
 ## Loops
 
+### For Loops
+
+### Loop Keywords
+
 The `break` keyword exits out of the innermost loop.
 
 ## Lists
@@ -83,6 +88,10 @@ The list constructor allows us to create lists from other data types:
 list('paul')
 => ['p', 'a', 'u', 'l']
 ```
+
+## Dictionaries
+
+Mutable mappings of keys to values.
 
 ## Modules
 
