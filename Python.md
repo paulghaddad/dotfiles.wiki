@@ -64,6 +64,7 @@ data.decode('utf-8')
 => 'Paul'
 ```
 
+Remember that the byte type is important because Files, Network Resources and HTTP Responses are in the byte format, not unicode strings.
 
 ## Loops
 
