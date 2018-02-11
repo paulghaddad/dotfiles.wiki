@@ -1,6 +1,7 @@
 # JavaScript
 * [Grammar and Types](#grammar-and-types)
 * [Functions](#functions)
+* [Generators and Promises](#generators-and-promises)
 
 ## Grammar and Types
 
@@ -50,6 +51,42 @@
   * [#bind](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind)
   * [#call](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/call)
   * [#apply](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/apply)
+
+## Generators and Promises
+
+### Generators
+
+* Calling a generator function returns an Iterator object. It encapsulates the value returned by the generator and whether it is done.
+* The `for-of` loop in syntactic sugar for iterating over an iterator.
+* `yield*` delegates from one generator to another.
+* Generators can be used in place of recursion.
+* We can also send data to a generator when it's execution is suspended.
+* `yield` is used to return data from a generator; the iterator's `next()` method passes data back to the generator.
+* Iterators also have a `throw()` method.
+
+### Promises
+
+* Promises have three states: Pending; Fulfilled; Rejected.
+* The `then()` method takes a success callback and optionally a failure callback.
+* Instead of passing the failure callback to the `then()` method, the `catch()` method can be chained to the `then()` method.
+* Promises can be chained.
+* Promises deal with:
+** Sequences of interdependent, asynchronous steps.
+** Waiting for multiple independent, asynchronous takes (in parallel).
+* The `Promise.all()` method allows us to process multiple asynchronous tasks.
+* The `Promise.race()` method runs parallel asynchronous tasks and resolves/rejects after the first parallel task resolves/rejects.
+
+### Async/Await
+
+* `async` and `await` allow us to combine generators and promises to write asynchronous code in a synchronous fashion.
+
+### MDN Reference
+
+* [Iterators and Generators](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_Generators)
+* [Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)
+* [async](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function)
+* [await](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await)
+
 
 ## LambdaCS JavaScript Notes
 
