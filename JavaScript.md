@@ -2,6 +2,9 @@
 * [Grammar and Types](#grammar-and-types)
 * [Functions](#functions)
 * [Generators and Promises](#generators-and-promises)
+* [Arrays](#arrays)
+* [Maps](#maps)
+* [Sets](#sets)
 
 ## Grammar and Types
 
@@ -87,6 +90,34 @@
 * [async](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function)
 * [await](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await)
 
+## Arrays
+
+* Creating: `[]` and `Array()`.
+* Adding and removing: `push()`; `unshift()`; `pop()`; `shift()`.
+* Deleting and inserting in the middle:
+** Don't use `delete my_arr[2]` as this creates a hold in the array with `undefined`.
+** Use `splice()`
+* Operations:
+** Iterate: `forEach()`
+** Mapping: `map()`
+** Testing array items: `every()`; `some()`
+** Searching: `find()`; `filter()`
+** Finding array indexes: `indexOf()`; `lastIndexOf()`; `findIndex()`
+** Sorting: `sort()`
+** Aggregating: `reduce()`
+
+## Maps
+
+* Don't use objects as maps.
+* Methods: `set()`; `get()`; `has()`; delete()`; `clear()`
+* Iterating: `for...of` loops; `keys()`; `values()`
+
+## Sets
+
+* Methods: `has()`; `add()`; `size`; `for...of`
+* Union of sets: Just create a new set consisting of two sets or arrays: `new Set([...arr1, ...arr2])`
+* Intersection: Use `filter()` combined with `has()`.
+* Difference: Use `filter()` combined with `!has()`.
 
 ## LambdaCS JavaScript Notes
 
