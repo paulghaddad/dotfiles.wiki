@@ -1,5 +1,6 @@
 # Contents
 
+* [Objects](https://github.com/paulghaddad/dotfiles/wiki/Python#objects)
 * [Strings](https://github.com/paulghaddad/dotfiles/wiki/Python#strings)
 * [Loops](https://github.com/paulghaddad/dotfiles/wiki/Python#loops)
 * [Lists](https://github.com/paulghaddad/dotfiles/wiki/Python#lists)
@@ -9,6 +10,35 @@
 * [Exceptions](https://github.com/paulghaddad/dotfiles/wiki/Python#exceptions)
 * [Classes](https://github.com/paulghaddad/dotfiles/wiki/Python#classes)
 * [Tips](https://github.com/paulghaddad/dotfiles/wiki/Python#tips)
+
+## Objects
+
+Variables are object references. When we assign from one variable to another, we are simply referencing one object with another. The assignment operator always binds to names, it never copies an object by value. **In Python, variables are named references to objects.**
+
+The `id()` function returns a unique identifier for an object.
+
+The `a is b` idiom tests for equality of identify: do both variables (references) point to the same object.
+
+```
+r = [2, 4, 6]
+s = r
+s[1] = 17
+
+# r and s point to the same object. When the modification through s occurs, it is reflected in r.
+s => [2, 17, 6]
+r => [2, 17, 6]
+
+r is s => True
+```
+
+```
+p = [4, 7, 11]
+q = [4, 7, 11]
+
+p is q => False # p and q are not the same object (by id)
+p == q => True # The values of p and q are equivalent, however. They have equivalent contents, but aren't the same object.
+
+```
 
 ## Strings
 
