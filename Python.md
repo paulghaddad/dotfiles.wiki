@@ -2,6 +2,7 @@
 
 * [Objects](https://github.com/paulghaddad/dotfiles/wiki/Python#objects)
 * [Functions](https://github.com/paulghaddad/dotfiles/wiki/Python#functions)
+* [Scopes](https://github.com/paulghaddad/dotfiles/wiki/Python#scopes)
 * [Strings](https://github.com/paulghaddad/dotfiles/wiki/Python#strings)
 * [Loops](https://github.com/paulghaddad/dotfiles/wiki/Python#loops)
 * [Lists](https://github.com/paulghaddad/dotfiles/wiki/Python#lists)
@@ -15,8 +16,6 @@
 ## Objects
 
 Variables are object references. When we assign from one variable to another, we are simply referencing one object with another. The assignment operator always binds to names, it never copies an object by value. **In Python, variables are named references to objects.**
-
-The `id()` function returns a unique identifier for an object.
 
 The `a is b` idiom tests for equality of identify: do both variables (references) point to the same object.
 
@@ -40,6 +39,13 @@ p is q => False # p and q are not the same object (by id)
 p == q => True # The values of p and q are equivalent, however. They have equivalent contents, but aren't the same object.
 
 ```
+
+Useful functions with all objects:
+* `id(ojb)`: returns a unique identifier for an object.
+* `type(obj)`: returns the type of the object passed in.
+* `dir(obj)`: returns the attributes of an object.
+* `obj.__name__`: The string representation of an object.
+* `obj.__doc__`: The docstring for the object.
 
 ## Functions
 
@@ -91,6 +97,17 @@ message('My message', '*') # by position
 message(punctuation='.', message='My message') # by keyword argument
 message(message='My message', punctuation='.') # by keyword argument, but in different order
 ```
+
+## Scopes
+
+There are four name scopes in Python:
+
+1. Local: Inside the current function.
+2. Enclosing: Any and all enclosing functions.
+3. Global: Top-level of module.
+4. Built-in: Provided by the built-ins module.
+
+Names are looked up in the narrowest relevant context and go up if not found (from Local to Built-in).
 
 ## Strings
 
