@@ -201,6 +201,7 @@ Characteristics:
 * Can nest tuples within tuples.
 * Single element tuples require an trailing comma: `('abc',)`
 * If you return multiple elements from a function, they are returned as a tuple.
+* You can test for containment with the `in` and `not in` operators.
 
 You can create a tuple from an iterable series of objects:
 
