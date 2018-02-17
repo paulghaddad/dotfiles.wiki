@@ -112,7 +112,15 @@ Names are looked up in the narrowest relevant context and go up if not found (fr
 
 ## Strings
 
+Characteristics:
 * Have the data type: `str`.
+
+Useful methods: 
+* `join` is preferred over `+` for concatenation because it doesn't rebind to a new object.
+* A common idiom for concatenating text is calling `join` on an empty string.
+* `'a,b,c'.split(',')`
+* `partition` divides a string into three, around a separator: prefix, separator, suffix: `departure, separator, arrival = 'London:Ediburgh'.partition(':')`
+* `format` to insert values into strings.
 
 ### Multiline Strings
 
