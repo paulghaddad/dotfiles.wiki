@@ -6,6 +6,7 @@
 * [Strings](https://github.com/paulghaddad/dotfiles/wiki/Python#strings)
 * [Loops](https://github.com/paulghaddad/dotfiles/wiki/Python#loops)
 * [Lists](https://github.com/paulghaddad/dotfiles/wiki/Python#lists)
+* [Tuples](https://github.com/paulghaddad/dotfiles/wiki/Python#tuples)
 * [Dictionaries](https://github.com/paulghaddad/dotfiles/wiki/Python#dictionaries)
 * [Modules](https://github.com/paulghaddad/dotfiles/wiki/Python#modules)
 * [Command Line](https://github.com/paulghaddad/dotfiles/wiki/Python#command-line)
@@ -187,6 +188,35 @@ The list constructor allows us to create lists from other data types:
 ```
 list('paul')
 => ['p', 'a', 'u', 'l']
+```
+
+## Tuples
+
+Characteristics:
+* Immutable sequences of objects: `('abc', 1, 'hello')`
+* Element access with square brackets (zero-based indexing).
+* len(t) for the number of elements.
+* Iteration with `for` loops.
+* Concatenation with the `+` operator.
+* Can nest tuples within tuples.
+* Single element tuples require an trailing comma: `('abc',)`
+* If you return multiple elements from a function, they are returned as a tuple.
+
+Tuple unpacking:
+
+```
+# Used to destructure a tuple
+a, b = (1, 2)
+a => 1
+b => 2
+```
+
+You can swap two variables in Python:
+
+```
+a = 'hello'
+b = 'world'
+a, b = b, a
 ```
 
 ## Dictionaries
