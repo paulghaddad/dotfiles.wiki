@@ -87,6 +87,7 @@ def message(title, punctuation='!'):
 # Can be called in the following ways
 message('My message', '*') # by position
 message(punctuation='.', message='My message') # by keyword argument
+message(message='My message', punctuation='.') # by keyword argument, but in different order
 ```
 
 ## Strings
