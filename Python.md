@@ -70,6 +70,8 @@ print(f) => [14, 23, 27] # Although f was passed in and g initially referenced t
 
 ### Default arguments
 
+Default arguments are evaluated and referenced when the function is defined. Therefore, if they are a mutable object such as a list, they can change on 
+
 ```
 def sum(a, b=2):
   return a + b
