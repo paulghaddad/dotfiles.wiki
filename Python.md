@@ -1,6 +1,7 @@
 # Contents
 
 * [Objects](https://github.com/paulghaddad/dotfiles/wiki/Python#objects)
+* [Functions](https://github.com/paulghaddad/dotfiles/wiki/Python#functions)
 * [Strings](https://github.com/paulghaddad/dotfiles/wiki/Python#strings)
 * [Loops](https://github.com/paulghaddad/dotfiles/wiki/Python#loops)
 * [Lists](https://github.com/paulghaddad/dotfiles/wiki/Python#lists)
@@ -38,6 +39,54 @@ q = [4, 7, 11]
 p is q => False # p and q are not the same object (by id)
 p == q => True # The values of p and q are equivalent, however. They have equivalent contents, but aren't the same object.
 
+```
+
+## Functions
+
+### Function Arguments
+
+When objects are passed into a function as an argument, it is the actual object that's passed in, not a copy! Python uses a "pass by object" reference. The value of the reference is copied, not the value of the object.
+
+```
+# Case 1
+m = [9, 12, 15]
+def modify(k):
+  k.append(29)
+
+modify(m)
+print(m) => [9, 12, 15, 29]
+
+# Case 2
+f = [14, 23, 27]
+
+def replace(g):
+  g = [2, 3, 4]
+
+  
+replace(f)
+
+print(f) => [14, 23, 27] # Although f was passed in and g initially referenced this object, g was reassigned in the function and pointed to a separate object. g was rebound to another value. 
+```
+
+### Default arguments
+
+```
+def sum(a, b=2):
+  return a + b
+
+sum(2, 3) => 5
+sum(2) => 4
+```
+
+### Keyword arguments
+
+```
+def message(title, punctuation='!'):
+  return title + exclamation
+
+# Can be called in the following ways
+message('My message', '*') # by position
+message(punctuation='.', message='My message') # by keyword argument
 ```
 
 ## Strings
