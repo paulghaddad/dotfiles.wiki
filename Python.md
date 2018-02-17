@@ -202,6 +202,12 @@ Characteristics:
 * Single element tuples require an trailing comma: `('abc',)`
 * If you return multiple elements from a function, they are returned as a tuple.
 
+You can create a tuple from an iterable series of objects:
+
+```
+tuple([1, 2, 3]) => (1, 2, 3)
+```
+
 Tuple unpacking:
 
 ```
