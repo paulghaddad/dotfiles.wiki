@@ -7,6 +7,7 @@
 * [Loops](https://github.com/paulghaddad/dotfiles/wiki/Python#loops)
 * [Lists](https://github.com/paulghaddad/dotfiles/wiki/Python#lists)
 * [Tuples](https://github.com/paulghaddad/dotfiles/wiki/Python#tuples)
+* [Range](https://github.com/paulghaddad/dotfiles/wiki/Python#range)
 * [Dictionaries](https://github.com/paulghaddad/dotfiles/wiki/Python#dictionaries)
 * [Modules](https://github.com/paulghaddad/dotfiles/wiki/Python#modules)
 * [Command Line](https://github.com/paulghaddad/dotfiles/wiki/Python#command-line)
@@ -232,6 +233,21 @@ You can swap two variables in Python:
 a = 'hello'
 b = 'world'
 a, b = b, a
+```
+
+## Range
+
+* To construct: `range(5, 10) => 5, 6, 7, 8, 9`
+* To create a list: `list(range(5, 10) => [5, 6, 7, 8, 9]`
+* You can provide a step argument: `list(range(0, 2, 10)) => [0, 2, 4, 6, 8]`
+
+If you need a counter, use the `enumerate` function:
+
+```
+t = [1, 2, 3]
+
+for i, v in t:
+  ...
 ```
 
 ## Dictionaries
