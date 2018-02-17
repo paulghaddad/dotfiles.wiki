@@ -44,8 +44,8 @@ Useful functions with all objects:
 * `id(ojb)`: returns a unique identifier for an object.
 * `type(obj)`: returns the type of the object passed in.
 * `dir(obj)`: returns the attributes of an object.
-* `obj.__name__`: The string representation of an object.
-* `obj.__doc__`: The docstring for the object.
+* `obj.__name__`: The name of a function or module.
+* `obj.__doc__`: The docstring of a function or module.
 
 ## Functions
 
