@@ -274,6 +274,14 @@ for i, v in t:
 
 Mutable mappings of keys to values.
 
+Useful methods:
+* Constructor: `dict()`. Can pass in a list a key-value tuples or keyword arguments.
+* Shallow copy: `dictionary.copy()`or pass an existing dictionary to the `dict()` constructor.
+* Extend/Merge a dictionary: `dictionary.update(key1=value1, key2=value2)`. If there are duplicate values, the key-value pairs passed to update replace with existing key-value pairs.
+* Iterate by unpacking a tuple: `for k, v in dictionary`.
+* Test for membership: `in` and `not in` operators.
+* Remove an element by key: `del dictionary[key]`.
+
 ## Modules
 
 Importing modules:
