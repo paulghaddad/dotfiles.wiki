@@ -199,6 +199,26 @@ list('paul')
 => ['p', 'a', 'u', 'l']
 ```
 
+Useful methods:
+* Slicing: extracts parts of a list `seq[start:stop]`
+** `[:stop]` slices from the beginning to the stop position.
+** `[start:]` slices from the start position to the end.
+** `[:]` is an important idiom for copying a list.
+* Shallow copy a list: `seq.copy()` or `list(seq)`.z
+* Repeat lists using `*`: `seq * 3`
+* Find the position of an element: `seq.index(item) => index or ValueError`
+* Count matching elements: `seq.count(item)`
+* The `in` and `not in` operators test for membership.
+* Delete elements by index: `del seq[index]`.
+* Remove elements by value: `seq.remote(item)`.
+* Insert elements: `seq.insert(index, item)`.
+* Concatenate lists: `list_a + list_b` (results in a new list).
+* In-place extension of lists: `list_a += list_b` or `list_a.extend(list_b)`.
+* Reverse in-place: `list.reverse()`
+* Sort in-place: `list.sort()` (accepts reverse and key arguments).
+* Sort and return a new list: `sorted(list)`.
+* Reverse and return a new list: `reversed(list)`.
+
 ## Tuples
 
 Characteristics:
