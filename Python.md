@@ -9,6 +9,7 @@
 * [Tuples](https://github.com/paulghaddad/dotfiles/wiki/Python#tuples)
 * [Range](https://github.com/paulghaddad/dotfiles/wiki/Python#range)
 * [Dictionaries](https://github.com/paulghaddad/dotfiles/wiki/Python#dictionaries)
+* [Sets](https://github.com/paulghaddad/dotfiles/wiki/Python#sets)
 * [Modules](https://github.com/paulghaddad/dotfiles/wiki/Python#modules)
 * [Command Line](https://github.com/paulghaddad/dotfiles/wiki/Python#command-line)
 * [Exceptions](https://github.com/paulghaddad/dotfiles/wiki/Python#exceptions)
@@ -281,6 +282,31 @@ Useful methods:
 * Iterate by unpacking a tuple: `for k, v in dictionary`.
 * Test for membership: `in` and `not in` operators.
 * Remove an element by key: `del dictionary[key]`.
+
+## Sets
+
+Unordered collection of unique, immutable elements.
+
+Creating sets:
+* Create a set: `{1, 2, 3}`.
+* Create an empty set: `set()`.
+* Create a set from an iterable series of values: `set(list_a)`.
+
+Useful methods:
+* Membership: `in` and `not in`.
+* Add an element: `set_a.add(element)`.
+* Add multiple elements: `set_a.update([1, 2, 3])`.
+* Remove an element: `set_a.remove(element)` (raises KeyError if not present) or `set_a.discard(element)` (always succeeds).
+* Shallow copy: `set_a.copy()` or `set(set_a)`.
+
+Set algebra methods:
+* Union: `set_a.union(set_b)`.
+* Intersection: `set_a.intersection(set_b)`.
+* Difference (elements in set_a that aren't in set_b): `set_a.difference(set_b)`.
+* Symmetric Difference (elements that are in set_a and set_b but not both): `set_a.symmetric_difference(set_b)`.
+* Test whether one set is a subset of another: `set_a.issubset(set_b)`.
+* Test whether one set is a superset of another: `set_a.issuperset(set_b)`.
+* Test whether two sets have no common elements: `set_a.isdisjoint(set_b)`.
 
 ## Modules
 
