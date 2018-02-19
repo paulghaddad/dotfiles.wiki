@@ -390,6 +390,12 @@ try:
     # do stuff
 except (ValueError, TypeError):
     # handle both exceptions
+
+# You can get access to the Error object
+try:
+    # do stuff
+except ValueError as e:
+    # you can now interrogate e
 ```
 
 More fine-grained exception-handling:
