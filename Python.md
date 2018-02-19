@@ -313,6 +313,15 @@ Set algebra methods:
 
 **All comprehensions should be purely functional, with no side effects, such as printing to the console.**
 
+Useful built-in functions for iterables:
+* `any()`
+* `all()`
+* `zip()`
+* `sum()`
+* `min()`
+* `max()`
+* `enumerate()`
+
 ### List Comprehensions
 
 ```
@@ -433,9 +442,6 @@ This module contains a set of functions and generators for processing an iterabl
 Useful functions:
 * `count()`
 * `islice()`
-* `any()`
-* `all()`
-* `zip()`
 * `chain()`
 
 ## Modules
