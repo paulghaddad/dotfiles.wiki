@@ -422,16 +422,35 @@ except:
 else:
     else_body # rarely used; only executes if the try body of the code is successful
 finally:
-    finally_body # executes after the try, except and else blocks are finished
+    finally_body # executes after the try, except and else blocks are finished. They let you clean up whether an operation succeeds or not.
 ```
-
-
 
 ### Raise an Exception
 
 ```
 raise exception(args)
 ```
+
+### Exceptions as part of an API
+
+Callers should be able to use functions and know what errors to expect. Then they can write code to handle these.
+
+```
+# sqrt is the function we're consuming/calling
+
+try:
+  sqrt(9)
+  sqrt(-1) # we expect our function to return an exception
+except ValueError as e: # this is error-handling code on the consumer's side
+  # print info
+```
+
+### Good practices
+
+1. Use common or existing exception types when possible instead of creating custom exceptions.**
+2. Don't guard against type errors.
+3. Ask for forgiveness later: don't check for all possible pre-conditions before executing code. Simply execute the code and have a `except` block deal with any issues.
+
 
 ### Types of Python Exceptions
 
