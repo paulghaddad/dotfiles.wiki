@@ -396,6 +396,13 @@ try:
     # do stuff
 except ValueError as e:
     # you can now interrogate e
+
+# Handle and then re-raise the error
+try:
+    # do stuff
+except ValueError:
+    # handling code
+    raise
 ```
 
 More fine-grained exception-handling:
