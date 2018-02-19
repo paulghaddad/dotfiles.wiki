@@ -426,6 +426,16 @@ list(million_squares)
 sum(million_squares)
 ```
 
+### itertools
+
+This module contains a set of functions and generators for processing an iterable series of data:
+
+Useful functions:
+* `count()`
+* `islice()`
+* `any()`
+* `all()`
+
 ## Modules
 
 Importing modules:
