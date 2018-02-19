@@ -121,11 +121,11 @@
 
 ## LambdaCS JavaScript Notes
 
-* [JS I](https://github.com/paulghaddad/Precourse/tree/master/Lesson4-JS-I)
-** Introduction to Javascript
-** Variables
-** Strings, Numbers, and Booleans
-** Math
-** Introduction to Functions
-** Control Flow and Comparison Operators
-** Introduction to Node and NPM
+[JS I](https://github.com/paulghaddad/Precourse/tree/master/Lesson4-JS-I)
+* Introduction to Javascript
+* Variables
+* Strings, Numbers, and Booleans
+* Math
+* Introduction to Functions
+* Control Flow and Comparison Operators
+* Introduction to Node and NPM
