@@ -436,6 +436,7 @@ Useful functions:
 * `any()`
 * `all()`
 * `zip()`
+* `chain()`
 
 ## Modules
 
