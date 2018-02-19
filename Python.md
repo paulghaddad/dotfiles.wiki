@@ -384,6 +384,12 @@ try:
     # do stuff
 except Exception:
     # handle exceptions
+
+# The except handler accepts multiple error types as a tuple
+try:
+    # do stuff
+except (ValueError, TypeError):
+    # handle both exceptions
 ```
 
 More fine-grained exception-handling:
