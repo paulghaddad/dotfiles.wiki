@@ -318,11 +318,8 @@ Set algebra methods:
 ```
 words = ['I', 'love', 'python']
 word_lengths = [len(word) for word in words]
-```
 
 # Any iterable can be used, for example, range
-
-```
 [factorial(f) for f in range(20)]
 ```
 
