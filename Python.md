@@ -397,7 +397,35 @@ g = gen123() # this gives us a generator object
 next(g)
 => 1
 next(g)
+=> 2
+next(g)
+=> 3
+next(g)
+=> StopIteration Exception
+
+# Generators can be used in for loops
+for v in gen123():
+    print(v)
+
 => 1
+=> 2
+=> 3
+```
+
+Each time you create a generator object, it is independent of any other generator object created from the same generator function.
+
+## Generator Expressions
+
+Take the form: `(expr(item) for item in iterable)`.
+
+```
+million_squares = (x * x for x in range(1, 1000001)) # this yields a generator object
+
+# To force evaluation
+list(million_squares)
+
+# You can supply a generator object to a function like sum
+sum(million_squares)
 ```
 
 ## Modules
