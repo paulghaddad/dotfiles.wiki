@@ -435,6 +435,7 @@ Useful functions:
 * `islice()`
 * `any()`
 * `all()`
+* `zip()`
 
 ## Modules
 
