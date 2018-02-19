@@ -129,3 +129,11 @@
 * Introduction to Functions
 * Control Flow and Comparison Operators
 * Introduction to Node and NPM
+
+[JS II](https://github.com/paulghaddad/Precourse/tree/master/Lesson5-JS-II)
+* Undefined and Null
+* Comparison Operators (continued)
+* Control Flow (continued)
+* Logical Operators
+* `for` Loops
+* `arguments`
