@@ -318,6 +318,7 @@ Set algebra methods:
 ```
 words = ['I', 'love', 'python']
 word_lengths = [len(word) for word in words]
+```
 
 # Any iterable can be used, for example, range
 
@@ -337,7 +338,7 @@ word_lengths = {len(word) for word in words} # This will eliminate duplicate val
 ```
 country_to_capital = {'United States': 'Washington', 'Britain': 'London'}
 
-# Using comprehensions, we can invert the dictionary
+Using comprehensions, we can invert the dictionary
 capital_to_country = {capital: country for country, capital in country_to_capital.items()}
 ```
 
