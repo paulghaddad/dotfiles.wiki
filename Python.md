@@ -349,6 +349,57 @@ All the comprehensions support a filtering predicate:
 [x for x in range(10) if is_prime(x)]
 ```
 
+### Iteration Protocols
+
+* **Iterable Protocol**: Iterable objects can be passed to the built-in `iter()` function to get an iterator: `iterator = iter(iterable)`
+* **Iterator Protocol**: Iterator objects can be passed to the built-in `next()` function to fetch the next item: `item = next(iterator)`
+
+```
+iterable = ['Spring', 'Summer', 'Autumn', 'Winter']
+iterator = iter(iterable)
+next(iterator)
+=> 'Spring'
+next(iterator)
+=> 'Summer'
+next(iterator)
+=> 'Autumn'
+next(iterator)
+=> 'Winter'
+next(iterator)
+=> StopIteration Exception
+```
+
+Using the fact that an exception is raised, idioms such as the following are possible:
+
+```
+def first(iterable):
+    iterator = iter(iterable)
+    try:
+        return next(iterator)
+    except StopIteration:
+        raise ValueError('iterable is empty')
+```
+
+### Generators
+
+* Specify iterable sequences: all generators are iterators.
+* Generators are lazily evaluated; the next value in the sequence is computed on demand.
+* Can model infinite sequences
+
+```
+def gen123():
+    yield 1
+    yield 2
+    yield 3
+
+g = gen123() # this gives us a generator object
+
+next(g)
+=> 1
+next(g)
+=> 1
+```
+
 ## Modules
 
 Importing modules:
