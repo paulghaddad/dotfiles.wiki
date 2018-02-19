@@ -311,7 +311,7 @@ Set algebra methods:
 
 ## Iterables
 
-**All comprehensions should be purely functional, with no side effects, such as printing to the console.
+**All comprehensions should be purely functional, with no side effects, such as printing to the console.**
 
 ### List Comprehensions
 
