@@ -10,6 +10,7 @@
 * [Range](https://github.com/paulghaddad/dotfiles/wiki/Python#range)
 * [Dictionaries](https://github.com/paulghaddad/dotfiles/wiki/Python#dictionaries)
 * [Sets](https://github.com/paulghaddad/dotfiles/wiki/Python#sets)
+* [Iterables](https://github.com/paulghaddad/dotfiles/wiki/Python#iterables)
 * [Modules](https://github.com/paulghaddad/dotfiles/wiki/Python#modules)
 * [Command Line](https://github.com/paulghaddad/dotfiles/wiki/Python#command-line)
 * [Exceptions](https://github.com/paulghaddad/dotfiles/wiki/Python#exceptions)
@@ -307,6 +308,46 @@ Set algebra methods:
 * Test whether one set is a subset of another: `set_a.issubset(set_b)`.
 * Test whether one set is a superset of another: `set_a.issuperset(set_b)`.
 * Test whether two sets have no common elements: `set_a.isdisjoint(set_b)`.
+
+## Iterables
+
+**All comprehensions should be purely functional, with no side effects, such as printing to the console.
+
+### List Comprehensions
+
+```
+words = ['I', 'love', 'python']
+word_lengths = [len(word) for word in words]
+
+# Any iterable can be used, for example, range
+
+```
+[factorial(f) for f in range(20)]
+```
+
+### Set Comprehensions
+
+```
+words = ['I', 'love', 'python']
+word_lengths = {len(word) for word in words} # This will eliminate duplicate values in the word_lengths set
+```
+
+### Dictionary Comprehensions
+
+```
+country_to_capital = {'United States': 'Washington', 'Britain': 'London'}
+
+# Using comprehensions, we can invert the dictionary
+capital_to_country = {capital: country for country, capital in country_to_capital.items()}
+```
+
+### Filtering Predicates
+
+All the comprehensions support a filtering predicate:
+
+```
+[x for x in range(10) if is_prime(x)]
+```
 
 ## Modules
 
