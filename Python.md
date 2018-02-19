@@ -447,7 +447,7 @@ except ValueError as e: # this is error-handling code on the consumer's side
 
 ### Good practices
 
-1. Use common or existing exception types when possible instead of creating custom exceptions.**
+1. Use common or existing exception types when possible instead of creating custom exceptions.
 2. Don't guard against type errors.
 3. Ask for forgiveness later: don't check for all possible pre-conditions before executing code. Simply execute the code and have a `except` block deal with any issues.
 
