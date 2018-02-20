@@ -5,8 +5,7 @@
 * [Arrays](#arrays)
 * [Maps](#maps)
 * [Sets](#sets)
-
-# Lambda School CS Notes
+* [Lambda School JavaScript Notes](https://github.com/paulghaddad/dotfiles/wiki/JavaScript#lambdacs-javascript-notes)
 
 ## Grammar and Types
 
