@@ -6,6 +6,8 @@
 * [Maps](#maps)
 * [Sets](#sets)
 
+# Lambda School CS Notes
+
 ## Grammar and Types
 
 * [Basic Syntax and Comments](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#Basics)
@@ -137,3 +139,7 @@
 * Logical Operators
 * `for` Loops
 * `arguments`
+
+[JS III](https://github.com/paulghaddad/Precourse/tree/master/Lesson6-JS-III)
+* Introduction to arrays
+* for Loops with arrays
