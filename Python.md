@@ -681,13 +681,60 @@ error code: 3
 
 ## Classes
 
-To define a class and initialize instance variables:
+### Class Basics
 
 ```
-class Circle:
-    def __init__(self, radius):
-        self.radius = radius
+class Flight:
+    # Define an initializer, which is not a constructor. It modifies an already-created object.
+    def __init__(self, number):
+        self._number = number # prefixed with an underscore because it's an implementation detail. It is distinct from the #number instance method
+   
+    # Defining an instance method
+    def number(self):
+        return self._number
+
+f = Flight(16)
+f.number() => 16
 ```
+
+### Class and OO Example
+
+```
+class Flight:
+    def __init__(self, number, aircraft):
+        self._number = number
+        # Example of composition
+        self._aircraft = aircraft
+   
+    def number(self):
+        return self._number
+
+    def aircraft_model(self):
+        # This follows the Law of Demeter because
+        # the Flight class is delegating the model() call to the 
+        # Aircraft class instead of reaching in: Flight().aircraft().model()
+        return self._aircraft.model()
+
+class Aircraft:
+    def __init__(self, registration, model, num_rows, num_seats_per_row):
+        self._registration = registration
+        self._model = model
+        self._num_rows = num_rows
+        self._num_seats_per_row = num_seats_per_row
+
+    def registration(self):
+        return self._registration
+
+    def model(self):
+        return self._model
+
+aircraft = Aircraft("123", "Boeing 777", num_rows=100, num_seats_per_row= 9)
+flight = Flight("BA796", aircraft)
+
+flight.aircraft_model => "Boeing 777"
+```
+
+
 
 ## Tips
 
