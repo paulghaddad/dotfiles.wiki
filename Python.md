@@ -734,7 +734,50 @@ flight = Flight("BA796", aircraft)
 flight.aircraft_model => "Boeing 777"
 ```
 
+### Inheritance
 
+```
+# This is an Abstract Base Class because it is not useful on it's own
+# It requires a seating_plan method, which is defined on the child classes
+class Aircraft:
+
+    def self.__init__(self, registration):
+        self._registration = registration
+
+    def registration(self):
+        return self._registration
+
+    def num_seats(self):
+        rows, row_seats = self.seating_plan()
+        return len(rows) * len(row_seats)
+
+# Defining inheritance
+class AirbusA319(Aircraft):
+
+    def model(self):
+        return 'Airbus A319'
+
+    def seating_plan(self):
+        return range(1, 23), 'ABCDEF'
+
+class Boeing777(Aircraft):
+
+    def model(self):
+        return 'Boeing 777'
+
+    def seating_plan(self):
+        return range(1, 56), 'ABCDEFGHJK'
+```
+
+### OO Principles in Python
+
+Use Function Objects: Don't feel compelled to create classes without good reason. You can achieve good OO with simple functions. Remember functions are objects, too.
+
+Tell, Don't Ask: We tell objects what to do; we don't ask for their state.
+
+Polymorphism: Using objects of different types through a common interface.
+
+Duck Typing: An object's fitness for purpose is determined by the attributes the object has at the **time of use**.
 
 ## Tips
 
