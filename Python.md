@@ -15,6 +15,7 @@
 * [Command Line](https://github.com/paulghaddad/dotfiles/wiki/Python#command-line)
 * [Exceptions](https://github.com/paulghaddad/dotfiles/wiki/Python#exceptions)
 * [Classes](https://github.com/paulghaddad/dotfiles/wiki/Python#classes)
+* [Files and Resources](https://github.com/paulghaddad/dotfiles/wiki/Python#files-and-resources)
 * [Tips](https://github.com/paulghaddad/dotfiles/wiki/Python#tips)
 
 ## Objects
@@ -778,6 +779,37 @@ Tell, Don't Ask: We tell objects what to do; we don't ask for their state.
 Polymorphism: Using objects of different types through a common interface.
 
 Duck Typing: An object's fitness for purpose is determined by the attributes the object has at the **time of use**.
+
+## Files and Resources
+
+### Working with files:
+
+Useful methods:
+* Open a file: `open()`
+* Write to a file: `write()`
+* Closing a file: `close()`
+* Move the file cursor to a specific part of the file: `seek(position)`
+* Read a line: `readline()`
+* Read all lines into a list: `readlines()`
+* Write an iterable series of lines: `writelines()`
+
+### Files as Iterators
+
+```
+f = open('filename.txt', mode='rt', encoding='utf-8') 
+for line in f:
+    print(line)
+f.close()
+
+### Context Managers
+
+Used for resource clean-up. `open()` returns a context manager, for example.
+
+There is no need to close the file using context managers.
+```
+with open('filename.txt', mode='rt', encoding='utf-8') as f:
+    ## process file
+```
 
 ## Tips
 
