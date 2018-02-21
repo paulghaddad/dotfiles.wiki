@@ -142,3 +142,10 @@
 [JS III](https://github.com/paulghaddad/Precourse/tree/master/Lesson6-JS-III)
 * Introduction to arrays
 * for Loops with arrays
+
+[JS IV](https://github.com/paulghaddad/Precourse/tree/master/Lesson7-JS-IV)
+* Introduction to Objects
+* Methods
+* for...in Loops
+* The `this` Keyword
+* Objects in Javascript
