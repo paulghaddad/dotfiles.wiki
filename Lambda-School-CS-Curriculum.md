@@ -12,3 +12,5 @@ Completed the following projects:
 * [Basic JavaScript Mini](https://github.com/paulghaddad/Basic-JavaScript-Mini)
 * [Basic JavaScript](https://github.com/paulghaddad/Basic-JavaScript)
 * [JavaScript I](https://github.com/paulghaddad/JavaScript-I)
+
+For future practice, the `Basic JavaScript` and `JavaScript I` projects are good to do in tandem. Also, the JavaScript Ninja is a great reference for this material.
