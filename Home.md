@@ -17,3 +17,4 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 * [Gitsh](https://github.com/paulghaddad/dotfiles/wiki/Gitsh)
 
 ## Notes
+* [Lambda School CS Curriculum](https://github.com/paulghaddad/dotfiles/wiki/lambda-school-cs-curriculum)
