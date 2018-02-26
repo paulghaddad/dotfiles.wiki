@@ -149,3 +149,7 @@
 * for...in Loops
 * The `this` Keyword
 * Objects in Javascript
+
+[JV V](https://github.com/paulghaddad/Precourse/tree/master/Lesson8-JS-V)
+* Classes
+* `prototype`
