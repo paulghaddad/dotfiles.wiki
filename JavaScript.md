@@ -150,6 +150,10 @@
 * The `this` Keyword
 * Objects in Javascript
 
-[JV V](https://github.com/paulghaddad/Precourse/tree/master/Lesson8-JS-V)
+[JS V](https://github.com/paulghaddad/Precourse/tree/master/Lesson8-JS-V)
 * Classes
 * `prototype`
+
+[JS VI](https://github.com/paulghaddad/Precourse/tree/master/Lesson9-JS-VI)
+* Callbacks
+* More Array Methods
