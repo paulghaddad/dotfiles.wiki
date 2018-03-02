@@ -110,7 +110,7 @@
 * [Inheritance and the Prototype Chain](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Inheritance_and_the_prototype_chain)
 * [Object.setPrototypeOf](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/setPrototypeOf)
 
-### Object Contruction
+### Object Construction
 
 * The `new` keyword creates a new object based on a constructor function.
 * Relationship between functions and prototype.
