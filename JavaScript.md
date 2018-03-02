@@ -91,7 +91,81 @@
 * [async](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function)
 * [await](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await)
 
-## Arrays
+## Objects
+
+### Prototypes
+
+* The prototype chain
+* `Object.setPrototypeOf`
+* Delegation
+
+### MDN Reference:
+* [Object Prototypes](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/Object_prototypes)
+* [Object.Prototype](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/prototype)
+* [Inheritance and the Prototype Chain](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Inheritance_and_the_prototype_chain)
+* [Object.setPrototypeOf](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/setPrototypeOf)
+
+### Object Contruction
+
+* The `new` keyword creates a new object based on a constructor function.
+* Relationship between functions and prototype.
+
+![Functions and Prototypes](https://github.com/paulghaddad/dotfiles/blob/master/functions_and_prototypes.png)
+* The `constructor` property.
+* Achieving a prototype chain:
+
+```
+function Person() {}
+Person.prototype.dance = function() {}
+
+function Ninja() {}
+Ninja.prototype = new Person()
+
+// Reset constructor property of subclass constructor:
+Object.defineProperty(Ninja.prototype, "constructor", {
+  enumerable: false,
+  value: Ninja,
+  writable: true
+});
+```
+
+* Object properties:
+** configurable
+** enumerable
+** value
+** writable
+** get
+** set
+* `Object.defineProperty`
+* `instanceof`
+
+### MDN Reference
+
+* [Constructors](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/constructor)
+* [Constructor property](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/constructor)
+* [Details of the Object Model](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Details_of_the_Object_Model)
+* [Object.defineProperty](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty)
+* [instanceof](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/instanceof)
+
+### Classes
+
+* Syntactic sugar over prototype lookup.
+* Static methods
+* Inheritance
+
+### Getters and Setters
+
+* Object getters and setters
+* Use `Object.defineProperty` to create getters and setters.
+* Computed properties
+
+### Proxies
+
+* Traps: functions that are called when certain actions are performed on the Proxy object.
+* There are numerous traps, such as get, set, construct, apply, enumerate.
+* Proxies have performance issues.
+
+### Arrays
 
 * Creating: `[]` and `Array()`.
 * Adding and removing: `push()`; `unshift()`; `pop()`; `shift()`.
@@ -107,13 +181,13 @@
 ** Sorting: `sort()`
 ** Aggregating: `reduce()`
 
-## Maps
+### Maps
 
 * Don't use objects as maps.
 * Methods: `set()`; `get()`; `has()`; delete()`; `clear()`
 * Iterating: `for...of` loops; `keys()`; `values()`
 
-## Sets
+### Sets
 
 * Methods: `has()`; `add()`; `size`; `for...of`
 * Union of sets: Just create a new set consisting of two sets or arrays: `new Set([...arr1, ...arr2])`
