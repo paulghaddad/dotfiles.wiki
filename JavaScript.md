@@ -2,9 +2,14 @@
 * [Grammar and Types](#grammar-and-types)
 * [Functions](#functions)
 * [Generators and Promises](#generators-and-promises)
-* [Arrays](#arrays)
-* [Maps](#maps)
-* [Sets](#sets)
+* [Objects](#objects)
+** [Prototypes](#prototypes)
+** [Object Construction](#object-construction)
+** [Classes](#classes)
+** [Proxies](#proxies)
+** [Arrays](#arrays)
+** [Maps](#maps)
+** [Sets](#sets)
 * [Lambda School JavaScript Notes](https://github.com/paulghaddad/dotfiles/wiki/JavaScript#lambdacs-javascript-notes)
 
 ## Grammar and Types
