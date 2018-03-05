@@ -236,3 +236,6 @@ Object.defineProperty(Ninja.prototype, "constructor", {
 [JS VI](https://github.com/paulghaddad/Precourse/tree/master/Lesson9-JS-VI)
 * Callbacks
 * More Array Methods
+
+[JS VII](https://github.com/paulghaddad/Precourse/tree/master/Lesson10-JS-VII)
+* Closure
