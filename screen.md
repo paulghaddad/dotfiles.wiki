@@ -5,6 +5,7 @@
 * Detach from session: `screen -d`
 * Resume session: `screen -r`
 * To detach from a running session: `ctr-a d`
+* Kill a session: attach to the screen and `ctl-a :quit`
 
 # References
 
