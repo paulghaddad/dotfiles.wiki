@@ -241,3 +241,4 @@ Object.defineProperty(Ninja.prototype, "constructor", {
 * Closure
 
 [JS VIII](https://github.com/paulghaddad/Precourse/tree/master/Lesson11-JS-VIII)
+* Recursion
