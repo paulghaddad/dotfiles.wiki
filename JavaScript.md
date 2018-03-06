@@ -239,3 +239,5 @@ Object.defineProperty(Ninja.prototype, "constructor", {
 
 [JS VII](https://github.com/paulghaddad/Precourse/tree/master/Lesson10-JS-VII)
 * Closure
+
+[JS VIII](https://github.com/paulghaddad/Precourse/tree/master/Lesson11-JS-VIII)
