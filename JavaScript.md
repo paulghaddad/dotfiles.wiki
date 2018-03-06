@@ -199,6 +199,26 @@ Object.defineProperty(Ninja.prototype, "constructor", {
 * Intersection: Use `filter()` combined with `has()`.
 * Difference: Use `filter()` combined with `!has()`.
 
+### Regular Expressions
+* Basics
+  * Regular Expression literals vs. `RegExp` objects.
+  * Flags: `i; g; m; y; u`
+* Terms and operators
+  * Exact matching: `/test/`
+  * Matching from a set of characters: `[abc][^abc`
+  * Repeated occurrences: `?; +; *; {}`
+  * Greedy vs. Non-greedy: Greedy by default; use `?` to make non-greedy.
+  * Grouping: `/(ab)+/`
+  * Alteration (or): `/a|b/`
+  * Backreferences: `/^([atn])a\1/` (the `\1` evaluates to the first capture group)
+* Regex compilation and execution
+* Capturing matches
+  * The `match` method
+  * Referencing captures
+  * Non-capturing groups: `?:`
+* The `replace` method
+
+
 ## LambdaCS JavaScript Notes
 
 [JS I](https://github.com/paulghaddad/Precourse/tree/master/Lesson4-JS-I)
