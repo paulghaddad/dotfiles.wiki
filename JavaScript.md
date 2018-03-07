@@ -228,8 +228,8 @@ Object.defineProperty(Ninja.prototype, "constructor", {
   * Default exports
   * Renaming exports and imports
 ### MDN Reference
-[import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)
-[export](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export)
+* [import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)
+* [export](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export)
 
 ## LambdaCS JavaScript Notes
 
