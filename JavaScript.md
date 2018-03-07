@@ -10,6 +10,7 @@
   * [Arrays](#arrays)
   * [Maps](#maps)
   * [Sets](#sets)
+* [Code Modularization](#code-modularization)
 * [Lambda School JavaScript Notes](https://github.com/paulghaddad/dotfiles/wiki/JavaScript#lambdacs-javascript-notes)
 
 ## Grammar and Types
@@ -218,6 +219,17 @@ Object.defineProperty(Ninja.prototype, "constructor", {
   * Non-capturing groups: `?:`
 * The `replace` method
 
+## Code Modularization
+* The module pattern
+  * Extending modules
+  * Shortcomings of the module pattern: can't share state within module extensions and dependency management
+* ES6 Modules
+  * Exporting and importing modules
+  * Default exports
+  * Renaming exports and imports
+### MDN Reference
+[import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)
+[export](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export)
 
 ## LambdaCS JavaScript Notes
 
