@@ -3,6 +3,8 @@
 * [DOM Attributes and Properties](#dom-attributes-and-properties)
 * [Styling Attributes](#styling-attributes)
 
+***
+
 ## Injecting HTML
 
 * [createElement](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement)
