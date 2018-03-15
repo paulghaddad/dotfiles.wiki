@@ -1,6 +1,7 @@
 * [Injecting HTML](#injecting-html)
 * [DOM Attributes and Properties](#dom-attributes-and-properties)
 * [Styling Attributes](#styling-attributes)
+* [Resources](https://github.com/paulghaddad/Precourse/tree/master/Lesson12-DOM)
 
 ***
 
@@ -21,3 +22,7 @@
 * Computed styles:
   * [getComputedStyle](https://developer.mozilla.org/en-US/docs/Web/API/Window/getComputedStyle)
   * [getPropertyValue](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/getPropertyValue)
+
+## Resources
+
+* [Lambda School Precourse Lesson 12 Notes](https://github.com/paulghaddad/Precourse/tree/master/Lesson12-DOM)
