@@ -6,7 +6,7 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 
 ## Browsers
 
-* [DOM](https://github.com/paulghaddad/dotfiles/wiki/DOM)
+* [Working the DOM](https://github.com/paulghaddad/dotfiles/wiki/Working-the-DOM)
 
 ## Unix Command Line
 
