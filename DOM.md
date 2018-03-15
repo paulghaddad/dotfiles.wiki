@@ -1,4 +1,3 @@
-# DOM
 * [Injecting HTML](#injecting-html)
 * [DOM Attributes and Properties](#dom-attributes-and-properties)
 * [Styling Attributes](#styling-attributes)
