@@ -4,6 +4,10 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 
 * [JavaScript](https://github.com/paulghaddad/dotfiles/wiki/JavaScript)
 
+## Browsers
+
+* [DOM](https://github.com/paulghaddad/dotfiles/wiki/DOM)
+
 ## Unix Command Line
 
 * [Shell Operators](https://github.com/paulghaddad/dotfiles/wiki/Shell-Operators)
