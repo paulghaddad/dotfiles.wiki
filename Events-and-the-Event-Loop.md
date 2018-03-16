@@ -1,0 +1,28 @@
+* [Event Loop](#event-loop)
+* [Timeouts](#timeouts)
+
+***
+
+# Event Loop
+
+* Has at least two queues, one for macrotasks, another for microtasks.
+* Resources:
+  * [Event Loop](https://developer.mozilla.org/en-US/docs/Web/JavaScript/EventLoop)
+
+# Timeouts
+* `setTimeout`, `clearTimeout`, `setInterval`, `clearInterval`
+* Use times to break up long-running tasks so the event queue isn't tied up and the page can re-render throughout the divided up tasks.
+* Resources:
+  * [setTimeout](https://developer.mozilla.org/en-US/docs/Talk:DOM/window.setTimeout)
+
+# Event Propogation
+* Capturing phase (top to bottom) => pass in `true` to `addEventListener`.
+* Bubbling phase (bottom to top) => pass in `false` to `addEventListener`.
+* In event handlers, `this` refers to the element the handler is registered on. `event.target` is the element the event occurred on and can be different because of event propogation.
+* Event delegation: Put a handler on an ancestor element and use event bubbling to perform actions on the decedents.
+* Custom events
+* Resources
+  * [Event propogation](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Events)
+  * [addEventListener](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)
+  * [Custom events](https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent/CustomEvent)
+
