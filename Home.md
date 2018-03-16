@@ -7,6 +7,7 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 ## Browsers
 
 * [Working the DOM](https://github.com/paulghaddad/dotfiles/wiki/Working-the-DOM)
+* [Events and the Event Loop](https://github.com/paulghaddad/dotfiles/wiki/Events-and-the-Event-Loop)
 
 ## Unix Command Line
 
