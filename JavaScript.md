@@ -11,6 +11,7 @@
   * [Maps](#maps)
   * [Sets](#sets)
 * [Code Modularization](#code-modularization)
+* [Destructuring](#destructuring) 
 * [Lambda School JavaScript Notes](https://github.com/paulghaddad/dotfiles/wiki/JavaScript#lambdacs-javascript-notes)
 
 ## Grammar and Types
@@ -231,6 +232,10 @@ Object.defineProperty(Ninja.prototype, "constructor", {
 ### MDN Reference
 * [import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)
 * [export](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export)
+
+## Destructuring
+
+* [MDN Reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment)
 
 ## LambdaCS JavaScript Notes
 
