@@ -1,3 +1,7 @@
+# Todo
+* Read https://reactjs.org/docs/reconciliation.html
+* React Tutorial: https://reactjs.org/docs/hello-world.html
+
 # Learning Resources
 
 * [Lambda School React Intro Video](https://www.youtube.com/watch?v=Ty9DTVIaATY)
