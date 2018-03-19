@@ -13,6 +13,10 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 
 * [Shell Operators](https://github.com/paulghaddad/dotfiles/wiki/Shell-Operators)
 
+## Tools
+
+* [React](https://github.com/paulghaddad/dotfiles/wiki/React)
+
 ## Workflow Tools
 
 * [Aliases](https://github.com/paulghaddad/dotfiles/wiki/Aliases)
