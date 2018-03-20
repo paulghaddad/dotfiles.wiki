@@ -16,6 +16,7 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 ## Tools
 
 * [React](https://github.com/paulghaddad/dotfiles/wiki/React)
+* [Yarn](https://github.com/paulghaddad/dotfiles/wiki/Yarn)
 
 ## Workflow Tools
 
