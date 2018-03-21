@@ -6,8 +6,8 @@
 
 ## Top-Level API
 * [Reference](https://reactjs.org/docs/react-api.html)
-  * Components
-  * Creating React Elements
+  * Components (`React.Component`, `React.PureComponent`)
+  * Creating React Elements (`createElement()`, `createFactory()`)
   * Transforming Elements
   * Fragments
 
