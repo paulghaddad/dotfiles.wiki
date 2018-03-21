@@ -2,6 +2,15 @@
 * Read https://reactjs.org/docs/reconciliation.html
 * React Tutorial: https://reactjs.org/docs/hello-world.html
 
+# React API
+
+## Top-Level API
+* [Reference](https://reactjs.org/docs/react-api.html)
+  * Components
+  * Creating React Elements
+  * Transforming Elements
+  * Fragments
+
 # Learning Resources
 
 * [Lambda School React Intro Video](https://www.youtube.com/watch?v=Ty9DTVIaATY)
