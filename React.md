@@ -2,6 +2,8 @@
 * Read https://reactjs.org/docs/reconciliation.html
 * React Tutorial: https://reactjs.org/docs/hello-world.html
 
+***
+
 * [React API](#react-api)
 * [JSX](#jsx)
 * [Learning Resources](#learning-resources)
