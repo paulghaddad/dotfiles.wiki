@@ -2,6 +2,14 @@
 * Read https://reactjs.org/docs/reconciliation.html
 * React Tutorial: https://reactjs.org/docs/hello-world.html
 
+* [React API](#react-api)
+* [JSX](#jsx)
+* [Learning Resources](#learning-resources)
+* [References](#references)
+
+***
+
+
 # React API
 
 ## Top-Level API
@@ -10,6 +18,9 @@
   * Creating React Elements (`createElement()`, `createFactory()`)
   * Transforming Elements
   * Fragments
+
+# JSX
+* [JSX in depth](https://reactjs.org/docs/jsx-in-depth.html)
 
 # Learning Resources
 
