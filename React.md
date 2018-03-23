@@ -6,6 +6,7 @@
 
 * [React API](#react-api)
 * [JSX](#jsx)
+* [Styles of writing components](#styles-of-writing-components)
 * [Learning Resources](#learning-resources)
 * [References](#references)
 
@@ -15,6 +16,7 @@
 # React API
 
 ## Top-Level API
+
 * [Reference](https://reactjs.org/docs/react-api.html)
   * Components (`React.Component`, `React.PureComponent`)
   * Creating React Elements (`createElement()`, `createFactory()`)
@@ -22,7 +24,17 @@
   * Fragments
 
 # JSX
+
 * [JSX in depth](https://reactjs.org/docs/jsx-in-depth.html)
+
+# Styles of writing components
+
+* [Basic functional component](https://github.com/paulghaddad/React-I-Demo/tree/master/src/ex1)
+* [Basic class component](https://github.com/paulghaddad/React-I-Demo/tree/master/src/ex2)
+* [Class component with state](https://github.com/paulghaddad/React-I-Demo/tree/master/src/ex3)
+* [Class component updating state](https://github.com/paulghaddad/React-I-Demo/tree/master/src/ex4)
+* [Class component iterating over state](https://github.com/paulghaddad/React-I-Demo/tree/master/src/ex5)
+* [Parent and child components](https://github.com/paulghaddad/React-I-Demo/tree/master/src/ex6)
 
 # Learning Resources
 
