@@ -20,3 +20,9 @@
   * [Scatter plots](https://matplotlib.org/api/_as_gen/matplotlib.pyplot.scatter.html#matplotlib.pyplot.scatter)
   * [Histograms](https://matplotlib.org/api/_as_gen/matplotlib.pyplot.hist.html#matplotlib.pyplot.hist)
   * Customizing plots with labels, ticks, sizes and colors
+
+* Dictionaries and Pandas
+  * Dictionaries: Creating and manipulating
+  * [Pandas](http://pandas.pydata.org/pandas-docs/stable/): Useful data structures to store tabular data. 
+    * Creating, indexing and selecting data frames
+    * `loc` and `iloc` for advanced observation selection
