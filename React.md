@@ -39,7 +39,7 @@
 # State
 
 * Properties are immutable in the current component; only the parent can pass down new properties.
-* State is a mutable data store of components that is self-contained within the component. States are defined in the component itself, whereas properties as passed down from parent components.
+* State is a mutable data store of components that is self-contained within the component. States are defined in the component itself, whereas properties as passed down from parent components. You can only change the value of a property from the parent, not the component. Properties determine the view upon creation, and then they remain static. The state, on the other hand, is set and updated by the object/component.
 * Only set state (`this.state = ...` inside the class constructor). To set update it, use `setState`.
 * `setState` triggers a re-render of the component.
 
