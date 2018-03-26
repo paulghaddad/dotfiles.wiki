@@ -42,7 +42,8 @@
 * State is a mutable data store of components that is self-contained within the component.
 
 ## Reference
-* [state](https://reactjs.org/docs/react-component.html#state)
+* [React.Component.state](https://reactjs.org/docs/react-component.html#state)
+* [React.Component.setState](https://reactjs.org/docs/react-component.html#setstate)
 
 # Styles of writing components
 
