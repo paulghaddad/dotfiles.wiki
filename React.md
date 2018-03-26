@@ -52,6 +52,7 @@
 
 * Basic functional/stateless component
   * Has no states or components or any other React lifecycle events/methods. The purpose is just to render the view.
+  * [React documentation](https://reactjs.org/docs/components-and-props.html#functional-and-class-components)
   * [Example](https://github.com/paulghaddad/React-I-Demo/tree/master/src/ex1)
 * [Basic class component](https://github.com/paulghaddad/React-I-Demo/tree/master/src/ex2)
 * [Class component with state](https://github.com/paulghaddad/React-I-Demo/tree/master/src/ex3)
