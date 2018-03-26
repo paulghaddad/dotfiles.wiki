@@ -32,15 +32,17 @@
 
 # JSX
 
+## Reference
+
 * [JSX in depth](https://reactjs.org/docs/jsx-in-depth.html)
-
-
-# State
 
 # State
 
 * Properties are immutable in the current component; only the parent can pass down new properties.
 * State is a mutable data store of components that is self-contained within the component.
+
+## Reference
+* [state](https://reactjs.org/docs/react-component.html#state)
 
 # Styles of writing components
 
