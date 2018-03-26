@@ -44,6 +44,8 @@
 * Only set state (`this.state = ...` inside the class constructor). To set update it, use `setState`.
 * `setState` triggers a re-render of the component.
 
+![Props vs. State](https://github.com/paulghaddad/dotfiles/blob/master/images/react-props-and-state.png)
+
 ## Reference
 * [React.Component.state](https://reactjs.org/docs/react-component.html#state)
 * [React.Component.setState](https://reactjs.org/docs/react-component.html#setstate)
