@@ -119,7 +119,7 @@
 * The `new` keyword creates a new object based on a constructor function.
 * Relationship between functions and prototype.
 
-![Functions and Prototypes](https://github.com/paulghaddad/dotfiles/blob/master/functions_and_prototypes.png)
+![Functions and Prototypes](https://github.com/paulghaddad/dotfiles/blob/master/images/functions_and_prototypes.png)
 * The `constructor` property.
 * Achieving a prototype chain:
 
