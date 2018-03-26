@@ -40,6 +40,7 @@
 
 * Properties are immutable in the current component; only the parent can pass down new properties.
 * State is a mutable data store of components that is self-contained within the component.
+* Only set state (`this.state = ...` inside the class constructor). To set update it, use `setState`.
 
 ## Reference
 * [React.Component.state](https://reactjs.org/docs/react-component.html#state)
