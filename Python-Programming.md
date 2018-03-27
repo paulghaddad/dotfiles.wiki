@@ -26,3 +26,8 @@
   * [Pandas](http://pandas.pydata.org/pandas-docs/stable/): Useful data structures to store tabular data. 
     * Creating, indexing and selecting data frames
     * `loc` and `iloc` for advanced observation selection
+
+* Logic, Control Flow and Filtering
+  * Comparison Operators
+  * Boolean Operators
+    * NumPy `logical_and`, `logical_or` and `logical_not`
