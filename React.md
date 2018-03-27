@@ -51,7 +51,8 @@
 * [React.Component.state](https://reactjs.org/docs/react-component.html#state)
 * [React.Component.setState](https://reactjs.org/docs/react-component.html#setstate)
 
-# Lifecycle Methods
+# Lifecycle Events
+* Types: Mounting events; updating events; unmounting events
 
 ## Reference
 * [The Component Lifecycle](https://reactjs.org/docs/react-component.html#the-component-lifecycle)
