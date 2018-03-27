@@ -13,6 +13,7 @@
 * [React API](#react-api)
 * [JSX](#jsx)
 * [State](#state)
+* [Lifecycle Methods](#lifecycle-methods)
 * [Styles of writing components](#styles-of-writing-components)
 * [Learning Resources](#learning-resources)
 * [References](#references)
@@ -49,6 +50,11 @@
 ## Reference
 * [React.Component.state](https://reactjs.org/docs/react-component.html#state)
 * [React.Component.setState](https://reactjs.org/docs/react-component.html#setstate)
+
+# Lifecycle Methods
+
+## Reference
+* [The Component Lifecycle](https://reactjs.org/docs/react-component.html#the-component-lifecycle)
 
 # Styles of writing components
 
