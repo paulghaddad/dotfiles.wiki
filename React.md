@@ -53,9 +53,12 @@
 
 # Lifecycle Events
 * Types: Mounting events; updating events; unmounting events
+* A common pattern when using `componentDidMount`, for example fetching data from an API, is to set initial state in the constructor (like an empty array) and then to fetch the data in `componentDidMount`.
 
 ## Reference
 * [The Component Lifecycle](https://reactjs.org/docs/react-component.html#the-component-lifecycle)
+* [componentWillMount()](https://reactjs.org/docs/react-component.html#componentwillmount)
+* [componentDidMount()](https://reactjs.org/docs/react-component.html#componentdidmount)
 
 # Styles of writing components
 
