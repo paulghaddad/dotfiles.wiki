@@ -5,8 +5,6 @@
 - [ ] functional vs class components
 - [ ] state
 - [ ] props
-- [ ] JSX
-- [ ] lifecycle methods
 
 ***
 
