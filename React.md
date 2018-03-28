@@ -52,13 +52,24 @@
 * [React.Component.setState](https://reactjs.org/docs/react-component.html#setstate)
 
 # Lifecycle Events
-* Types: Mounting events; updating events; unmounting events
+* Types: Mounting events; updating events; unmounting events; error conditions
+  * Mounting events: often used to integrate React with the outside world: other frameworks, libraries or data stores.
+  * Updating events: Associated with updating components.
+  * Unmounting events: Associated with detaching or removing an element from the DOM.
+  * Error events: Associated with handling errors.
 * A common pattern when using `componentDidMount`, for example fetching data from an API, is to set initial state in the constructor (like an empty array) and then to fetch the data in `componentDidMount`.
 
 ## Reference
 * [The Component Lifecycle](https://reactjs.org/docs/react-component.html#the-component-lifecycle)
+* [constructor](https://reactjs.org/docs/react-component.html#constructor)
 * [componentWillMount()](https://reactjs.org/docs/react-component.html#componentwillmount)
 * [componentDidMount()](https://reactjs.org/docs/react-component.html#componentdidmount)
+* [componentWillReceiveProps()](https://reactjs.org/docs/react-component.html#componentwillreceiveprops)
+* [shouldComponentUpdate](https://reactjs.org/docs/react-component.html#shouldcomponentupdate)
+* [componentWillUpdate](https://reactjs.org/docs/react-component.html#componentwillupdate)
+* [componentDidUpdate](https://reactjs.org/docs/react-component.html#componentdidupdate)
+* [componentWillUnmount](https://reactjs.org/docs/react-component.html#componentwillunmount)
+* [componentDidCatch](https://reactjs.org/docs/react-component.html#componentdidcatch)
 
 # Styles of writing components
 
