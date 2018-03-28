@@ -58,6 +58,8 @@
   * Unmounting events: Associated with detaching or removing an element from the DOM.
   * Error events: Associated with handling errors.
 * A common pattern when using `componentDidMount`, for example fetching data from an API, is to set initial state in the constructor (like an empty array) and then to fetch the data in `componentDidMount`.
+* Use `shouldComponentUpdate()` to optimize rendering.
+* Use `componentWillReceiveProps()` to perform a state change with new properties.
 
 ## Reference
 * [The Component Lifecycle](https://reactjs.org/docs/react-component.html#the-component-lifecycle)
