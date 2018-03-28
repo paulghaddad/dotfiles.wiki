@@ -1,10 +1,6 @@
 # Todo
 - [ ] Read https://reactjs.org/docs/reconciliation.html
 - [ ] React Tutorial: https://reactjs.org/docs/hello-world.html
-- [ ] components
-- [ ] functional vs class components
-- [ ] state
-- [ ] props
 
 ***
 
