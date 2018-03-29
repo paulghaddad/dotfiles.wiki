@@ -72,6 +72,11 @@
 
 ## Reference
 * [Handling Event](https://reactjs.org/docs/handling-events.html) - Also discusses properly binding `this`.
+* There are three phases when an event occurs in the browser:
+  * Capture phase: from the window down to the target element.
+  * Target phase: on the target element.
+  * Bubble phase: from the target to the window.
+* By default, events in React are registered on the bubble phase. To register an event on the capture phase append `Capture` to an event name, such as `OnMouseOverCapture`.
 
 # Styles of writing components
 
