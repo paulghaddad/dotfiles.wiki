@@ -27,3 +27,6 @@
   * [addEventListener](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)
   * [Custom events](https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent/CustomEvent)
 
+# Working with events in DevTools
+* [getEventListeners](https://developers.google.com/web/tools/chrome-devtools/console/command-line-reference#geteventlistenersobject)
+* [monitorEvents](https://developers.google.com/web/tools/chrome-devtools/console/command-line-reference#monitoreventsobject_events)
