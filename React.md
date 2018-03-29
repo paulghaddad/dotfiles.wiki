@@ -8,6 +8,7 @@
 * [JSX](#jsx)
 * [State](#state)
 * [Lifecycle Methods](#lifecycle-methods)
+* [Events](#events)
 * [Styles of writing components](#styles-of-writing-components)
 * [Learning Resources](#learning-resources)
 * [References](#references)
@@ -67,6 +68,11 @@
 * [componentWillUnmount](https://reactjs.org/docs/react-component.html#componentwillunmount)
 * [componentDidCatch](https://reactjs.org/docs/react-component.html#componentdidcatch)
 
+# Events
+
+## Reference
+* [Handling Event](https://reactjs.org/docs/handling-events.html) - Also discusses properly binding `this`.
+
 # Styles of writing components
 
 * Basic functional/stateless component
@@ -87,3 +93,4 @@
 
 * [Component-Based Architecture](https://en.wikipedia.org/wiki/Component-based_software_engineering)
 * [Dive into the React Reconciliation Algorithm](https://reactjs.org/docs/reconciliation.html)
+* [React Quickly Project Repo](https://github.com/azat-co/react-quickly)
