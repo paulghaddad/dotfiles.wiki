@@ -77,6 +77,7 @@
   * Target phase: on the target element.
   * Bubble phase: from the target to the window.
 * By default, events in React are registered on the bubble phase. To register an event on the capture phase append `Capture` to an event name, such as `OnMouseOverCapture`.
+* React keeps track of events attached to higher elements and target elements in a mapping, allowing React to trace the target from the parent. All events are captured at the root (Document).
 
 # Styles of writing components
 
