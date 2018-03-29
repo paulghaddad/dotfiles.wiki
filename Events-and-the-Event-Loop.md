@@ -21,6 +21,7 @@
 * In event handlers, `this` refers to the element the handler is registered on. `event.target` is the element the event occurred on and can be different because of event propogation.
 * Event delegation: Put a handler on an ancestor element and use event bubbling to perform actions on the decedents.
 * Custom events
+* To get the event listeners on a DOM node: select it in Chrome, then you can refer to it with `$0`. Then use `getEventListeners($0)` to get a listing of the event listeners on the node.
 * Resources
   * [Event propogation](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Events)
   * [addEventListener](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)
