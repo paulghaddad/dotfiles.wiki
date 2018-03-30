@@ -69,15 +69,28 @@
 * [componentDidCatch](https://reactjs.org/docs/react-component.html#componentdidcatch)
 
 # Events
-
-## Reference
-* [Handling Event](https://reactjs.org/docs/handling-events.html) - Also discusses properly binding `this`.
 * There are three phases when an event occurs in the browser:
   * Capture phase: from the window down to the target element.
   * Target phase: on the target element.
   * Bubble phase: from the target to the window.
 * By default, events in React are registered on the bubble phase. To register an event on the capture phase append `Capture` to an event name, such as `OnMouseOverCapture`.
 * React keeps track of events attached to higher elements and target elements in a mapping, allowing React to trace the target from the parent. All events are captured at the root (document). So if you have multiple elements with the same type of event, they are attached to one event and handled by React's internal mapping to the correct child (target element). If you need to get information about which target node the event originated, you can get that information from the event object: `event.target`.
+* Synthetic events have the same properties as most native browser events, such as `stopPropogation()`, `preventDefault()`, `target` and `currentTarget`. If you can't find a native property, use `event.nativeEvent`.
+* See the [SyntheticEvent reference](https://reactjs.org/docs/events.html#overview) for a list of attributes and methods of `SyntheticEvent`. They include:
+  * `currentTarget`
+  * `target`
+  * `nativeEvent`
+  * `preventDefault()`
+  * `isDefaultPrevented()`
+  * `stopPropagation`
+  * `isPropagationStopped`
+  * `type`
+  * `persist()`
+  * `isPersistent`
+
+## Reference
+* [Handling Event](https://reactjs.org/docs/handling-events.html) - Also discusses properly binding `this`.
+* [SyntheticEvent](https://reactjs.org/docs/events.html)
 
 # Styles of writing components
 
