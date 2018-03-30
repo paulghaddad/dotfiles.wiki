@@ -108,6 +108,7 @@
 # Design and Patterns
 
 * If two child components need to communicate with each other, use the parent as a smart component, storing state and handling events. See [this example](https://github.com/azat-co/react-quickly/blob/master/ch06/onclick-parent/jsx/content.jsx) from _React Quickly_.
+* Rule of thumb for event-handling logic. If you need interaction between two child components, put it in the parent or wrapper component. If the event concerns only the child components, there's no need to pollute the components higher up the parent chain with event-handling methods.
 
 # Learning Resources
 
