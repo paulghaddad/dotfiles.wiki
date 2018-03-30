@@ -88,6 +88,7 @@
   * `type`
   * `persist()`
   * `isPersistent`
+* If you need to use events that React doesn't support natively, simply add an event listener to window in `componentDidMount` and remove it in `componentWillUnmount`. See [this example](https://github.com/azat-co/react-quickly/blob/master/ch06/radio/jsx/radio.jsx).
 
 ## Reference
 * [Handling Event](https://reactjs.org/docs/handling-events.html) - Also discusses properly binding `this`.
