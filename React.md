@@ -76,11 +76,12 @@
   * Bubble phase: from the target to the window.
 * By default, events in React are registered on the bubble phase. To register an event on the capture phase append `Capture` to an event name, such as `OnMouseOverCapture`.
 
-![Event Capturing in React](https://github.com/paulghaddad/dotfiles/blob/master/images/event_capturing_in_react.png)
-
 ![Event Phases in React](https://github.com/paulghaddad/dotfiles/blob/master/images/event_phases.png)
 
 * React keeps track of events attached to higher elements and target elements in a mapping, allowing React to trace the target from the parent. All events are captured at the root (document). So if you have multiple elements with the same type of event, they are attached to one event and handled by React's internal mapping to the correct child (target element). If you need to get information about which target node the event originated, you can get that information from the event object: `event.target`.
+
+![Event Capturing in React](https://github.com/paulghaddad/dotfiles/blob/master/images/event_capturing_in_react.png)
+
 * Synthetic events have the same properties as most native browser events, such as `stopPropogation()`, `preventDefault()`, `target` and `currentTarget`. If you can't find a native property, use `event.nativeEvent`.
 * See the [SyntheticEvent reference](https://reactjs.org/docs/events.html#overview) for a list of attributes and methods of `SyntheticEvent`. They include:
   * `currentTarget`
