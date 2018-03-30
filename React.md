@@ -10,7 +10,7 @@
 * [Lifecycle Methods](#lifecycle-methods)
 * [Events](#events)
 * [Styles of writing components](#styles-of-writing-components)
-* [Design and Patterns](#design-and-patterns]
+* [Design and Patterns](#design-and-patterns)
 * [Learning Resources](#learning-resources)
 * [References](#references)
 
