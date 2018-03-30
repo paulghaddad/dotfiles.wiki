@@ -10,6 +10,7 @@
 * [Lifecycle Methods](#lifecycle-methods)
 * [Events](#events)
 * [Styles of writing components](#styles-of-writing-components)
+* [Design and Patterns](#design-and-patterns]
 * [Learning Resources](#learning-resources)
 * [References](#references)
 
@@ -103,6 +104,10 @@
 * [Class component updating state](https://github.com/paulghaddad/React-I-Demo/tree/master/src/ex4)
 * [Class component iterating over state](https://github.com/paulghaddad/React-I-Demo/tree/master/src/ex5)
 * [Parent and child components](https://github.com/paulghaddad/React-I-Demo/tree/master/src/ex6)
+
+# Design and Patterns
+
+* If two child components need to communicate with each other, use the parent as a smart component, storing state and handling events. See [this example](https://github.com/azat-co/react-quickly/blob/master/ch06/onclick-parent/jsx/content.jsx) from _React Quickly_.
 
 # Learning Resources
 
