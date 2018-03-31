@@ -33,3 +33,6 @@
     * NumPy `logical_and`, `logical_or` and `logical_not`
   * `if`, `elif`, `else`
   * Filtering Pandas DataFrames
+
+* Loops
+  * `while` loops
