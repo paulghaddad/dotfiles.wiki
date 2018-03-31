@@ -36,3 +36,5 @@
 
 * Loops
   * `while` loops
+  * `for` loops
+  * Looping over various data structures, such as dictionaries, numpy array and pandas
