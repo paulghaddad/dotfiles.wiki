@@ -9,6 +9,7 @@
 * [State](#state)
 * [Lifecycle Methods](#lifecycle-methods)
 * [Events](#events)
+* [Forms](#forms)
 * [Styles of writing components](#styles-of-writing-components)
 * [Design and Patterns](#design-and-patterns)
 * [Learning Resources](#learning-resources)
@@ -101,6 +102,14 @@
 ## Reference
 * [Handling Event](https://reactjs.org/docs/handling-events.html) - Also discusses properly binding `this`.
 * [SyntheticEvent](https://reactjs.org/docs/events.html)
+
+# Forms
+
+* The recommended way to implement forms is through controlled components.
+* React `<form>` elements support three events: `onChange`, `onInput` and `onSubmit`. It is preferred to use `onChange` instead of `onInput`.
+
+## Reference
+* [Forms](https://reactjs.org/docs/forms.html)
 
 # Styles of writing components
 
