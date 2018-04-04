@@ -28,6 +28,10 @@
   * Transforming Elements
   * Fragments
 
+## [Refs](https://reactjs.org/docs/refs-and-the-dom.html)
+  * Provide a way to access DOM nodes or React elements created in the `render()` method.
+  * Their use is generally discouraged except in a few situations. Avoid using refs for anything that can be done declaratively.
+
 # JSX
 
 ## Reference
