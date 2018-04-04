@@ -139,8 +139,31 @@
 
 # Design and Patterns for Scaling React Components
 
+
+## Communication between two components
+
 * If two child components need to communicate with each other, use the parent as a smart component, storing state and handling events. See [this example](https://github.com/azat-co/react-quickly/blob/master/ch06/onclick-parent/jsx/content.jsx) from _React Quickly_.
 * Rule of thumb for event-handling logic. If you need interaction between two child components, put it in the parent or wrapper component. If the event concerns only the child components, there's no need to pollute the components higher up the parent chain with event-handling methods.
+
+## defaultProps
+
+* Defined as a property on the component class itself, to set the default props for the class.
+* The key benefit is that if a property is missing, a default value is rendered.
+* If you use a single property value most of the time for a component, but still want to provide a way to modify this value, `defaultProps` is a good design option.
+* [API Reference](https://reactjs.org/docs/react-component.html#defaultprops)
+
+## propTypes
+
+* `propTypes` type checks prop values.
+* [API Reference](https://reactjs.org/docs/typechecking-with-proptypes.html#proptypes)
+
+## Children
+
+* Allows you to create pass-through components.
+* Can be an array if there's more than one child.
+* React has helpers for working with children: `React.Children.count`; `React.Children.map()`; `React.Children.forEach()`; `React.Children.toArray()`.
+* [React.Children API Reference](https://reactjs.org/docs/react-api.html#reactchildren)
+* [API reference for rendering children in JSX](https://reactjs.org/docs/jsx-in-depth.html#children-in-jsx)
 
 # Learning Resources
 
