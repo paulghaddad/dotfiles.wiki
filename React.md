@@ -107,6 +107,14 @@
 
 * The recommended way to implement forms is through controlled components.
 * React `<form>` elements support three events: `onChange`, `onInput` and `onSubmit`. It is preferred to use `onChange` instead of `onInput`.
+* You can have events on the form element as well as individual elements within the form.
+* There are four special elements in React that have mutable properties, known as `interactive properties`.
+  * `<input>`
+  * `<textarea>`
+  * `<select>`
+  * `<option>`
+* Each of these four special elements have the following mutable properties: `value`, `checked` and `selected`. You can read these properties from events and update the state.
+
 
 ## Reference
 * [Forms](https://reactjs.org/docs/forms.html)
