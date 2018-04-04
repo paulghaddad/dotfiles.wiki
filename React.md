@@ -114,10 +114,12 @@
   * `<select>`
   * `<option>`
 * Each of these four special elements have the following mutable properties: `value`, `checked` and `selected`. You can read these properties from events and update the state.
+* An alternative to controlled components is uncontrolled components. But their use is discouraged.
 
 
 ## Reference
 * [Forms](https://reactjs.org/docs/forms.html)
+* [Uncontrolled Components](https://reactjs.org/docs/uncontrolled-components.html)
 
 # Styles of writing components
 
