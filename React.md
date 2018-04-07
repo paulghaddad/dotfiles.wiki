@@ -1,6 +1,7 @@
 # Todo
 - [ ] Read https://reactjs.org/docs/reconciliation.html
 - [ ] React Tutorial: https://reactjs.org/docs/hello-world.html
+- [ ] Create React App Notes: https://github.com/facebook/create-react-app/blob/master/packages/react-scripts/template/README.md
 
 ***
 
