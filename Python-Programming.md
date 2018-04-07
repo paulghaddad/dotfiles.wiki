@@ -38,3 +38,8 @@
   * `while` loops
   * `for` loops
   * Looping over various data structures, such as dictionaries, numpy array and pandas
+
+* Case Study: Hacker Statistics
+  * Random Numbers: The Numpy Random Package is very useful.
+    * [seed()](http://docs.scipy.org/doc/numpy-1.10.1/reference/generated/numpy.random.seed.html)
+    * [rand()](http://docs.scipy.org/doc/numpy-1.10.1/reference/generated/numpy.random.rand.html)
