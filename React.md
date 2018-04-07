@@ -172,6 +172,8 @@
 * Use the `displayName` property to distinguish child components from their parent: [reference](https://reactjs.org/docs/higher-order-components.html#convention-wrap-the-display-name-for-easy-debugging)
 * [Reference](https://reactjs.org/docs/higher-order-components.html)
 
+![Higher Order Components](https://github.com/paulghaddad/dotfiles/blob/master/images/react_hoc.png)
+
 ## Presentational vs. Container Components
 
 * Generally speaking, it is easier to work with code when you split your components into two types: presentational and container components.
