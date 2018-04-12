@@ -12,6 +12,7 @@ Completed the following projects:
 * [Basic JavaScript Mini](https://github.com/paulghaddad/Basic-JavaScript-Mini)
 * [Basic JavaScript](https://github.com/paulghaddad/Basic-JavaScript)
 * [JavaScript I](https://github.com/paulghaddad/JavaScript-I)
+* [React I](https://github.com/paulghaddad/React-I)
 
 Read:
 * The JavaScript Ninja
@@ -70,3 +71,21 @@ Good resources:
 
 Summary:
 There's definitely a lot to this subject. There's a huge deep dive on Javascript internals in the browser. For future practice, the CSS positioning and DOM exercises were good. Going deep in Eloquent JavaScript would probably be great, too.
+
+## React I
+
+Completed the following projects:
+* [React-I-Mini-Sprint)(https://github.com/paulghaddad/React-I-Mini-Sprint)
+* [React I](https://github.com/paulghaddad/React-I)
+
+Read:
+
+* React Quickly Chapters 1 - 8
+
+Good resources:
+* React Documentation
+* Dotfiles Wiki
+
+Summary:
+React is a vast topic, but this module did a nice job of understanding the main concepts behind React. For regular practice, the React I project is great. It also included a primer on `localStorage`. Going forward, I need to create more React apps and read the [React Create App](https://github.com/facebook/create-react-app/blob/master/packages/react-scripts/template/README.md) starter documentation.
+
