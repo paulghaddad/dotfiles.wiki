@@ -4,10 +4,11 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 
 * [JavaScript](https://github.com/paulghaddad/dotfiles/wiki/JavaScript)
 
-## Browsers
+## Browsers and HTTP
 
 * [Working the DOM](https://github.com/paulghaddad/dotfiles/wiki/Working-the-DOM)
 * [Events and the Event Loop](https://github.com/paulghaddad/dotfiles/wiki/Events-and-the-Event-Loop)
+* [HTTP](https://github.com/paulghaddad/dotfiles/wiki/HTTP)
 
 ## Unix Command Line
 
