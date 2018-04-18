@@ -215,3 +215,4 @@ there is no need of adding event listeners or dirty checking
 * [React Quickly Project Repo](https://github.com/azat-co/react-quickly)
 * [React Elements vs. React Components](https://tylermcginnis.com/react-elements-vs-react-components/)
 * [Create React App Notes](https://github.com/facebook/create-react-app/blob/master/packages/react-scripts/template/README.md)
+* [React Components, Elements and Instances](https://reactjs.org/blog/2015/12/18/react-components-elements-and-instances.html)
