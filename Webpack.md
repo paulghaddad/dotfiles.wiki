@@ -9,7 +9,7 @@ module.exports = {}
 
 There are four items to understand with Webpack:
 
-1. Defining an entry point that points to the starting JS file of our application:
+## 1. Defining an entry point that points to the starting JS file of our application:
 
 ```
 // In webpack.config.js
@@ -18,7 +18,7 @@ module.exports = {
 }
 ```
 
-2. Define transformations you want performed. 
+## 2. Define transformations you want performed. 
 
 Inside the `module.rules` property, simply add an entry to the array that performs a test, and if the test matches, perform the transformation on those files. The transformation will be done by a separate npm package.
 
@@ -36,7 +36,7 @@ module.exports = {
 }
 ```
 
-3. Define the output file
+## 3. Define the output file
 
 ```
 // In webpack.config.js
@@ -54,7 +54,7 @@ module.exports = {
 }
 ```
 
-4. Define any plugins to use.
+## 4. Define any plugins to use.
 
 For example, `HtmlWebpackPlugin` solves the common problem of copying changes to the `index.html` file in the `src` directory to the `index.html` file in the `dist` directory.
 
