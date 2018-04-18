@@ -5,6 +5,7 @@
 
 ***
 
+* [Properties of React](#properties-of-react)
 * [React API](#react-api)
 * [JSX](#jsx)
 * [State](#state)
@@ -18,6 +19,32 @@
 
 ***
 
+# Properties of React
+
+## Composition
+* Everything in the react DOM is a component
+* Components are analogous to a container that wrap a bunch of functionality within themselves, much like functions do
+* Components can be used to compose other components much like functional composition
+* Well defined components can be used between different projects (hence the advent of component libraries)
+
+## Declarative
+* A declarative solution/program abstracts the implementation/control flow handled by an imperative program with the help of functions.
+* Hence while writing a declarative solution one focusses on the WHAT rather than the HOW of the problem and uses the api that abstracts the how to do so.
+* React is declarative with everything except with changing the state of a component which anyways results in it being re-rendered
+
+## Unidirectional Dataflow
+* In react the state is stored in a component as opposed to the DOM (which is how it is with JQuery)
+* Hence the state is explicitly changed and that causes the DOM to re-render
+* The data flows from the state to the DOM and not the other way around
+* Also parent components pass data to children components with the help of props (not sure if this should come here but this is true)
+
+## Explicit Mutations
+* Changing the state has to be done explicitly in React
+* Since changing the state of a component with this.setState renders it to the DOM
+there is no need of adding event listeners or dirty checking
+
+## Just JavaScript
+* React takes advantage of the JavaScript programming language’s functionality, api and capabilities (also functional style)
 
 # React API
 
