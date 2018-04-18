@@ -209,7 +209,9 @@ there is no need of adding event listeners or dirty checking
 
 # References
 
+* [Glossary of terms](https://reactjs.org/docs/glossary.html)
 * [React Tutorial](https://reactjs.org/docs/hello-world.html)
+* [Reconciliation](https://reactjs.org/docs/reconciliation.html)
 * [Component-Based Architecture](https://en.wikipedia.org/wiki/Component-based_software_engineering)
 * [Dive into the React Reconciliation Algorithm](https://reactjs.org/docs/reconciliation.html)
 * [React Quickly Project Repo](https://github.com/azat-co/react-quickly)
