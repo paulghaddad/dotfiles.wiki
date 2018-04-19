@@ -104,3 +104,7 @@ module.exports = {
   mode: "development"
 }
 ```
+
+## Resources
+
+* [Concepts](https://webpack.js.org/concepts/)
