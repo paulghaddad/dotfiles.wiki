@@ -1,4 +1,5 @@
 * [Properties of React](#properties-of-react)
+* [Overview](#overview)
 * [React API](#react-api)
 * [JSX](#jsx)
 * [State](#state)
@@ -38,6 +39,40 @@ there is no need of adding event listeners or dirty checking
 
 ## Just JavaScript
 * React takes advantage of the JavaScript programming language’s functionality, api and capabilities (also functional style)
+
+## Overview
+
+React relies on a component based architecture in which the app is a component made up of components. Each component can be thought of as a collection of HTML, CSS, JS and some internal data specific to that component.
+
+The way parent/child component relationship works is that the state of a component lives in its parent and has to be passed to the child with an attribute (called props/properties). This makes managing data simple because we know exactly where our data lives and we shouldn’t manipulate it elsewhere.
+
+A React Component may be composed of the following:
+
+* Internal data
+* UI
+* Lifecycle event
+
+Every component is supposed to have a render method. The reason is that the render method returns the template for that component and it is necessary for a component to have a ui.
+
+We need to tell ReactDOM to which element the components should be rendered to. You usually have to use ReactDOM.render only once in your applications because rendering the most parent element will render all the children as well.
+
+JSX is converted to React.createElement methods which describes what you see on the screen (notice only describes, doesn’t mean that it is what we see). React.createElement returns an object representation of the DOM node. It is also called virtual DOM node.
+
+React interprets JSX and transforms it into lightweight javascript objects which are used to create a virtual DOM. Changes in the virtual dom are tracked on only the necessary updates are rendered to the DOM.
+
+`React.createElement` takes 3 arguments:
+
+* element type: `div`, `span`, `component`
+* properties object
+* children (multiple) When React encounters a component in any of the above arguments, it replaces that with what the components React.createElement returns. Hence when rendering the most parent component using ReactDOM, the entire virtual DOM is created.
+
+This invocation of React.createElement to create a virtual DOM node only happens while using ReactDOM.render and while changing state using setState.
+
+The process looks something like this,
+
+Signal to notify our app some data has changed -> re-render virtual dom -> diff previous virtual dom with new virtual dom -> only update real dom with necessary changes. This gives react performance ups.
+
+
 
 # React API
 
