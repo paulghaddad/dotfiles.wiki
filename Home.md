@@ -18,7 +18,7 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 ## Tools
 
 * [React](https://github.com/paulghaddad/dotfiles/wiki/React)
-* [NPM/Yarn](https://github.com/paulghaddad/dotfiles/wiki/Yarn)
+* [NPM/Yarn](https://github.com/paulghaddad/dotfiles/wiki/NPM---Yarn)
 * [Babel](https://github.com/paulghaddad/dotfiles/wiki/Babel)
 * [Webpack](https://github.com/paulghaddad/dotfiles/wiki/Webpack)
 
