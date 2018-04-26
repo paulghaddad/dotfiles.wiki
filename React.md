@@ -1,5 +1,6 @@
 * [Properties of React](#properties-of-react)
 * [Overview](#overview)
+* [Dataflow with props](#dataflow-with-props)
 * [React API](#react-api)
 * [JSX](#jsx)
 * [State](#state)
@@ -72,7 +73,13 @@ The process looks something like this,
 
 Signal to notify our app some data has changed -> re-render virtual dom -> diff previous virtual dom with new virtual dom -> only update real dom with necessary changes. This gives react performance ups.
 
+## Dataflow with props
 
+We already know that props are the primary way to pass data into a component (when it is created a.k.a. invoked within a parent component or the ReactDOM.render method). In this lesson we got hands on practice with passing props like username, name and img url to a component from its creation in the ReactDOM.render method and its invocation in a parent component. We also replaced multiple props in a parent component with a single property which takes a javascript object.
+
+In JSX a javascript expression can be written within single curly braces {javascript goes here}. The primary way to build list uis in React is to simply pass in an array or other iterator and use javascript’s functionality of map and filter, et cetera.
+
+When rendering list items in jsx (<li> {something} </li>), React gives us a warning saying that we should add a unique key prop value pair to each list item. This allows React to keep track of changes in the list and reflect them on the ui in an efficient manner. Particularly for items that have been added or removed from the list. The value of the key prop should be a unique identifier for that item in the list (be careful using the index argument in filter and maps callback function, since the index for each item keep changing depending on the number of items in the iterative).
 
 # React API
 
