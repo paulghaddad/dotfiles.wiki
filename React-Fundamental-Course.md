@@ -7,6 +7,7 @@
   * [Creating lists in React with .map and .filter](#creating-lists-in-react-with-map-and-filter)
 * [Pure Functions. f(d)=v. Props and Nesting React Components](#pure-functions-fdv-props-and-nesting-react-components)
   * [Building UIs with Pure Functions and Function Composition in React](#building-uis-with-pure-functions-and-function-composition-in-react)
+  * [Introduction to PropTypes]()
 
 ***
 
@@ -772,3 +773,67 @@ friends.splice(0, 1) // ["Dan"]
 `.splice` is not a pure function since each time we invoke it passing in the same arguments, we get a different result. It's also modifying state.
 
 Why is this important for React? Well the main reason is React's `render` method needs to be a pure function and because it's a pure function, all of the benefits of pure functions now apply to your UI as well. Another reason is that it's a good idea to get used to making your functions pure and pushing "side effects" to the boundaries of your program. I'll say this throughout the course, React will make you a better developer if you learn React the right way. Learning to write pure functions is the first step on that journey.
+
+## Introduction to PropTypes
+
+If you're coming from a strictly typed language, you know the importance of types.
+
+Below we have our Users component from the codepen in a previous section
+
+```
+class Users extends React.Component {
+  render() {
+    return (
+      <ul>
+        {this.props.list.map(function (friend) {
+          return <li>{friend}</li>
+        })}
+      </ul>
+    )
+  }
+}
+```
+
+Looking at the component above, what would happen if when we rendered the component, instead of passing in list as an array, what if we accidentally passed in a string?
+
+```
+<Users list="Tyler, Jake, Mikenzi" />
+```
+
+What would happen? Well, everything would break. Because we're calling `list.map` inside of our component and obviously strings don't have a `.map` method. This is where `PropTypes` come into play. `PropTypes` allow you to declare the "type" (string, number, function, etc) of each prop being passed to a component. Then, if a prop passed in isn't of the declared type, you'll get a warning in the console.
+
+```
+var React = require('react');
+var PropTypes = require('prop-types')
+class Users extends React.Component {
+  render() {
+    return (
+      <ul>
+        {this.props.list.map(function (friend) {
+          return <li>{friend}</li>
+        })}
+      </ul>
+    )
+  }
+}
+Users.propTypes = {
+  list: PropTypes.array.isRequired
+}
+```
+
+In order to use PropTypes, you'll need to install them. Note: They used to be included with React, but as of React 15.5 they were made they're own package which can be downloaded from npm as `prop-types`.
+
+PropTypes are great for finding bugs in your components but what I like most about them is their ability to add documentation to a component. When I look at a well written component, I can look at the render method to figure out what it's going to look like and I can look at its propTypes to figure out what it needs to accept to render properly.
+
+A few things to note that you won't be expecting with the API.
+
+To use PropTypes with functions the API is `PropTypes.func` rather than `PropTypes.function`. Also to use booleans, the API is `PropTypes.bool` not `PropTypes.boolean`. I'm not 100% sure why but I assume it's because with ES6 you can use named imports to do
+
+```
+var { array, object, number, function, boolean } = React.PropTypes
+```
+
+and both function and boolean are reserved words so that would break. Instead use `func` and `bool` and you'd be good.
+
+
+The PropTypes api is very in depth and you can do even more things than just type checking (like making a property required or type checking specific properties of an object). To see the more in depth API, check [here](https://reactjs.org/docs/typechecking-with-proptypes.html).
