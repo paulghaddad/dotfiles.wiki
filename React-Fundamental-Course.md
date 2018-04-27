@@ -4,7 +4,7 @@
   * [First React Component](#first-react-component)
   * [React Elements vs React Components](#react-elements-vs-react-components)
 * [Dataflow with Props in React](#dataflow-with-props-in-react)
-  * [Creating lists in React with .map and .filter]()
+  * [Creating lists in React with .map and .filter](#creating-lists-in-react-with-map-and-filter)
 
 ***
 
