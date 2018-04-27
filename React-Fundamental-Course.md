@@ -7,7 +7,7 @@
   * [Creating lists in React with .map and .filter](#creating-lists-in-react-with-map-and-filter)
 * [Pure Functions. f(d)=v. Props and Nesting React Components](#pure-functions-fdv-props-and-nesting-react-components)
   * [Building UIs with Pure Functions and Function Composition in React](#building-uis-with-pure-functions-and-function-composition-in-react)
-  * [Introduction to PropTypes]()
+  * [Introduction to PropTypes](#introduction-to-proptypes)
 
 ***
 
