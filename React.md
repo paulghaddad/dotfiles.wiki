@@ -1,6 +1,7 @@
 * [Properties of React](#properties-of-react)
 * [Overview](#overview)
 * [Dataflow with props](#dataflow-with-props)
+* [Rendering Pure Functions](#rendering-pure-functions)
 * [React API](#react-api)
 * [JSX](#jsx)
 * [State](#state)
@@ -80,6 +81,24 @@ We already know that props are the primary way to pass data into a component (wh
 In JSX a javascript expression can be written within single curly braces {javascript goes here}. The primary way to build list uis in React is to simply pass in an array or other iterator and use javascript’s functionality of map and filter, et cetera.
 
 When rendering list items in jsx (`<li> {something} </li>`), React gives us a warning saying that we should add a unique key prop value pair to each list item. This allows React to keep track of changes in the list and reflect them on the ui in an efficient manner. Particularly for items that have been added or removed from the list. The value of the key prop should be a unique identifier for that item in the list (be careful using the index argument in filter and maps callback function, since the index for each item keep changing depending on the number of items in the iterative).
+
+## Rendering Pure Functions
+
+### Nested components and props
+
+Props are to components what arguments are to functions. Props are the way in which a parent components passes data to its child component. When specifying a component in JSX (invoking a component), a property value can be passed in the component in a way that looks similar to an `attribute=“value”` pair in HTML tags.
+
+### Building UIs with pure functions and function compositions in React
+
+In react, components can be thought of as pure functions, often composed with other pure functions. In a pure function, we pass arguments and get a value in return.
+
+In react, components are like pure functions that take arguments and return a UI view. A neat expression to summarise this would be `f(d) = V`. (where d is data and V is the view).
+
+Composing function with helper functions is good practice to modularise code and similarly the same goes for react components. So much so, that React recently introduced stateless functional components which allow us to define components as normal JS functions that return JSX dom, these functions take the props as their argument (unlike the traditional component class with a render method).
+
+Tyler goes on to say that learning React the right way is like an introduction to the world of functional programming where composing pure functions is the go to way to do something. Hence we should treat the props passed to a component as immutable.
+
+React components can easily be composed of other components. What this means is that the JSX that is rendered by a component could be invoking other components while passing the prop types it need as property attributes.
 
 # React API
 
