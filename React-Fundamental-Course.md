@@ -3,6 +3,7 @@
   * [Webpack 4 for React](#webpack-4-for-react)
   * [First React Component](#first-react-component)
   * [React Elements vs React Components](#react-elements-vs-react-components)
+* [Dataflow with Props in React]()
 
 ***
 
@@ -545,4 +546,25 @@ React.createElement(
 ```
 
 Reference: [React Components, Instances and Elements](https://facebook.github.io/react/blog/2015/12/18/react-components-elements-and-instances.html)
+
+# Dataflow with Props in React
+
+In the last section we saw how to create a React component. In this section we're going to discuss how we can pass information to our components, just as we'd pass information to a function via arguments.
+
+Remember React is really good at managing state. Part of that is because there's a simple system for passing data from one component to another child component and that system is through props. **props are to components what arguments are to functions**.
+
+Here’s a very basic example of using props.
+
+```
+class HelloUser extends React.Component {
+  render() {
+    return (
+      <div> Hello, {this.props.name}</div>
+    )
+  }
+}
+ReactDOM.render(<HelloUser name="Tyler"/>, document.getElementById('app'));
+```
+
+Notice when we use the component, we're passing in a name attribute. This attribute can then be accessed inside the component as `this.props.name`.
 
