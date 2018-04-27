@@ -5,7 +5,7 @@
   * [React Elements vs React Components](#react-elements-vs-react-components)
 * [Dataflow with Props in React](#dataflow-with-props-in-react)
   * [Creating lists in React with .map and .filter](#creating-lists-in-react-with-map-and-filter)
-* [Pure Functions. f(d)=v. Props and Nesting React Components]()
+* [Pure Functions. f(d)=v. Props and Nesting React Components](#pure-functions-fdv-props-and-nesting-react-components)
   * [Building UIs with Pure Functions and Function Composition in React]()
 
 ***
