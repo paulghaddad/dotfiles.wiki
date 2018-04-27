@@ -1,3 +1,7 @@
+* [Setting up your first React component with NPM, Babel, and Webpack](#setting-up-your-first-react-component-with-npm-babel-and-webpack)
+  * [NPM](#npm)
+
+
 # Setting up your first React component with NPM, Babel, and Webpack
 
 ## NPM 
