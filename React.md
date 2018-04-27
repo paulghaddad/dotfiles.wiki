@@ -2,6 +2,7 @@
 * [Overview](#overview)
 * [Dataflow with props](#dataflow-with-props)
 * [Rendering Pure Functions](#rendering-pure-functions)
+* [PropTypes](#proptypes)
 * [React API](#react-api)
 * [JSX](#jsx)
 * [State](#state)
@@ -99,6 +100,14 @@ Composing function with helper functions is good practice to modularise code and
 Tyler goes on to say that learning React the right way is like an introduction to the world of functional programming where composing pure functions is the go to way to do something. Hence we should treat the props passed to a component as immutable.
 
 React components can easily be composed of other components. What this means is that the JSX that is rendered by a component could be invoking other components while passing the prop types it need as property attributes.
+
+## PropTypes
+
+PropTypes is a way to do type checking on props in React. It has recently been separated from React to its own library.
+
+PropTypes allow us to declare the type of each prop being passed to a component. Then, if the prop passed isn’t of the declared type, we get a warning in the console.
+
+PropTypes can be string, func, bool, object (of a particular shape with each properties type specified), et cetera.
 
 # React API
 
