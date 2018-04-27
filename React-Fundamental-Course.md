@@ -1,6 +1,9 @@
 * [Setting up your first React component with NPM, Babel, and Webpack](#setting-up-your-first-react-component-with-npm-babel-and-webpack)
   * [NPM](#npm)
+  * [Webpack 4 for React](#webpack-4-for-react)
 
+
+***
 
 # Setting up your first React component with NPM, Babel, and Webpack
 
@@ -8,6 +11,7 @@
 
 
 Let's kick things off by talking about NPM.
+
 If you think about the underlying architecture of writing software, your application is usually made up of a bunch of different modules (a module being just some code that you've decided to group together). We can see this idea of modules in just about every framework or library that you're using. Want to use Underscore or Lodash (two JavaScript utility libraries)? You'll need to install their specific modules. Want to use moment.js to better format dates? Install its module. Even if you want to use React. you'll need to install the React module. Don't be fooled into thinking that modules are just for library/framework code. Your programs should also be composed of different modules (with each file usually containing its own module). We've collectively decided that grouping different pieces of code into modules is a great idea for writing software - whether it's in your own codebase or someone else's. The problem we now face isn't the idea that modularity is a good idea in software, but the problem is how do we collaborate and efficiently share all of our different modules?
 
 The traditional way is to just link to some CDN inside of your <body> tag like this
