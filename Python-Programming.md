@@ -44,3 +44,26 @@
     * [seed()](http://docs.scipy.org/doc/numpy-1.10.1/reference/generated/numpy.random.seed.html)
     * [rand()](http://docs.scipy.org/doc/numpy-1.10.1/reference/generated/numpy.random.rand.html)
     * [randint()](http://docs.scipy.org/doc/numpy-1.10.1/reference/generated/numpy.random.randint.html)
+
+# Python Data Science Toolbox (Part 1)
+
+* Functions
+  * Basic functions
+  * Tuples
+  * Returning multiple values from functions
+
+* Default arguments, variable-length arguments and scope
+  * Scope
+  * The `global` and `nonlocal` keywords
+  * Nested functions
+  * Default arguments
+  * Variable length arguments: `*args`
+  * Keyword arguments: `**kwargs`
+
+* Lambda functions and error-handling
+  * Lambda functions
+  * `map`, `filter` and `reduce`
+  * Error handling
+    * `try-except` blocks
+    * Raising an error
+ 
