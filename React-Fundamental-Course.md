@@ -840,11 +840,11 @@ and both function and boolean are reserved words so that would break. Instead us
 
 The PropTypes api is very in depth and you can do even more things than just type checking (like making a property required or type checking specific properties of an object). To see the more in depth API, check [here](https://reactjs.org/docs/typechecking-with-proptypes.html).
 
-The this keyword + Managing and Updating State The this keyword
+# The this keyword + Managing and Updating State The this keyword
 
 When invoking a method, the keyword this within its body refers to the object the method is a property of (the method will be invoked on an instance of that object, which will be on the left of the method invocation before the dot notation). In different situations the value of the this keyword is not very obvious and requires a thorough understanding of the different ways JavaScript binds the this keyword (which acts as context in functions/methods).
 
-# The `this` keyword
+## The `this` keyword
 
 Four Rules:
 
@@ -856,4 +856,23 @@ Four Rules:
 
 4. Default binding: if we simply call a function without dot notation, `this` is the window object in non-strict mode. In strict-mode, you'll get an error.
 
-# Managing and Updating State
+## Managing and Updating State
+
+The reliance on particular state is a very large contributor to a system’s complexity. What this means is that when using a function with side effects, the system has to worry about and keep track of the state that it depends on and modifies, whereas with pure functions the need to keep track of particular state disappears. Hence simplifying the system.
+
+Hence components are easy to think about, they’re easy to test (because we don’t have to asses the state before testing components), they’re easy to reuse and they’re easy to reproduce the same results. So we can conclude that: react components do not change any state outside they’re scope and cause any mutations/ async requests, et cetera.
+
+Important thing to note: The JSX dom representation that a react component returns should be wrapped in a single DOM container element (which can be any html element objects or a react component). In short, don’t return multiple DOM or react components without wrapping them in a single container.
+
+Any react component we want to make, should be:
+* Focused
+* Independent
+* Reusable
+* Small
+* Testable
+
+We specify the state of a component within its constructor (which first calls super with the props as argument). The state has to be explicitly changed using the component’s setState method which takes in a function as an argument; the function having to return the new state object.
+
+We go on to create the popular tabs on the github-battle project and set its state. We defined a method that changes the components state when a particular item in the component was clicked. We link the component's method to that list item using the onClick attribute.
+
+React advocates love how React needs users to explicitly change the state. When the state is changed the necessary changes reflect on the DOM immediately.
