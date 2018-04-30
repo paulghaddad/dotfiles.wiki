@@ -8,7 +8,7 @@
 * [Pure Functions. f(d)=v. Props and Nesting React Components](#pure-functions-fdv-props-and-nesting-react-components)
   * [Building UIs with Pure Functions and Function Composition in React](#building-uis-with-pure-functions-and-function-composition-in-react)
   * [Introduction to PropTypes](#introduction-to-proptypes)
-* [The `this` keyword]()
+* [The `this` keyword](#the-this-keyword)
 
 ***
 
@@ -845,6 +845,10 @@ When invoking a method, the keyword this within its body refers to the object th
 
 # The `this` keyword
 
-Implicit Binding: object has a property which equals to a function and within that functions body one can refer to other properties of that object with this.dotNotation
-Explicit Binding: binding using functions’ in-built functionality .call, .apply, .bind.
-New/Window Binding: when we use new to create an instance of an object, it binds the this keyword to itself within any of its methods/properties.
+Four Rules:
+
+* Implicit Binding: object has a property which equals to a function and within that functions body one can refer to other properties of that object with `this.dotNotation`.
+
+* Explicit Binding: binding using functions’ in-built functionality `.call`, `.apply`, `.bind`. `call` and `apply` immediately invoke the function and differ in how you pass in arguments. `bind` differs from the previous two in that it returns a function that has bound the object you passed in to the `this` keyword. This function can later be invoked.
+
+* New/Window Binding: when we use new to create an instance of an object, it binds the this keyword to itself within any of its methods/properties.
