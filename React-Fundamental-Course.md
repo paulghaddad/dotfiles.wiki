@@ -8,7 +8,8 @@
 * [Pure Functions. f(d)=v. Props and Nesting React Components](#pure-functions-fdv-props-and-nesting-react-components)
   * [Building UIs with Pure Functions and Function Composition in React](#building-uis-with-pure-functions-and-function-composition-in-react)
   * [Introduction to PropTypes](#introduction-to-proptypes)
-* [The `this` keyword](#the-this-keyword)
+* [The `this` Keyword](#the-this-keyword)
+* [Managing and Updating State](#)
 
 ***
 
@@ -854,3 +855,5 @@ Four Rules:
 3. New Binding: when we use `new` to create an instance of an object, it binds the `this` keyword to itself within any of its methods/properties.
 
 4. Default binding: if we simply call a function without dot notation, `this` is the window object in non-strict mode. In strict-mode, you'll get an error.
+
+# Managing and Updating State
