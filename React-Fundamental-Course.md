@@ -8,6 +8,7 @@
 * [Pure Functions. f(d)=v. Props and Nesting React Components](#pure-functions-fdv-props-and-nesting-react-components)
   * [Building UIs with Pure Functions and Function Composition in React](#building-uis-with-pure-functions-and-function-composition-in-react)
   * [Introduction to PropTypes](#introduction-to-proptypes)
+* [The `this` keyword]()
 
 ***
 
@@ -837,3 +838,13 @@ and both function and boolean are reserved words so that would break. Instead us
 
 
 The PropTypes api is very in depth and you can do even more things than just type checking (like making a property required or type checking specific properties of an object). To see the more in depth API, check [here](https://reactjs.org/docs/typechecking-with-proptypes.html).
+
+The this keyword + Managing and Updating State The this keyword
+
+When invoking a method, the keyword this within its body refers to the object the method is a property of (the method will be invoked on an instance of that object, which will be on the left of the method invocation before the dot notation). In different situations the value of the this keyword is not very obvious and requires a thorough understanding of the different ways JavaScript binds the this keyword (which acts as context in functions/methods).
+
+# The `this` keyword
+
+Implicit Binding: object has a property which equals to a function and within that functions body one can refer to other properties of that object with this.dotNotation
+Explicit Binding: binding using functions’ in-built functionality .call, .apply, .bind.
+New/Window Binding: when we use new to create an instance of an object, it binds the this keyword to itself within any of its methods/properties.
