@@ -9,7 +9,7 @@
   * [Building UIs with Pure Functions and Function Composition in React](#building-uis-with-pure-functions-and-function-composition-in-react)
   * [Introduction to PropTypes](#introduction-to-proptypes)
 * [The `this` Keyword](#the-this-keyword)
-* [Managing and Updating State](#)
+* [Managing and Updating State](#managing-and-updating-state)
 
 ***
 
