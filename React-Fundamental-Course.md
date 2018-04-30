@@ -847,8 +847,10 @@ When invoking a method, the keyword this within its body refers to the object th
 
 Four Rules:
 
-* Implicit Binding: object has a property which equals to a function and within that functions body one can refer to other properties of that object with `this.dotNotation`.
+1. Implicit Binding: object has a property which equals to a function and within that functions body one can refer to other properties of that object with `this.dotNotation`.
 
-* Explicit Binding: binding using functions’ in-built functionality `.call`, `.apply`, `.bind`. `call` and `apply` immediately invoke the function and differ in how you pass in arguments. `bind` differs from the previous two in that it returns a function that has bound the object you passed in to the `this` keyword. This function can later be invoked.
+2. Explicit Binding: binding using functions’ in-built functionality `.call`, `.apply`, `.bind`. `call` and `apply` immediately invoke the function and differ in how you pass in arguments. `bind` differs from the previous two in that it returns a function that has bound the object you passed in to the `this` keyword. This function can later be invoked.
 
-* New/Window Binding: when we use new to create an instance of an object, it binds the this keyword to itself within any of its methods/properties.
+3. New Binding: when we use `new` to create an instance of an object, it binds the `this` keyword to itself within any of its methods/properties.
+
+4. Default binding: if we simply call a function without dot notation, `this` is the window object in non-strict mode. In strict-mode, you'll get an error.
