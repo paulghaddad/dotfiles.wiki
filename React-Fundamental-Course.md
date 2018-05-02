@@ -10,6 +10,7 @@
   * [Introduction to PropTypes](#introduction-to-proptypes)
 * [The `this` Keyword](#the-this-keyword)
 * [Managing and Updating State](#managing-and-updating-state)
+* [Stateless Functional Components in React]()
 
 ***
 
@@ -876,3 +877,5 @@ We specify the state of a component within its constructor (which first calls su
 We go on to create the popular tabs on the github-battle project and set its state. We defined a method that changes the components state when a particular item in the component was clicked. We link the component's method to that list item using the onClick attribute.
 
 React advocates love how React needs users to explicitly change the state. When the state is changed the necessary changes reflect on the DOM immediately.
+
+# Stateless Functional Components in React
