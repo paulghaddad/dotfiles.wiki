@@ -10,7 +10,7 @@
   * [Introduction to PropTypes](#introduction-to-proptypes)
 * [The `this` Keyword](#the-this-keyword)
 * [Managing and Updating State](#managing-and-updating-state)
-* [Stateless Functional Components in React]()
+* [Stateless Functional Components in React](#stateless-functional-components-in-react)
 
 ***
 
