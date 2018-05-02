@@ -2,6 +2,7 @@
 * [Overview](#overview)
 * [Dataflow with props](#dataflow-with-props)
 * [Rendering Pure Functions](#rendering-pure-functions)
+* [Stateless Functional Components](#stateless-functional-components)
 * [PropTypes](#proptypes)
 * [React API](#react-api)
 * [JSX](#jsx)
@@ -100,6 +101,22 @@ Composing function with helper functions is good practice to modularise code and
 Tyler goes on to say that learning React the right way is like an introduction to the world of functional programming where composing pure functions is the go to way to do something. Hence we should treat the props passed to a component as immutable.
 
 React components can easily be composed of other components. What this means is that the JSX that is rendered by a component could be invoking other components while passing the prop types it need as property attributes.
+
+## Stateless Functional Components
+
+While using React, we’re gonna have a lot of components that only have a render method and optionally take in some props (they have no other method or state). These components can be defined as pure functions instead, removing the unnecessary component class abstraction.
+
+**It is a great idea to separate container components from presentational components in React.**
+
+Stateless functional components will aid us in doing so. It is a good idea to use these because this is a good way to separate container and presentational components. The functional component takes `props` as its first argument.
+
+Create a stateless functional component whenever we feel that the components `render` method is getting long enough to not understand at a glance.
+
+Stateless functional components should not be called functional components because in future, React will have functional components to which we can add state.
+
+Private Components: If a components render method is getting long, we can compose it out of multiple stateless functional components. If such a component is composing a container component and is present in the same module from which only the container component is being exported, it is called a private component (like private functions).
+
+Another advantage of using stateless functional components is that the chances of calling the container component’s methods in a wrong context reduce heavily, because of the absence of references to `this`.
 
 ## PropTypes
 
