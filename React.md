@@ -173,6 +173,8 @@ PropTypes can be string, func, bool, object (of a particular shape with each pro
 * Use `shouldComponentUpdate()` to optimize rendering.
 * Use `componentWillReceiveProps()` to perform a state change with new properties. Allows us to add another condition which should return true for react to re-render that component (and obviously its children).
 
+![React Lifecycle](https://github.com/paulghaddad/dotfiles/blob/master/images/react_lifecycle.png)
+
 ## Reference
 * [The Component Lifecycle](https://reactjs.org/docs/react-component.html#the-component-lifecycle)
 * [constructor](https://reactjs.org/docs/react-component.html#constructor)
