@@ -7,7 +7,7 @@
 * [React API](#react-api)
 * [JSX](#jsx)
 * [State](#state)
-* [Lifecycle Methods](#lifecycle-methods)
+* [Lifecycle Events](#lifecycle-events)
 * [Events](#events)
 * [Forms](#forms)
 * [Styles of writing components](#styles-of-writing-components)
@@ -166,9 +166,12 @@ PropTypes can be string, func, bool, object (of a particular shape with each pro
   * Updating events: Associated with updating components.
   * Unmounting events: Associated with detaching or removing an element from the DOM.
   * Error events: Associated with handling errors.
-* A common pattern when using `componentDidMount`, for example fetching data from an API, is to set initial state in the constructor (like an empty array) and then to fetch the data in `componentDidMount`.
+* Common use cases:
+  * `componentDidMount`: fetching data from an API, is to set initial state in the constructor (like an empty array) and then to fetch the data in `componentDidMount`.
+  * `componentDidMount`: Setting default props using `Component.defaultProps object.`
+  * `componentDidMount`:  Set up or remove any listeners or web-sockets (like a firebase ref listener) - start listener within `componentDidMount` and stop listener in `componentWillUnmount`
 * Use `shouldComponentUpdate()` to optimize rendering.
-* Use `componentWillReceiveProps()` to perform a state change with new properties.
+* Use `componentWillReceiveProps()` to perform a state change with new properties. Allows us to add another condition which should return true for react to re-render that component (and obviously its children).
 
 ## Reference
 * [The Component Lifecycle](https://reactjs.org/docs/react-component.html#the-component-lifecycle)
