@@ -15,9 +15,10 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 * [Shell Operators](https://github.com/paulghaddad/dotfiles/wiki/Shell-Operators)
 * [screen](https://github.com/paulghaddad/dotfiles/wiki/screen)
 
-## Tools
+## JavaScript Tools
 
 * [React](https://github.com/paulghaddad/dotfiles/wiki/React)
+* [React-Router](https://github.com/paulghaddad/dotfiles/wiki/React-Router)
 * [NPM/Yarn](https://github.com/paulghaddad/dotfiles/wiki/NPM---Yarn)
 * [Babel](https://github.com/paulghaddad/dotfiles/wiki/Babel)
 * [Webpack](https://github.com/paulghaddad/dotfiles/wiki/Webpack)
