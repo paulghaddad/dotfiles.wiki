@@ -1119,3 +1119,5 @@ class App extends React.Component {
 ```
 
 # React Router V4
+
+Components are the heart of React's powerful, declarative programming model. React Router is a collection of navigational components that compose declaratively with your application. Instead of spending lots of time on this section, we spent it on making the actual documentation top notch. Before continuing, I highly recommend spending some time playing around with our [examples](https://reacttraining.com/react-router/web/example/basic) on React Router as they're the best and quickest way to learn it. Once you feel at least somewhat comfortable with what's going on, come back and we'll tie the router into our application in the video.
