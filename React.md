@@ -223,6 +223,11 @@ PropTypes can be string, func, bool, object (of a particular shape with each pro
 # Forms
 
 * The recommended way to implement forms is through controlled components.
+  * The controlled way is when we bind the value of the input field to the state of that component
+  * So when the user types in the value, the state updates and then changes the value of the input field (counterintuitive but it is like that and not the other way around)
+  * We can see the state change in real time as the user types in the React developer tool
+  * This is the way we’re going to be following in this course and is how the React docs typically recommend that we deal with forms
+  * This is called a controlled component because React is controlling the value of the specific input field
 * React `<form>` elements support three events: `onChange`, `onInput` and `onSubmit`. It is preferred to use `onChange` instead of `onInput`.
 * You can have events on the form element as well as individual elements within the form.
 * There are four special elements in React that have mutable properties, known as `interactive properties`.
@@ -232,6 +237,15 @@ PropTypes can be string, func, bool, object (of a particular shape with each pro
   * `<option>`
 * Each of these four special elements have the following mutable properties: `value`, `checked` and `selected`. You can read these properties from events and update the state.
 * An alternative to controlled components is uncontrolled components. But their use is discouraged.
+  * The uncontrolled way is a little more traditional, where the user fills the input field
+  * and the state doesn’t change till he presses submit (or a similar event)
+* Idea of Encapsulation: This idea is such that the form we’re working with is a component which has child components for individual input fields.
+  * **From -> component, Input -> child controlled components**
+  * The input field components have their values bound to a specific property on their state
+  * As the value of this state updates, the state of the parent form component remains the same (sees no change)
+  * The parent component passes a function (like onSubmit handler) to these controlled components and the value of the parent's state updates only when this function is invoked
+    * and the parent's state has values which are the result of passing the child components state through that function
+    * this is a little hard to understand without context, but I’m on the right page So we can encapsulate the complexity of a specific state in a child component and pass in a function which helps its parent grab the value at a certain event invocation.
 
 
 ## Reference
