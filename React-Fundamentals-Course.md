@@ -14,7 +14,7 @@
 * [Life Cycle Events + Ajax](#life-cycle-events--ajax)
 * [React Router V4](#react-router-v4)
 * [Forms and Encapsulation in React](#forms-and-encapsulation-in-react)
-* [Dynamic Rendering & Query Parameters](#)
+* [Dynamic Rendering & Query Parameters](#dynamic-rendering--query-parameters)
 
 ***
 
@@ -1125,4 +1125,51 @@ Components are the heart of React's powerful, declarative programming model. Rea
 
 # Forms and Encapsulation in React
 
+In this lesson we start-off using the React developer tools where we can see the tree like structure of our app, we can see the props passed to each component and the state living in each component.
+
+_Input fields_
+
+In a typical web application, what we’re used to doing is to grab the value in the input field when a user fills it in and clicks submit. However, in React, we have two ways in which we could handle input fields in forms:
+
+* Controlled Component
+  * The controlled way is when we bind the value of the input field to the state of that component
+  * So when the user types in the value, the state updates and then changes the value of the input field (counterintuitive but it is like that and not the other way around)
+  * We can see the state change in real time as the user types in the React developer tool
+  * This is the way we’re going to be following in this course and is how the React docs typically recommend that we deal with forms
+  * This is called a controlled component because React is controlling the value of the specific input field
+
+* Uncontrolled Component
+  * The uncontrolled way is a little more traditional, where the user fills the input field
+  * and the state doesn’t change till he presses submit (or a similar event)
+
+_Idea of Encapsulation_
+
+This idea is such that the form we’re working with is a component which has child components for individual input fields.
+
+* **From -> component, Input -> child controlled components**
+* The input field components have their values bound to a specific property on their state
+* As the value of this state updates, the state of the parent form component remains the same (sees no change)
+* The parent component passes a function (like onSubmit handler) to these controlled components and the value of the parent's state updates only when this function is invoked
+  * and the parent's state has values which are the result of passing the child components state through that function
+  * this is a little hard to understand without context, but I’m on the right page So we can encapsulate the complexity of a specific state in a child component and pass in a function which helps its parent grab the value at a certain event invocation.
+
 # Dynamic Rendering & Query Parameters
+
+_Dynamic Rendering_
+
+This seems to be very natural in React. We know that state changes are reflected in the view immediately (obviously when there is a change). So in the render method of a component—if we return certain a component/html element conditionally, based on the value of a property of the state, the element/component will be rendered dynamically based on whether that property of the state has a value or not. The same conditional rendering can be used to make elements/components disappear, replace each other, show up dynamically.
+
+In our example project, we use this for the following:
+
+* make the PlayerInput disappear
+* Get the PlayerPreview to show up
+* Get the Battle results link to show up
+
+_Query Params_
+
+The `to` prop of the `Link` component of React Router accepts url path strings or an object with props:
+
+* pathname: which takes a string for the link’s path
+* search: takes a string beginning with ‘?’ for query params followed by the query param name value string
+
+React Router’s Route component passes a few props to the component it’s linked with. One of the prop is match which is an object with a property `url` which contains the current url’s path. The `to` value of a `Link` that routes to a sub-path of the current url should be composed of the `this.props.match.url` property, so that the path can be changed later without affecting the link.
