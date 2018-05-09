@@ -14,7 +14,7 @@
 * [Life Cycle Events + Ajax](#life-cycle-events--ajax)
 * [React Router V4](#react-router-v4)
 * [Forms and Encapsulation in React](#forms-and-encapsulation-in-react)
-* [Dynamic Rendering & Query Parameters](#react-router-v4)
+* [Dynamic Rendering & Query Parameters](#)
 
 ***
 
