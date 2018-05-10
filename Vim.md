@@ -6,6 +6,7 @@
 * [Windows](https://github.com/paulghaddad/dotfiles/wiki/Vim#windows)
 * [Tabs](https://github.com/paulghaddad/dotfiles/wiki/Vim#tabs)
 * [Searching](https://github.com/paulghaddad/dotfiles/wiki/Vim#searching)
+* [Ranges](https://github.com/paulghaddad/dotfiles/wiki/Vim#ranges)
 * [Substitutions](https://github.com/paulghaddad/dotfiles/wiki/Vim#substitutions)
 * [Buffers](https://github.com/paulghaddad/dotfiles/wiki/Vim#buffers)
 * [Mapping](https://github.com/paulghaddad/dotfiles/wiki/Vim#mapping)
@@ -89,10 +90,13 @@
 * Go directly to a  tab: `2gt; 3gt, etc.`
 * Move tabs (will move the current tab after the first tab; use 0 to move it to the front): `:tabm 1` 
 
-## Search
+## Searching
 * Grep word under cursor: `K`
 * Search file for word under cursor: `*`
 * Cycle through search results: `n`
+
+## Ranges
+* [Great reference](http://vim.wikia.com/wiki/Ranges)
 
 ## Substitutions
 * Substitution: `:%s/content/copy/g`
