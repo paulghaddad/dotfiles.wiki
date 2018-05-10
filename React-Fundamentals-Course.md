@@ -15,7 +15,7 @@
 * [React Router V4](#react-router-v4)
 * [Forms and Encapsulation in React](#forms-and-encapsulation-in-react)
 * [Dynamic Rendering & Query Parameters](#dynamic-rendering--query-parameters)
-* [Axios, Promises and the Github Api]()
+* [Axios, Promises and the Github Api](#axios-promises-and-the-github-api)
 
 ***
 
@@ -1176,3 +1176,14 @@ The `to` prop of the `Link` component of React Router accepts url path strings o
 React Router’s Route component passes a few props to the component it’s linked with. One of the prop is match which is an object with a property `url` which contains the current url’s path. The `to` value of a `Link` that routes to a sub-path of the current url should be composed of the `this.props.match.url` property, so that the path can be changed later without affecting the link.
 
 # Axios, Promises and the Github Api
+
+
+Promises, is a helpful JS library (not a part of js) that helps us write easy to digest async code.
+
+If a certain function returns a `promise` instead of a value, the function invocation needs to be chained with a method `.then` which takes a function as its argument; this function is given the `data` that the promise ultimately returns as an argument and returns desired values that can be derived from that `data`.
+
+The axios library is a promise based http client. We use its method `.get` to request the GitHub api for data and chain it with `.then` to return the data in the format desired. Axios also has a useful method .all that returns a promise which is an aggregation of an array of promises which it takes as an argument.
+
+Any function that returns an invocation of `axios.get` (chained with a `.then` method) is returning a promise and when that function is invoked it needs to be chained with a `.then` invocation to be able to receive the value axios intended to return.
+
+The function composition used to interact with the GitHub api and finally expose a single simple method in api object is a great way to compose functions. Get inspired for your own api objects you compose in the future.
