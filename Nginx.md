@@ -3,6 +3,7 @@
 ## Common commands
 
 * Reload without dropping connections: `sudo systemctl reload nginx`
+* Ensure the config file has no syntax errors: `sudo nginx -t`
 
 By default, Nginx is configured to start automatically when the server boots.
 * To disable this: `sudo systemctl disable nginx`
@@ -38,6 +39,8 @@ server {
 ```
 
   6. Add a symlink: `sudo ln -s /etc/nginx/sites-available/example.com /etc/nginx/sites-enabled/`
+  7. To avoid a possible hash bucket memory problem that can arise from adding additional server names, it is necessary to adjust a single value in the /etc/nginx/nginx.conf file and uncomment this line: `server_names_hash_bucket_size 64;`.
+  8. Ensure there are no syntax errors in the config file: `sudo nginx -t`
 
 
 ## Resources
