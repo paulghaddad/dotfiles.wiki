@@ -15,6 +15,10 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 * [Shell Operators](https://github.com/paulghaddad/dotfiles/wiki/Shell-Operators)
 * [screen](https://github.com/paulghaddad/dotfiles/wiki/screen)
 
+## Linux
+
+* [Ubuntu](https://github.com/paulghaddad/dotfiles/wiki/ubuntu)
+
 ## JavaScript Tools
 
 * [React](https://github.com/paulghaddad/dotfiles/wiki/React)
