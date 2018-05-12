@@ -10,3 +10,4 @@
 * An alternative is to use the `visudo` command to edit the `/etc/sudoers` file, which allows you to add `sudo` privileges on a per-user or group basis.
   * [How To Edit the Sudoers File on Ubuntu and CentOS](https://www.digitalocean.com/community/tutorials/how-to-edit-the-sudoers-file-on-ubuntu-and-centos)
 * Delete a user with `deluser newuser`.
+* `su` (Substitute user) allows you to change to another user.
