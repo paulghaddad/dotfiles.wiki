@@ -1,5 +1,10 @@
 * [Initial Server Setup with Ubuntu 18.04](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-18-04)
 
+## Package Management
+
+* Update local package index: `sudo apt update`
+* Install a package: `sudo apt install nginx`
+
 ## User Management
 
 * `adduser` to add users
