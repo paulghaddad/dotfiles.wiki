@@ -12,6 +12,11 @@
 * Delete a user with `deluser newuser`.
 * `su` (Substitute user) allows you to change to another user.
 
+## File Management
+
+* `rsync`: Allows you to copy a directory, preserve the permissions, and modify the file owners.
+  * Example: `rsync --archive --chown=phaddad:phaddad ~/.ssh /home/phaddad/`
+
 ## Firewalls
 
 * `ufw app list`: List the profiles of applications that have registered with UFW.
