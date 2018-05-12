@@ -11,3 +11,10 @@
   * [How To Edit the Sudoers File on Ubuntu and CentOS](https://www.digitalocean.com/community/tutorials/how-to-edit-the-sudoers-file-on-ubuntu-and-centos)
 * Delete a user with `deluser newuser`.
 * `su` (Substitute user) allows you to change to another user.
+
+## Firewalls
+
+* `ufw app list`: List the profiles of applications that have registered with UFW.
+* `ufw allow OpenSSH && ufw enable`: Edit the profile of an application. 
+* `ufw status`: See the status of the firewall rules.
+* [UFW Essentials: Common Firewall Rules and Commands](https://www.digitalocean.com/community/tutorials/ufw-essentials-common-firewall-rules-and-commands)
