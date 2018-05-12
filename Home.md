@@ -18,6 +18,7 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 ## Linux
 
 * [Ubuntu](https://github.com/paulghaddad/dotfiles/wiki/ubuntu)
+* [Nginx](https://github.com/paulghaddad/dotfiles/wiki/nginx)
 
 ## JavaScript Tools
 
