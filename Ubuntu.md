@@ -1,5 +1,11 @@
 * [Initial Server Setup with Ubuntu 18.04](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-18-04)
 
-## `adduser`
-* [Man Page](http://manpages.ubuntu.com/manpages/bionic/man8/adduser.8.html)
-* [How to Add and Delete Users on Ubuntu 16.04](https://www.digitalocean.com/community/tutorials/how-to-add-and-delete-users-on-ubuntu-16-04)
+## User Management
+
+* `adduser` to add users
+  * [Man Page](http://manpages.ubuntu.com/manpages/bionic/man8/adduser.8.html)
+  * [How to Add and Delete Users on Ubuntu 16.04](https://www.digitalocean.com/community/tutorials/how-to-add-and-delete-users-on-ubuntu-16-04)
+* `groups newuser` to determine the groups a user is in.
+* `usermod` adds a user to a group. For example, add `newuser` to the `sudo` group: `usermod -aG sudo newuser`
+* An alternative is to use the `visudo` command to edit the `/etc/sudoers` file, which allows you to add `sudo` privileges on a per-user or group basis.
+* Delete a user with `deluser newuser`.
