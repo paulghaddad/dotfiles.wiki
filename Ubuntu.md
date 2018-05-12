@@ -25,9 +25,11 @@
 ## Service Management
 
 * `systemctl` and `service` allow you to stop and start services.
-** `sudo systemctl stop nginx`
-** `sudo systemctl stop nginx`
-** `sudo systemctl stop nginx`
+** `sudo systemctl stop nginx` or `sudo service nginx stop`
+** `sudo systemctl restart nginx` or `sudo service nginx restart`
+** `sudo systemctl start nginx` or `sudo service nginx start`
+** `sudo systemctl status nginx` or `sudo service nginx status`
+
 
 ## Firewalls
 
