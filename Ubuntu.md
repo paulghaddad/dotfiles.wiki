@@ -8,4 +8,5 @@
 * `groups newuser` to determine the groups a user is in.
 * `usermod` adds a user to a group. For example, add `newuser` to the `sudo` group: `usermod -aG sudo newuser`
 * An alternative is to use the `visudo` command to edit the `/etc/sudoers` file, which allows you to add `sudo` privileges on a per-user or group basis.
+  * [How To Edit the Sudoers File on Ubuntu and CentOS](https://www.digitalocean.com/community/tutorials/how-to-edit-the-sudoers-file-on-ubuntu-and-centos)
 * Delete a user with `deluser newuser`.
