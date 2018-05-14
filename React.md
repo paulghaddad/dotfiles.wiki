@@ -11,6 +11,7 @@
 * [Events](#events)
 * [Forms](#forms)
 * [Styles of writing components](#styles-of-writing-components)
+* [Component Composition](#component-composition)
 * [Design and Patterns for Scaling React Components](#design-and-patterns-for-scaling-react-components)
 * [Learning Resources](#learning-resources)
 * [References](#references)
@@ -309,6 +310,10 @@ PropTypes can be string, func, bool, object (of a particular shape with each pro
 * In general, use presentational components containing only other presentational components. Container components contain either other container components or presentational ones.
 * The best practice is to start with components that solve your needs. If you begin to see repeating patterns or properties that you're passing over multiple layers of nested components but aren't using in the interim components, introduce a container component or two.
 
+## Component Composition
+
+* Use containment, a form of composition, to dynamically render children elements, even if you don't know them ahead of time. [Reference](https://reactjs.org/docs/composition-vs-inheritance.html#containment)
+
 # Learning Resources
 
 * [Lambda School React Intro Video](https://www.youtube.com/watch?v=Ty9DTVIaATY)
@@ -324,3 +329,4 @@ PropTypes can be string, func, bool, object (of a particular shape with each pro
 * [React Elements vs. React Components](https://tylermcginnis.com/react-elements-vs-react-components/)
 * [Create React App Notes](https://github.com/facebook/create-react-app/blob/master/packages/react-scripts/template/README.md)
 * [React Components, Elements and Instances](https://reactjs.org/blog/2015/12/18/react-components-elements-and-instances.html)
+
