@@ -1221,3 +1221,15 @@ That's great, but what if our component is a little more complex?
 Now admittedly this is a bit of a weird implementation but it'll work. Now, as you might have guessed, `this.props.children` is an array of components rather than just a single component, since there are multiple components nested.
 
 So again, `props.children` in a component is just whatever is between the <Opening> and closing </Opening> blocks of a component.
+
+This picture simply explains how this is useful to us while creating our components in JSX. So components that have an opening and closing tag—include props.children in the ui they return to keep a section of their ui dynamic. So while creating the component, we can pass in any relevant ui as its child.
+
+```
+function FancyBorder(props) {
+  return (
+    <div className={'FancyBorder FancyBorder-' + props.color}>
+      {props.children}
+    </div>
+  );
+}
+```
