@@ -16,7 +16,7 @@
 * [Forms and Encapsulation in React](#forms-and-encapsulation-in-react)
 * [Dynamic Rendering & Query Parameters](#dynamic-rendering--query-parameters)
 * [Axios, Promises and the Github Api](#axios-promises-and-the-github-api)
-* [Composition vs props.children]()
+* [Composition vs props.children](#composition-vs-propschildren)
 
 ***
 
@@ -1190,4 +1190,6 @@ Any function that returns an invocation of `axios.get` (chained with a `.then` m
 The function composition used to interact with the GitHub api and finally expose a single simple method in api object is a great way to compose functions. Get inspired for your own api objects you compose in the future.
 
 # Composition vs props.children
+
+## props.children in React
 
