@@ -17,6 +17,7 @@
 * [Dynamic Rendering & Query Parameters](#dynamic-rendering--query-parameters)
 * [Axios, Promises and the Github Api](#axios-promises-and-the-github-api)
 * [Composition vs props.children](#composition-vs-propschildren)
+* [Building a Highly Reusable React Component](#)
 
 ***
 
@@ -1233,3 +1234,5 @@ function FancyBorder(props) {
   );
 }
 ```
+
+# Building a Highly Reusable React Component
