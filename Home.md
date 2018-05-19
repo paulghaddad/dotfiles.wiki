@@ -20,6 +20,10 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 * [Ubuntu](https://github.com/paulghaddad/dotfiles/wiki/ubuntu)
 * [Nginx](https://github.com/paulghaddad/dotfiles/wiki/nginx)
 
+## DNS
+
+* [How to Point to DigitalOcean Nameservers From Common Domain Registrars](https://www.digitalocean.com/community/tutorials/how-to-point-to-digitalocean-nameservers-from-common-domain-registrars)
+
 ## JavaScript Tools
 
 * [React](https://github.com/paulghaddad/dotfiles/wiki/React)
