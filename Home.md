@@ -22,7 +22,7 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 
 ## Networking
 
-* [DNS](#dns)
+* [DNS](#DNS)
 
 ## JavaScript Tools
 
