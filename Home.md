@@ -22,7 +22,7 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 
 ## Networking
 
-* [DNS](#DNS)
+* [DNS](https://github.com/paulghaddad/dotfiles/wiki/DNS)
 
 ## JavaScript Tools
 
