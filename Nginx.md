@@ -43,6 +43,9 @@ server {
   8. Ensure there are no syntax errors in the config file: `sudo nginx -t`
   9. Restart nginx: `sudo systemctl restart nginx`
 
+## SSL
+
+* [How To Secure Nginx with Let's Encrypt on Ubuntu 18.04](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-18-04)
 
 ## Resources
 
