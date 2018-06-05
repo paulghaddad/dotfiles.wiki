@@ -18,6 +18,10 @@ There are eight main operations you can perform in SQL:
 
 ![Project Operation](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/project.jpg)
 
+**Join:** Linking of related tables or sets on key values. 
+
+![Join Operation](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/join.jpg)
+
 ## Filtering
 
 * The following operators can be used in making comparisons: `= <> (not equal) > < >= <=`.
