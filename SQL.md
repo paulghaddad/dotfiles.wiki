@@ -12,6 +12,7 @@ There are eight main operations you can perform in SQL:
 
 1. `SELECT`: Selection and filtering of rows to obtain a subset. You use a combination of the `FROM` clause with the `WHERE` or `HAVING` clause.
 
+![SELECT Operation](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/select.jpg)
 
 ## Filtering
 
