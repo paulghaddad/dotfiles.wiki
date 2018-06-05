@@ -1,9 +1,17 @@
 # SQL
 
+* [Relational Algebra](#relational-algebra)
 * [Filtering](#filtering)
 
 
 ***
+
+## Relational Algebra
+
+There are eight main operations you can perform in SQL:
+
+1. `SELECT`: Selection and filtering of rows to obtain a subset. You use a combination of the `FROM` clause with the `WHERE` or `HAVING` clause.
+
 
 ## Filtering
 
