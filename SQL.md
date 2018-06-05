@@ -9,4 +9,10 @@
 
 * The following operators can be used in making comparisons: `= <> (not equal) > < >= <=`.
 * Use parentheses to build complex comparisons: `SELECT * FROM people WHERE (age > 10 AND age < 20) AND (country = 'US' OR country = 'Canada')`.
-* `BETWEEN`: Used to filter records in a range.
+* `BETWEEN`: Used to filter records in a range, such as:
+
+```
+SELECT title FROM films
+WHERE release_year
+BETWEEN 1994 AND 2000;
+```
