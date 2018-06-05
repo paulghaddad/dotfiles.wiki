@@ -10,11 +10,11 @@
 
 There are eight main operations you can perform in SQL:
 
-1. Select: Selection and filtering of rows to obtain a subset. You use a combination of the `FROM` clause with the `WHERE` or `HAVING` clause.
+**Select:** Selection and filtering of rows to obtain a subset. You use a combination of the `FROM` clause with the `WHERE` or `HAVING` clause.
 
 ![Select Operation](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/select.jpg)
 
-2. Project: The selection of columns or expressions to return. Use the `SELECT` clause, including aggregate functions, and the `GROUP BY` clause to define what is returned.
+**Project:** The selection of columns or expressions to return. Use the `SELECT` clause, including aggregate functions, and the `GROUP BY` clause to define what is returned.
 
 ![Project Operation](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/project.jpg)
 
