@@ -44,5 +44,9 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 
 * [Python Programming](python-programming)
 
+## Databases
+
+* [SQL](sql)
+
 ## Notes
 * [Lambda School CS Curriculum](https://github.com/paulghaddad/dotfiles/wiki/Lambda-School-CS-Curriculum)
