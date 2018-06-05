@@ -7,4 +7,5 @@
 
 ## Filtering
 
-The following operators can be used in making comparisons: `= <> (not equal) > < >= <=`.
+* The following operators can be used in making comparisons: `= <> (not equal) > < >= <=`.
+* Use parentheses to build complex comparisons: `SELECT * FROM people WHERE (age > 10 AND age < 20) AND (country = 'US' OR country = 'Canada').
