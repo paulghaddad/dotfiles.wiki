@@ -11,3 +11,6 @@
 * Use parentheses to build complex comparisons: `SELECT * FROM people WHERE (age > 10 AND age < 20) AND (country = 'US' OR country = 'Canada')`.
 * `BETWEEN`: Used to filter records in a range, such as: `SELECT title FROM films WHERE release_year BETWEEN 1994 AND 2000;`
 * `IN`: Used to succinctly filter multiple values. `WHERE id IN (1, 2, 3)`
+* `LIKE` and `NOT LIKE`: Allow you to filter on patterns. There are two wildcard characters:
+  * `%`: matches 0, 1, or more values in a text.
+  * `_`: matches exactly one value in a text.
