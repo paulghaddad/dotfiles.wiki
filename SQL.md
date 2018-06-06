@@ -22,6 +22,16 @@ There are eight main operations you can perform in SQL:
 
 ![Join Operation](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/join.jpg)
 
+**Intersect:** Must be performed on two sets with identical columns. The result is the set of rows from the two sets where all the values match in the respective columns. [Postgres Documentation](https://www.postgresql.org/docs/10/static/queries-union.html)
+
+**Cartesian Product:** The result of combining all rows in one set with all rows in a second set. It results in s1 x s2 number of rows. [Postgres Documentation](https://www.postgresql.org/docs/10/static/queries-table-expressions.html)
+
+**Union:** Merges two sets with identical columns. `UNION ALL` keeps duplicates that appear in both sets. [Postgres Documentation](https://www.postgresql.org/docs/10/static/queries-union.html)
+
+**Divide:** Returns all rows in the dividend set that contian all the members of the divisor set.
+
+**Difference:** Subtracts one set from another that have identical columns. This is achieved in PG using `EXCEPT` and `EXCEPT ALL`. [Postgres Documentation](https://www.postgresql.org/docs/10/static/queries-union.html)
+
 ## Filtering
 
 * The following operators can be used in making comparisons: `= <> (not equal) > < >= <=`.
