@@ -46,7 +46,7 @@ There are eight main operations you can perform in SQL:
 
 Several approaches:
 
-1. Using `WHERE NOT EXISTS` will stop comparing the current product against the subquery once one match has been found. [Exists documentation](https://www.postgresql.org/docs/10/static/functions-subquery.html)
+1. Using `WHERE NOT EXISTS` will stop comparing the current product against the subquery once one match has been found. [EXISTS documentation](https://www.postgresql.org/docs/10/static/functions-subquery.html)
 
 
 ```
