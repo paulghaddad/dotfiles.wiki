@@ -41,3 +41,36 @@ There are eight main operations you can perform in SQL:
 * `LIKE` and `NOT LIKE`: Allow you to filter on patterns. There are two wildcard characters:
   * `%`: matches 0, 1, or more values in a text.
   * `_`: matches exactly one value in a text.
+
+### Find non-matches or missing records:
+
+Several approaches:
+
+Using `WHERE NOT EXISTS` will stop comparing the current product against the subquery once one match has been found.
+```
+SELECT p.productnumber, p.productname
+FROM salesorderssample.products p
+WHERE NOT EXISTS
+    (
+        SELECT * FROM salesorderssample.order_details od
+        WHERE od.productnumber = p.productnumber
+     )
+```
+
+This is much more efficient than using a subquery with `NOT IN`, which will compare every product against every item in the subquery:
+
+```
+SELECT p.productnumber, p.productname
+FROM salesorderssample.products p
+WHERE productnumber
+    NOT IN (SELECT productnumber FROM salesorderssample.order_details)
+```
+
+You can also use a "frustrated join" (a left join combined with a `NULL` check) to return records in table 1 that aren't in table 2. This is also more efficient than using `NOT IN`.
+
+```
+SELECT *
+FROM salesorderssample.products p
+LEFT JOIN salesorderssample.order_details od ON p.productnumber = od.productnumber
+WHERE od.productnumber IS NULL
+```
