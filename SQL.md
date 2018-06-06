@@ -46,7 +46,9 @@ There are eight main operations you can perform in SQL:
 
 Several approaches:
 
-Using `WHERE NOT EXISTS` will stop comparing the current product against the subquery once one match has been found.
+1. Using `WHERE NOT EXISTS` will stop comparing the current product against the subquery once one match has been found. [Exists documentation](https://www.postgresql.org/docs/10/static/functions-subquery.html)
+
+
 ```
 SELECT p.productnumber, p.productname
 FROM salesorderssample.products p
@@ -57,7 +59,7 @@ WHERE NOT EXISTS
      )
 ```
 
-This is much more efficient than using a subquery with `NOT IN`, which will compare every product against every item in the subquery:
+2. This is much more efficient than using a subquery with `NOT IN`, which will compare every product against every item in the subquery:
 
 ```
 SELECT p.productnumber, p.productname
@@ -66,7 +68,7 @@ WHERE productnumber
     NOT IN (SELECT productnumber FROM salesorderssample.order_details)
 ```
 
-You can also use a "frustrated join" (a left join combined with a `NULL` check) to return records in table 1 that aren't in table 2. This is also more efficient than using `NOT IN`.
+3. You can also use a "frustrated join" (a left join combined with a `NULL` check) to return records in table 1 that aren't in table 2. This is also more efficient than using `NOT IN`.
 
 ```
 SELECT *
