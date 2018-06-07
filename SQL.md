@@ -111,6 +111,30 @@ Common aggregate functions:
 
 [Here is a list of the aggregate functions in Postgres](https://www.postgresql.org/docs/10/static/functions-aggregate.html)
 
+### HAVING
+
+The `WHERE` clause filters the data set before the aggregation is applied, whereas the `HAVING` clause filters the resulting aggregates themselves.
+
+While `HAVING` allows you to filter literal values, it is really powerful in comparing an aggregate result for a group with another aggregate value, to answer questions such as "Find the companies with net profits that are greater than the average."
+
+Example query to answer the question of finding vendors whose average delivery time exceeds the average delivery time for all vendors:
+
+```
+SELECT v.vendname, AVG(DATE_PART('day', p.deliverydate - p.orderdate)) AS deliverydays
+FROM salesorderssample.vendors v
+INNER JOIN salesorderssample.purchaseorders p
+    ON v.vendorid = p.vendorid
+WHERE p.deliverydate IS NOT NULL
+    AND p.orderdate BETWEEN '2015-10-01' AND '2015-12-31'
+GROUP BY v.vendname
+HAVING AVG(DATE_PART('day', p.deliverydate - p. orderdate)) > (
+    SELECT AVG(DATE_PART('day', p2.deliverydate - p2. orderdate))
+    FROM salesorderssample.purchaseorders p2
+    WHERE p2.deliverydate IS NOT NULL
+    AND p2.orderdate BETWEEN '2015-10-01' AND '2015-12-31'
+)
+```
+
 ### Complex Grouping Operations
 
 `ROLLUP`, `CUBE` and `GROUPING SETS` allow you to group the data selected by the `FROM` and `WHERE` clauses separately by each specified grouping set and compute aggregates for each group. The only way to achieve similar results is to `UNION` multiple queries together.
