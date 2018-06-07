@@ -2,6 +2,7 @@
 
 * [Relational Algebra](#relational-algebra)
 * [Filtering](#filtering)
+* [Aggregation](#aggregation)
 
 
 ***
@@ -76,3 +77,6 @@ FROM salesorderssample.products p
 LEFT JOIN salesorderssample.order_details od ON p.productnumber = od.productnumber
 WHERE od.productnumber IS NULL
 ```
+
+## Aggregation
+
