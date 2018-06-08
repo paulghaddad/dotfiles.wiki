@@ -111,6 +111,24 @@ Common aggregate functions:
 
 [Here is a list of the aggregate functions in Postgres](https://www.postgresql.org/docs/10/static/functions-aggregate.html)
 
+*Don't add unnecessary columns in the `GROUP BY` clause*
+
+In the query below, there are four columns in the `GROUP BY`. However, `customerid` is already unique and will group the results the same as all four columns.
+
+```
+-- Unnecessary columns in GROUP BY
+SELECT c.customerid, c.custfirstname, c.custlastname, c.custstate, MAX(o.orderdate) AS lastorderdate, COUNT(o.ordernumber) AS ordercount, SUM(o.ordertotal) AS totalamount
+FROM salesorderssample.customers c
+LEFT JOIN salesorderssample.orders o ON c.customerid = o.customerid
+GROUP BY c.customerid, c.custfirstname, c.custlastname, c.custstate
+
+-- This query will return the exact same results because c.customerid is already unique
+SELECT c.customerid, c.custfirstname, c.custlastname, c.custstate, MAX(o.orderdate) AS lastorderdate, COUNT(o.ordernumber) AS ordercount, SUM(o.ordertotal) AS totalamount
+FROM salesorderssample.customers c
+LEFT JOIN salesorderssample.orders o ON c.customerid = o.customerid
+GROUP BY c.customerid, c.custfirstname, c.custlastname, c.custstate
+```
+
 ### HAVING
 
 * The `WHERE` clause filters the data set before the aggregation is applied, whereas the `HAVING` clause filters the resulting aggregates themselves. 
