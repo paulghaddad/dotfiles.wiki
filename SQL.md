@@ -78,6 +78,15 @@ LEFT JOIN salesorderssample.order_details od ON p.productnumber = od.productnumb
 WHERE od.productnumber IS NULL
 ```
 
+### Pattern Matching
+
+Postgres supports three types of pattern matching:
+* `LIKE`
+* `SIMILAR TO`
+* Regular Expressions
+
+[Documentation](https://www.postgresql.org/docs/10/static/functions-matching.html)
+
 ## Aggregation
 
 `GROUP BY` partitions your data into groups or buckets where a group is a set of rows with the same values for all of the grouping columns. Aggregate functions are then applies to each of these buckets.
@@ -111,7 +120,7 @@ Common aggregate functions:
 
 [Here is a list of the aggregate functions in Postgres](https://www.postgresql.org/docs/10/static/functions-aggregate.html)
 
-*Don't add unnecessary columns in the `GROUP BY` clause*
+* Don't add unnecessary columns in the `GROUP BY` clause*
 
 In the query below, there are four columns in the `GROUP BY`. However, `customerid` is already unique and the other columns are dependent on it. Aggregating by `columnid` alone will group the results the same way as all four columns.
 
