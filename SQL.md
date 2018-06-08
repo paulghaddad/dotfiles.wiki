@@ -113,7 +113,7 @@ Common aggregate functions:
 
 *Don't add unnecessary columns in the `GROUP BY` clause*
 
-In the query below, there are four columns in the `GROUP BY`. However, `customerid` is already unique and will group the results the same as all four columns.
+In the query below, there are four columns in the `GROUP BY`. However, `customerid` is already unique and the other columns are dependent on it. Aggregating by `columnid` alone will group the results the same way as all four columns.
 
 ```
 -- Unnecessary columns in GROUP BY
@@ -122,12 +122,15 @@ FROM salesorderssample.customers c
 LEFT JOIN salesorderssample.orders o ON c.customerid = o.customerid
 GROUP BY c.customerid, c.custfirstname, c.custlastname, c.custstate
 
--- This query will return the exact same results because c.customerid is already unique
+-- This query will return the exact same results because the
+first last, last name and statec.customerid columns are functionally dependent on the
+customerid column. There won't be a customerid with different firstname columns.
 SELECT c.customerid, c.custfirstname, c.custlastname, c.custstate, MAX(o.orderdate) AS lastorderdate, COUNT(o.ordernumber) AS ordercount, SUM(o.ordertotal) AS totalamount
 FROM salesorderssample.customers c
 LEFT JOIN salesorderssample.orders o ON c.customerid = o.customerid
 GROUP BY c.customerid
 ```
+* When writing aggregations, only include columns in the `GROUP BY` that are actually necessary for aggregating the data. This will make it easier to understand which columns are necessary for the aggregation (in the `GROUP BY`) and solely for presentation (in the `SELECT`).
 
 ### HAVING
 
