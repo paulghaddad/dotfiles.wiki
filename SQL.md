@@ -113,7 +113,9 @@ Common aggregate functions:
 
 ### HAVING
 
-The `WHERE` clause filters the data set before the aggregation is applied, whereas the `HAVING` clause filters the resulting aggregates themselves.
+* The `WHERE` clause filters the data set before the aggregation is applied, whereas the `HAVING` clause filters the resulting aggregates themselves. 
+
+* The `HAVING` clause gives you the ability to filter aggregate expressions, such as the query below.
 
 While `HAVING` allows you to filter literal values, it is really powerful in comparing an aggregate result for a group with another aggregate value, to answer questions such as "Find the companies with net profits that are greater than the average."
 
@@ -134,6 +136,8 @@ HAVING AVG(DATE_PART('day', p.deliverydate - p. orderdate)) > (
     AND p2.orderdate BETWEEN '2015-10-01' AND '2015-12-31'
 )
 ```
+
+One thing to note about the above query is that CTEs would simplify this greatly. You can define a CTE to reuse for both the inner and outer query.
 
 ### Complex Grouping Operations
 
