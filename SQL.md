@@ -126,7 +126,7 @@ GROUP BY c.customerid, c.custfirstname, c.custlastname, c.custstate
 SELECT c.customerid, c.custfirstname, c.custlastname, c.custstate, MAX(o.orderdate) AS lastorderdate, COUNT(o.ordernumber) AS ordercount, SUM(o.ordertotal) AS totalamount
 FROM salesorderssample.customers c
 LEFT JOIN salesorderssample.orders o ON c.customerid = o.customerid
-GROUP BY c.customerid, c.custfirstname, c.custlastname, c.custstate
+GROUP BY c.customerid
 ```
 
 ### HAVING
