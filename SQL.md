@@ -82,7 +82,7 @@ WHERE od.productnumber IS NULL
 
 Postgres supports three types of pattern matching:
 * `LIKE`
-* `SIMILAR TO`
+* `SIMILAR TO`: Returns a Boolean value; otherwise similar to `LIKE`
 * Regular Expressions
 
 [Documentation](https://www.postgresql.org/docs/10/static/functions-matching.html)
