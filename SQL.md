@@ -140,6 +140,115 @@ CASE staff.title
 
 [Documentation](https://www.postgresql.org/docs/10/static/functions-conditional.html#FUNCTIONS-CASE)
 
+### Solving problems with multiple-criteria
+
+Solving problems involving multiple criteria is straightforward: `AND`, `OR`, etc. When it involves multiple tables, it can get tricky. Techniques to solve these types of problems include:
+
+* `INNER JOIN` or `OUTER JOIN` with an `IS NULL` test.
+* `IN` or `NOT IN` using subqueries.
+* `EXISTS` or `NOT EXISTS` using subqueries.
+
+For example, let's find all customers who ordered a skateboard, a helmet, knee pads AND gloves.
+
+```
+-- Wrong way because it includes skateboards, OR a helmet OR knee pads OR gloves.
+SELECT c.customerid, c.custfirstname, c.custlastname
+FROM salesorderssample.customers c
+WHERE c.customerid IN
+    (SELECT o.customerid
+     FROM salesorderssample.orders o
+     INNER JOIN salesorderssample.order_details od
+     ON o.ordernumber = od.ordernumber
+     INNER JOIN salesorderssample.products p
+     ON p.productnumber = od.productnumber
+     WHERE p.productname LIKE
+        ('Skateboard', 'Helmet', 'Knee Pads', 'Gloves')
+    
+    )
+
+
+-- One correct approach-finds distinct customers who match on all 4 subqueries
+SELECT c.customerid, c.custfirstname, c.custlastname
+FROM salesorderssample.customers c
+INNER JOIN
+    (SELECT DISTINCT o.customerid
+     FROM salesorderssample.orders o
+     INNER JOIN salesorderssample.order_details od
+     ON o.ordernumber = od.ordernumber
+     INNER JOIN salesorderssample.products p
+     ON p.productnumber = od.productnumber
+     WHERE p.productname LIKE '%Skateboard%') as OSk
+     ON c.customerid = OSk.customerid
+INNER JOIN
+    (SELECT DISTINCT o.customerid
+     FROM salesorderssample.orders o
+     INNER JOIN salesorderssample.order_details od
+     ON o.ordernumber = od.ordernumber
+     INNER JOIN salesorderssample.products p
+     ON p.productnumber = od.productnumber
+     WHERE p.productname LIKE '%Helmet%') as OHel
+     ON c.customerid = OHel.customerid
+INNER JOIN
+    (SELECT DISTINCT o.customerid
+     FROM salesorderssample.orders o
+     INNER JOIN salesorderssample.order_details od
+     ON o.ordernumber = od.ordernumber
+     INNER JOIN salesorderssample.products p
+     ON p.productnumber = od.productnumber
+     WHERE p.productname LIKE '%Knee Pads%') as OKe
+     ON c.customerid = OKe.customerid
+INNER JOIN
+    (SELECT DISTINCT o.customerid
+     FROM salesorderssample.orders o
+     INNER JOIN salesorderssample.order_details od
+     ON o.ordernumber = od.ordernumber
+     INNER JOIN salesorderssample.products p
+     ON p.productnumber = od.productnumber
+     WHERE p.productname LIKE '%Gloves%') as OGl
+     ON c.customerid = OGl.customerid
+
+-- The query above can be simplified using four subqueries with a `IN` predicate in a `WHERE` clause.
+
+CREATE FUNCTION custprod(text) RETURNS TABLE(f1 int, f2 int)
+AS
+$$ 
+  (SELECT o.cutsomerid custid
+    FROM salesorderssample.orders o
+     INNER JOIN salesorderssample.order_details od
+     ON o.ordernumber = od.ordernumber
+     INNER JOIN salesorderssample.products p
+     ON p.productnumber = od.productnumber
+     WHERE p.productname = $1
+  ) $$
+  LANGUAGE SQL;
+
+SELECT c.customerid, c.custfirstname, c.custlastname
+FROM salesorderssample.customers c
+WHERE c.customerid IN
+    (SELECT custid FROM custprod('Skateboard'))
+AND c.customerid IN
+    (SELECT custid FROM custprod('Helmet'))
+AND c.customerid IN
+    (SELECT custid FROM custprod('Knee Pads'))
+AND c.customerid IN
+    (SELECT custid FROM custprod('Gloves'))
+
+-- Finally, you can use `IN` and subqueries with `EXISTS`
+SELECT c.customerid, c.custfirstname, c.custlastname
+FROM salesorderssample.customers c
+WHERE EXISTS
+    (SELECT o.customerid
+    FROM salesorderssample.orders o
+    INNER JOIN salesorderssample.order_details od
+    ON o.ordernumber = od.ordernumber
+    INNER JOIN salesorderssample.products p
+    ON p.productnumber = od.productnumber
+    WHERE p.productname LIKE '%Skateboard'
+    )
+AND EXISTS...
+```
+
+
 ## Aggregation
 
 `GROUP BY` partitions your data into groups or buckets where a group is a set of rows with the same values for all of the grouping columns. Aggregate functions are then applies to each of these buckets.
