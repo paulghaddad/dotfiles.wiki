@@ -87,6 +87,12 @@ Postgres supports three types of pattern matching:
 
 [Documentation](https://www.postgresql.org/docs/10/static/functions-matching.html)
 
+### Case
+
+Use `CASE` when you need to test some value or expression to determine the correct output. It can be used in a value expression: as a column returned from a `SELECT` statement or in a `WHERE` clause to filter.
+
+[Documentation](https://www.postgresql.org/docs/10/static/functions-conditional.html#FUNCTIONS-CASE)
+
 ## Aggregation
 
 `GROUP BY` partitions your data into groups or buckets where a group is a set of rows with the same values for all of the grouping columns. Aggregate functions are then applies to each of these buckets.
