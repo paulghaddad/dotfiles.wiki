@@ -105,6 +105,27 @@ CASE gender
   ELSE 'UNKNOWN' END
 ```
 
+```
+SELECT salesorderssample.products.productnumber, salesorderssample.products.productname,
+CASE WHEN
+  (SELECT SUM(salesorderssample.order_details.quantityordered)
+  FROM salesorderssample.order_details
+  WHERE salesorderssample.order_details.productnumber = salesorderssample.products.productnumber) <= 200
+  THEN 'Poor'
+  WHEN
+  (SELECT SUM(salesorderssample.order_details.quantityordered)
+  FROM salesorderssample.order_details
+  WHERE salesorderssample.order_details.productnumber = salesorderssample.products.productnumber) <= 500
+  THEN 'Average'
+  WHEN
+  (SELECT SUM(salesorderssample.order_details.quantityordered)
+  FROM salesorderssample.order_details
+  WHERE salesorderssample.order_details.productnumber = salesorderssample.products.productnumber) <= 1000
+  THEN 'Good'
+  ELSE 'Excellent' END
+FROM salesorderssample.products
+```
+
 [Documentation](https://www.postgresql.org/docs/10/static/functions-conditional.html#FUNCTIONS-CASE)
 
 ## Aggregation
