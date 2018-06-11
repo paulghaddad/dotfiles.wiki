@@ -91,7 +91,7 @@ Postgres supports three types of pattern matching:
 
 Use `CASE` when you need to test some value or expression to determine the correct output. It can be used in a value expression: as a column returned from a `SELECT` statement or in a `WHERE` clause to filter.
 
-Examples:
+Examples of a simple CASE expression:
 
 ```
 CASE students.gender
@@ -104,8 +104,10 @@ CASE gender
   WHEN 'F' THEN 'FEMALE'
   ELSE 'UNKNOWN' END
 ```
+Examples of a searched CASE expression:
 
 ```
+-- Rate sales based by product on quantity sold
 SELECT salesorderssample.products.productnumber, salesorderssample.products.productname,
 CASE WHEN
   (SELECT SUM(salesorderssample.order_details.quantityordered)
@@ -124,6 +126,16 @@ CASE WHEN
   THEN 'Good'
   ELSE 'Excellent' END
 FROM salesorderssample.products
+
+--Calculate raises based on position
+CASE staff.title
+  WHEN 'Instructor'
+  THEN 'ROUND(salary * 1.05, 0)
+  WHEN 'Associate Professor'
+  THEN 'ROUND(salary * 1.04, 0)
+  WHEN 'Professor'
+  THEN 'ROUND(salary * 1.035, 0)
+  ELSE salary END
 ```
 
 [Documentation](https://www.postgresql.org/docs/10/static/functions-conditional.html#FUNCTIONS-CASE)
