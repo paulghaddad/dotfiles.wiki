@@ -314,6 +314,28 @@ GROUP BY cp.customerid, cp.custfirstname, cp.custlastname
 HAVING COUNT(cp.productname) = (SELECT COUNT(productname) FROM salesorderssample.prods_of_interest)
 ```
 
+### Filtering Dates containing both date and time
+
+In Postgres, the `TIMESTAMP` data type stores both date and time information.
+
+When filtering by datetime data types, do not use implicit conversions, such as:
+
+```
+SELECT * FROM customers
+WHERE customer.created_at > '6/1/2018'
+```
+
+The particular database settings can affect how this is interpreted, such as June 1 or January 6. Instead, use explicit date conversion functions.
+
+```
+SELECT * FROM customers
+WHERE customer.created_at > to_timestamp('6/1/2018', 'DD Mon YYYY')
+```
+
+When working with timestamps, you'll have to probably use `BETWEEN` or `>= AND <` to filter by a range of timestamps, otherwise it will only match exactly. Also consider using a date increment or add to increase the end timestamp by 1 day.
+
+[Data Type Formatting Functions](https://www.postgresql.org/docs/current/static/functions-formatting.html)
+
 ## Aggregation
 
 `GROUP BY` partitions your data into groups or buckets where a group is a set of rows with the same values for all of the grouping columns. Aggregate functions are then applies to each of these buckets.
