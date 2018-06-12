@@ -256,6 +256,10 @@ Division can help solve problems when you need a perfect match. You "divide" one
 
 ![Visualizing Divisions](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/sql_division.jpg)
 
+Division can be performed two ways:
+1. Using `IN` with subqueries and `NOT EXISTS`
+2. Using `GROUP BY`/`HAVING` to compare counts
+
 ```
 CREATE VIEW salesorderssample.customer_products AS
 SELECT DISTINCT c.customerid, c.custfirstname, c.custlastname, p.productname
