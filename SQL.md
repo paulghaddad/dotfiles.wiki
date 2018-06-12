@@ -256,6 +256,60 @@ Division can help solve problems when you need a perfect match. You "divide" one
 
 ![Visualizing Divisions](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/sql_division.jpg)
 
+```
+CREATE VIEW salesorderssample.customer_products AS
+SELECT DISTINCT c.customerid, c.custfirstname, c.custlastname, p.productname
+FROM salesorderssample.customers c
+INNER JOIN salesorderssample.orders o
+    ON c.customerid = o.customerid
+INNER JOIN salesorderssample.order_details od
+    ON o.ordernumber = od.ordernumber
+INNER JOIN salesorderssample.products p
+    ON p.productnumber = od.productnumber
+
+-- Dividend set: all customers and their products
+SELECT * FROM salesorderssample.customer_products
+
+-- Divisor set: set of all products of interest.
+Create View salesorderssample.prods_of_interest AS
+SELECT p.productname
+FROM salesorderssample.products p
+WHERE p.productname IN
+  ('%Skateboard%', '%Helmet%', '%Knee Pads%', '%Gloves%')
+  
+SELECT * FROM salesorderssample.prods_of_interest
+
+-- Technique 1 for Divide: get all customer product rows
+-- where there is not a product where there is not a row
+-- in customer products that matches the product and
+-- customer id. Will return all customer product rows
+-- if there is not a match
+
+SELECT DISTINCT cp1.customerid, cp1, custfirstname, cp1.custlastname
+FROM salesorderssample.customer_products cp1
+WHERE NOT EXISTS
+    (SELECT pofi.productname
+     FROM salesorderssample.prods_of_interest pofi
+     WHERE NOT EXISTS
+       (SELECT cp2.customerid
+        FROM salesorderssample.customer_products cp2
+        WHERE cp2.customerid = cp1.customerid
+        AND cp2.productname = pofi.productname
+        ))
+        
+-- Technique 2: Find all customers' product rows that match any
+-- row in the products of interest, but only keep those rows
+-- where we get a match on all of the rows in products of interest
+-- by comparing the count
+
+SELECT cp.customerid, cp.custfirstname, cp.custlastname
+FROM salesorderssample.customer_products cp
+    CROSS JOIN salesorderssample.prods_of_interest pofi
+WHERE cp.productname = pofi.productname
+GROUP BY cp.customerid, cp.custfirstname, cp.custlastname
+HAVING COUNT(cp.productname) = (SELECT COUNT(productname) FROM salesorderssample.prods_of_interest)
+```
+
 ## Aggregation
 
 `GROUP BY` partitions your data into groups or buckets where a group is a set of rows with the same values for all of the grouping columns. Aggregate functions are then applies to each of these buckets.
