@@ -247,7 +247,14 @@ WHERE EXISTS
     )
 AND EXISTS...
 ```
+### Division
 
+Division can help solve problems when you need a perfect match. You "divide" one large set (the dividend) by a smaller set (the divisor) to obtain the quotient--all the members of the dividend set that completely match the divisor set. Example problems:
+
+* Find all job candidates who meet all the requirements for a given job.
+* Display all customers who ordered a certain set of products.
+
+![Visualizing Divisions](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/sql_division.jpg)
 
 ## Aggregation
 
