@@ -275,7 +275,7 @@ Create View salesorderssample.prods_of_interest AS
 SELECT p.productname
 FROM salesorderssample.products p
 WHERE p.productname IN
-  ('%Skateboard%', '%Helmet%', '%Knee Pads%', '%Gloves%')
+  ('Skateboard', 'Helmet', 'Knee Pads', 'Gloves')
   
 SELECT * FROM salesorderssample.prods_of_interest
 
