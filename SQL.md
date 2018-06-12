@@ -332,7 +332,7 @@ SELECT * FROM customers
 WHERE customer.created_at > to_timestamp('6/1/2018', 'DD Mon YYYY')
 ```
 
-When working with timestamps, you'll have to probably use `BETWEEN` or `>= AND <` to filter by a range of timestamps, otherwise it will only match exactly. Also consider using a date increment or add to increase the end timestamp by 1 day.
+When working with timestamps, you'll have to probably use `BETWEEN` or `>= AND <` to filter by a range of timestamps, otherwise it will only match exactly. It's preferable to use `>= AND <` instead of `BETWEEN` to avoid rounding errors. Also consider using a date increment or add to increase the end timestamp by 1 day.
 
 [Data Type Formatting Functions](https://www.postgresql.org/docs/current/static/functions-formatting.html)
 
