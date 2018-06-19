@@ -384,6 +384,30 @@ FROM employees
 WHERE last_name IS NULL
 ```
 
+### Correctly filtering the Right side of a Left join
+
+Suppose you need to find all customers who never placed an order. **You need to perform a Difference operation: return the data that is in set 1 but not in set 2. You can use `OUTER JOIN` with an `IS NULL` test.** But if you need to apply a filter to the set that you are subtracting from a larger set (the table on the right side of a left join), you can't use a normal filter operation because a `WHERE` clause automatically eliminates any records that don't match in both sets, it essentially changes the query to an `INNER JOIN`.
+
+To correctly filter using an `OUTER JOIN`, you first have to filter the "subtraction" set _before_  it is joined with the set from which you are subtracting:
+
+```
+--- Fetches all customers and, if some exist, any order that they placed during the last query of 2015
+SELECT c.customerid, c.custfirstname, c.custlastname,
+    Ofil.ordernumber, Ofil.orderdate, Ofil.ordertotal
+FROM salesorderssample.customers AS c
+LEFT OUTER JOIN 
+    (SELECT o.ordernumber, o.customerid, o.orderdate, o.ordertotal
+    FROM salesorderssample.orders AS o
+    WHERE o.orderdate BETWEEN CAST('2015-10-01' AS DATE)
+    AND CAST('2015-12-31' AS DATE)) AS Ofil 
+ON c.customerid = Ofil.customerid
+```
+
+Summary:
+* Use `OUTER JOIN` to perform a difference operation in SQL.
+* You won't achieve the result you want when you apply a filter in an outer `WHERE` clause to the "right" side of a "left" join or vice versa.
+* To correctly subtract a filtered subset, you must apply any filter before the database system performs the outer join. 
+
 ## Aggregation
 
 `GROUP BY` partitions your data into groups or buckets where a group is a set of rows with the same values for all of the grouping columns. Aggregate functions are then applies to each of these buckets.
