@@ -336,6 +336,54 @@ When working with timestamps, you'll have to probably use `BETWEEN` or `>= AND <
 
 [Data Type Formatting Functions](https://www.postgresql.org/docs/current/static/functions-formatting.html)
 
+## Write Sargable Queries
+
+To take advantage of an index, the predicate of the query (`WHERE`, `ORDER BY`, `GROUP BY`, `HAVING` needs to be sargable (Search Argument Table).
+
+The following operators are usually sargable: =, >, <, >=, <=, `BETWEEN`, `LIKE` (without leading wildcards), `IS [NOT] NULL`.
+
+The following operators _may_ be sargable, but their use rarely improves performance: <>, `IN`, `OR`, `NOT IN`, `NOT EXISTS`, `NOT LIKE`.
+
+The following all result in non-sargable queries:
+* Using a function that operates on one or more fields in the `WHERE` clause conditions (the function has to be evaluated against each row).  
+
+* Performing arithmetic calculations on a field in a `WHERE` clause.
+* Using a wildcard search query such as `LIKE %something%`. When using the `LIKE` operator, only use a wildcard at the end of the string.
+
+An example of a non-sargable query is the use of the `YEAR` function:
+
+`SELECT * FROM Employees WHERE YEAR(emp_dob) > 1950`
+
+This query can be made sargable, however:
+
+```
+SELECT *
+FROM employees
+WHERE emp_dob >= CAST('1950-01-01 AS Date)
+AND emp_dob < CAST('1951-01-01 AS Date)
+```
+
+This query uses an `OR`, so it may prevent an index of `last_name` from being used:
+
+```
+SELECT *
+FROM employees
+WHERE last_name = 'Smith'
+OR last_name IS NULL
+```
+
+But it can be converted to a sargable query:
+
+```
+SELECT *
+FROM employees
+WHERE last_name = 'Smith'
+UNION ALL
+SELECT *
+FROM employees
+WHERE last_name IS NULL
+```
+
 ## Aggregation
 
 `GROUP BY` partitions your data into groups or buckets where a group is a set of rows with the same values for all of the grouping columns. Aggregate functions are then applies to each of these buckets.
