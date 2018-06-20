@@ -1,6 +1,7 @@
 # SQL
 
 * [Relational Algebra](#relational-algebra)
+* [SELECT](#select)
 * [Joins](#joins)
 * [Filtering](#filtering)
 * [Aggregation](#aggregation)
@@ -33,6 +34,22 @@ There are eight main operations you can perform in SQL:
 **Divide:** Returns all rows in the dividend set that contian all the members of the divisor set.
 
 **Difference:** Subtracts one set from another that have identical columns. This is achieved in PG using `EXCEPT` and `EXCEPT ALL`. [Postgres Documentation](https://www.postgresql.org/docs/10/static/queries-union.html)
+
+## SELECT
+
+A useful keyword is `INTO`, which allows you to define a new table from the result of a query.
+
+```
+SELECT *
+INTO films_recent
+FROM films
+WHERE date_prod >= '2002-01-01';
+
+-- To use this new table, you can then SELECT from it
+SELECT * FROM films_recent
+```
+
+[Documentation](https://www.postgresql.org/docs/10/static/sql-selectinto.html)
 
 ## Joins
 
