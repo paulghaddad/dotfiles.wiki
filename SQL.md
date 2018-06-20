@@ -1,6 +1,7 @@
 # SQL
 
 * [Relational Algebra](#relational-algebra)
+* [Joins](#joins)
 * [Filtering](#filtering)
 * [Aggregation](#aggregation)
 
@@ -32,6 +33,63 @@ There are eight main operations you can perform in SQL:
 **Divide:** Returns all rows in the dividend set that contian all the members of the divisor set.
 
 **Difference:** Subtracts one set from another that have identical columns. This is achieved in PG using `EXCEPT` and `EXCEPT ALL`. [Postgres Documentation](https://www.postgresql.org/docs/10/static/queries-union.html)
+
+## Joins
+
+### The USING keyword
+
+When doing a join with two tables on columns with the same name, you can use the `USING` keyword to simplify it:
+
+```
+SELECT * FROM table_1
+INNER JOIN table_2
+ON table_1.code = table_2.code
+
+-- with USING
+SELECT * FROM table_1
+INNER JOIN table_2
+USING (code)
+```
+
+### Self Joins
+
+Joining a table with itself. This allows you to create a result set matching different rows in the same column
+
+There are two ways to create self-joins:
+
+```
+--- Using two tables in the FROM clause
+SELECT W1.city, W1.temp_lo AS low, W1.temp_hi AS high,
+    W2.city, W2.temp_lo AS low, W2.temp_hi AS high
+    FROM weather W1, weather W2
+    WHERE W1.temp_lo < W2.temp_lo
+    AND W1.temp_hi > W2.temp_hi;
+
+     city      | low | high |     city      | low | high
+---------------+-----+------+---------------+-----+------
+ San Francisco |  43 |   57 | San Francisco |  46 |   50
+ Hayward       |  37 |   54 | San Francisco |  46 |   50
+(2 rows)
+```
+
+```
+--- Using an INNER JOIN
+SELECT W1.city, W1.temp_lo AS low, W1.temp_hi AS high,
+    W2.city, W2.temp_lo AS low, W2.temp_hi AS high
+    FROM weather W1
+    INNER JOIN weather W2
+    ON W1.city = W2.city
+    WHERE W1.temp_lo < W2.temp_lo
+    AND W1.temp_hi > W2.temp_hi;
+
+     city      | low | high |     city      | low | high
+---------------+-----+------+---------------+-----+------
+ San Francisco |  43 |   57 | San Francisco |  46 |   50
+ Hayward       |  37 |   54 | San Francisco |  46 |   50
+(2 rows)
+```
+
+[Documentation](https://www.postgresql.org/docs/10/static/tutorial-join.html)
 
 ## Filtering
 
