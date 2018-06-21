@@ -108,6 +108,29 @@ SELECT W1.city, W1.temp_lo AS low, W1.temp_hi AS high,
 
 [Documentation](https://www.postgresql.org/docs/10/static/tutorial-join.html)
 
+### Outer Joins
+
+There are three types of outer joins:
+* Left joins
+
+![Left Join](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/left_join.png)
+![Left Join](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/left_join_2.png)
+
+* Right joins
+
+![Right Join](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/right_join.png)
+
+* Full joins
+
+![Full Join](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/full_join.png)
+
+
+### Cross Joins
+
+Create all possible combinations of two tables.
+
+![Cross Join](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/cross_join.png)
+
 ## Filtering
 
 * The following operators can be used in making comparisons: `= <> (not equal) > < >= <=`.
