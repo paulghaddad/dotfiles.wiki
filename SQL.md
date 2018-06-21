@@ -114,7 +114,10 @@ There are three types of outer joins:
 * Left joins
 
 ![Left Join](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/left_join.png)
-![Left Join](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/left_join_2.png)
+
+Outer joins can match multiple rows.
+
+![Left Join with duplicates](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/left_join_2.png)
 
 * Right joins
 
