@@ -135,17 +135,53 @@ Create all possible combinations of two tables.
 
 ![Cross Join](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/cross_join.png)
 
+### Semi-joins and Anti-joins
+
+Whereas the six joins above are additive, in that they add columns to the original left table. Semi-joins and Anti-joins use the right table to determine which records to keep in the left table, so they act like `WHERE` clauses.
+
+* Semi-join: Returns records in the first table where a condition **is met** in the second table.
+
+![Semi-Join](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/semi-join.png)
+
+To determine the presidents of countries that gained independence before 1800 we can use a semi-join.
+
+```
+SELECT president, country, continent
+FROM presidents
+WHERE country IN (
+  SELECT name
+  FROM states
+  WHERE indep_year < 1800
+)
+```
+* Anti-join: Returns records in the first table where a condition **is not met** in the second table.
+
+![Anti-Join](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/anti-join.png)
+
+To determine the presidents of countries in the Americas that gained independence after 1800 we can use a anti-join.
+
+```
+SELECT president, country, continent
+FROM presidents
+WHERE country
+LIKE '%America'
+AND country NOT IN (
+  SELECT name
+  FROM states
+  WHERE indep_year < 1800
+)
+```
+
 ## Set Clauses
 
 ![Set Theory Venn Diagrams](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/set_theory_venn_diagrams.png)
 
 * `UNION ALL` returns duplicates while `UNION` all returns distinct values.
+* `UNION` and `UNION ALL` differ from joins in that they combine results from two different tables, instead of binding them on a match.
 
 ![UNION](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/union.png)
 
 ![UNION ALL](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/union_all.png)
-
-* `UNION` and `UNION ALL` differ from joins in that they combine results from two different tables, instead of binding them on a match.
 
 * `INTERSECT` looks for _records_ that are in common, not `key` fields as joins do.
 
