@@ -137,6 +137,24 @@ Create all possible combinations of two tables.
 
 ## Set Clauses
 
+![Set Theory Venn Diagrams](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/set_theory_venn_diagrams.png)
+
+* `UNION ALL` returns duplicates while `UNION` all returns distinct values.
+
+![UNION](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/union.png)
+
+![UNION ALL](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/union_all.png)
+
+* `UNION` and `UNION ALL` differ from joins in that they combine results from two different tables, instead of binding them on a match.
+
+* `INTERSECT` looks for _records_ that are in common, not `key` fields as joins do.
+
+![INTERSECT](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/intersect.png)
+
+* `EXCEPT` includes records in one table but not the other.
+
+![EXCEPT](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/except.png)
+
 ## Filtering
 
 * The following operators can be used in making comparisons: `= <> (not equal) > < >= <=`.
