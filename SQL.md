@@ -3,6 +3,7 @@
 * [Relational Algebra](#relational-algebra)
 * [SELECT](#select)
 * [Joins](#joins)
+* [Set Clauses](#set-clauses)
 * [Filtering](#filtering)
 * [Aggregation](#aggregation)
 
@@ -133,6 +134,8 @@ Outer joins can match multiple rows.
 Create all possible combinations of two tables.
 
 ![Cross Join](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/cross_join.png)
+
+## Set Clauses
 
 ## Filtering
 
