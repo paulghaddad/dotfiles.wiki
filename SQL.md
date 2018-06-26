@@ -175,6 +175,42 @@ AND country NOT IN (
 
 ## Subqueries
 
+Using a subquery in a `WHERE` clause in a Semi-Join or Anti-Join is the most common use case.
+
+* Use Case 1: Subquery inside a `WHERE` clause:
+
+```
+SELECT name, fert_rate
+FROM states
+WHERE continent = 'Asia'
+  AND fert_rate < 
+    (SELECT AVG(fert_rate)
+     FROM states) 
+```
+
+* Use Case 2: Subquery inside a `SELECT` clause:
+
+Note: when using a subquery inside a `SELECT` clause as shown below, the alias is mandatory.
+```
+SELECT DISTINCT continent,
+  (SELECT COUNT(*)
+   FROM states
+   WHERE prime_ministers.continent = states.continent) AS countries_num
+FROM prime_ministers
+```
+
+* Use Case 3: Subquery inside a `FROM` clause:
+
+```
+SELECT DISTINCT monarchs.continent, subquery.max_perc
+FROM monarches,
+  (SELECT continent, MAX(women_parli_perc) AS max_perc
+   FROM states
+   GROUP BY continents) AS subquery
+WHERE monarches.continent = subquery.continent
+ORDER BY continent
+```
+
 ## Set Clauses
 
 ![Set Theory Venn Diagrams](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/set_theory_venn_diagrams.png)
