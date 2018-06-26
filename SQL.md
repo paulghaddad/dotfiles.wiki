@@ -3,6 +3,7 @@
 * [Relational Algebra](#relational-algebra)
 * [SELECT](#select)
 * [Joins](#joins)
+* [Subqueries](#subqueries)
 * [Set Clauses](#set-clauses)
 * [Filtering](#filtering)
 * [Aggregation](#aggregation)
@@ -171,6 +172,8 @@ AND country NOT IN (
   WHERE indep_year < 1800
 )
 ```
+
+## Subqueries
 
 ## Set Clauses
 
