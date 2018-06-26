@@ -199,7 +199,7 @@ SELECT DISTINCT continent,
 FROM prime_ministers
 ```
 
-* Use Case 3: Subquery inside a `FROM` clause:
+* Use Case 3: Subquery inside a `FROM` clause. The subquery is a temporary table.
 
 ```
 SELECT DISTINCT monarchs.continent, subquery.max_perc
