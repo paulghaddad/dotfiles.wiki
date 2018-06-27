@@ -234,6 +234,19 @@ WHERE continent = 'Asia'
      FROM states) 
 ```
 
+```
+-- Find products not ordered in December 2015
+SELECT p.productname
+FROM salesorderssample.products p
+WHERE p.productnumber NOT IN (
+    SELECT od.productnumber
+    FROM salesorderssample.orders o
+    INNER JOIN salesorderssample.order_details od
+    ON o.ordernumber = od.ordernumber
+    WHERE o.orderdate BETWEEN '2015-12-01' AND '2015-12-31'
+)
+```
+
 * Scalar subquery: Subquery inside a `SELECT` clause:
 
 Note: when using a subquery inside a `SELECT` clause as shown below, the alias is mandatory.
