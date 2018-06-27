@@ -223,7 +223,9 @@ INNER JOIN (
 ON beef_recipes.recipeid = garlic_recipes.recipeid
 ```
 
-* Table subquery with a single column: Subquery inside a `WHERE` clause:
+* Table subquery with a single column:
+
+Single-column table subquery inside a `WHERE` clause:
 
 ```
 SELECT name, fert_rate
@@ -247,6 +249,29 @@ WHERE p.productnumber NOT IN (
 )
 ```
 
+Single-column table subquery inside a `SELECT` clause:
+
+```
+-- Using a single-column table subquery in a CASE STATEMENT
+-- Perform a join to get records of customers and employees in the
+-- same state. Then use the subquery to specify whether an order
+-- was placed by that customer
+
+SELECT e.empfirstname, e.emplastname,
+c.custfirstname, c.custlastname,
+c.custareacode, c.custphonenumber,
+CASE WHEN c.customerid IN (
+    SELECT c.customerid
+    FROM salesorderssample.orders o
+    WHERE o.employeeid = e.employeeid
+) THEN 'Ordered from you.'
+ELSE ''
+END AS custstatus
+FROM salesorderssample.employees e
+INNER JOIN salesorderssample.customers c
+ON e.empstate = c.custstate
+```
+
 * Scalar subquery: Subquery inside a `SELECT` clause:
 
 Note: when using a subquery inside a `SELECT` clause as shown below, the alias is mandatory.
@@ -257,6 +282,32 @@ SELECT DISTINCT continent,
    FROM states
    WHERE prime_ministers.continent = states.continent) AS countries_num
 FROM prime_ministers
+```
+
+```
+-- Using a scalar subquery as a column in a SELECT clause
+SELECT p.productnumber, p.productname, (
+    SELECT MAX(o.orderdate)
+    FROM salesorderssample.orders o
+    INNER JOIN salesorderssample.order_details od
+    ON o.ordernumber = od.ordernumber
+    WHERE od.productnumber = p.productnumber
+    ) AS last_order
+FROM salesorderssample.products p
+```
+
+```
+--- Using a scalar subquery in a comparison predicate
+
+SELECt v.vendname, AVG(pv.daystodeliver) AS avg_delivery
+FROM salesorderssample.vendors v
+INNER JOIN salesorderssample.product_vendors pv
+ON v.vendorid = pv.vendorid
+GROUP BY v.vendname
+HAVING AVG(pv.daystodeliver) > (
+    SELECT AVG(pv.daystodeliver)
+    FROM salesorderssample.product_vendors pv
+)
 ```
 
 ## Set Clauses
