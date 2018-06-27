@@ -197,6 +197,32 @@ WHERE monarches.continent = subquery.continent
 ORDER BY continent
 ```
 
+```
+--Find recipes using both beef and garlic. We will
+--build two separate table subqueries, each filtering
+--one of the ingredients and then join both table subqueries
+--to find recipes containing each
+
+SELECT beef_recipes.recipetitle
+FROM (
+    SELECT r1.recipeid, r1.recipetitle
+    FROM recipessample.recipes r1
+    INNER JOIN recipessample.recipe_ingredients ri
+    ON r1.recipeid = ri.recipeid
+    INNER JOIN recipessample.ingredients i
+    ON i.ingredientid = ri.ingredientid
+    WHERE i.ingredientname = 'Beef') AS beef_recipes
+INNER JOIN (
+    -- This query only needs two tables because the overall
+    -- join only needs the recipeid
+    SELECT ri_2.recipeid
+    FROM recipessample.recipe_ingredients ri_2
+    INNER JOIN recipessample.ingredients i_2
+    ON i_2.ingredientid = ri_2.ingredientid
+    WHERE i_2.ingredientname = 'Garlic') AS garlic_recipes
+ON beef_recipes.recipeid = garlic_recipes.recipeid
+```
+
 * Table subquery with a single column: Subquery inside a `WHERE` clause:
 
 ```
