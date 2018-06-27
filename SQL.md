@@ -175,9 +175,29 @@ AND country NOT IN (
 
 ## Subqueries
 
+A subquery is a table expression created by embedding a `SELECT` statement inside parentheses and giving it a name. You can use a subquery anywhere you can use a table name. You can also use a subquery that returns a single column whenever you use a list of values, for example, in an `IN` clause.
+
+There are three types of subqueries:
+
+1. Table subquery: can be used anywhere you use a table or view.
+2. A table subquery with a single column: can be used where you can use a table subquery or as the list of values to be compared in an `IN` clause.
+3. Scalar subquery: can be used anywhere you would use a column name or expression on column names.
+
 Using a subquery in a `WHERE` clause in a Semi-Join or Anti-Join is the most common use case.
 
-* Use Case 1: Subquery inside a `WHERE` clause:
+* Table subquery: Subquery inside a `FROM` clause. The subquery is a temporary table.
+
+```
+SELECT DISTINCT monarchs.continent, subquery.max_perc
+FROM monarches,
+  (SELECT continent, MAX(women_parli_perc) AS max_perc
+   FROM states
+   GROUP BY continents) AS subquery
+WHERE monarches.continent = subquery.continent
+ORDER BY continent
+```
+
+* Table subquery with a single column: Subquery inside a `WHERE` clause:
 
 ```
 SELECT name, fert_rate
@@ -188,27 +208,16 @@ WHERE continent = 'Asia'
      FROM states) 
 ```
 
-* Use Case 2: Subquery inside a `SELECT` clause:
+* Scalar subquery: Subquery inside a `SELECT` clause:
 
 Note: when using a subquery inside a `SELECT` clause as shown below, the alias is mandatory.
+
 ```
 SELECT DISTINCT continent,
   (SELECT COUNT(*)
    FROM states
    WHERE prime_ministers.continent = states.continent) AS countries_num
 FROM prime_ministers
-```
-
-* Use Case 3: Subquery inside a `FROM` clause. The subquery is a temporary table.
-
-```
-SELECT DISTINCT monarchs.continent, subquery.max_perc
-FROM monarches,
-  (SELECT continent, MAX(women_parli_perc) AS max_perc
-   FROM states
-   GROUP BY continents) AS subquery
-WHERE monarches.continent = subquery.continent
-ORDER BY continent
 ```
 
 ## Set Clauses
