@@ -177,6 +177,8 @@ AND country NOT IN (
 
 A subquery is a table expression created by embedding a `SELECT` statement inside parentheses and giving it a name. You can use a subquery anywhere you can use a table name. You can also use a subquery that returns a single column whenever you use a list of values, for example, in an `IN` clause.
 
+### The different types of subqueries
+
 There are three types of subqueries:
 
 1. Table subquery: can be used anywhere you use a table or view.
@@ -308,6 +310,83 @@ HAVING AVG(pv.daystodeliver) > (
     SELECT AVG(pv.daystodeliver)
     FROM salesorderssample.product_vendors pv
 )
+```
+
+Summary: 
+* You can use table subqueries anywhere you could otherwise use a table or view name or name of a function or procedure that returns a table.
+* You can use a table subquery that returns a single column anywhere you can use a table subquery and where you need to generate a list for an `IN` or `NOT IN` predicate.
+* Scalar subqueries can be used anywhere you can use a column name--in a `SELECT` list, in an expression in a `SELECT` list, or as part of a comparison predicate.
+
+### Correlated and Non-correlated subqueries
+
+* Correlated subquery: when some condition within the subquery (in a `WHERE` or `HAVING` clause) depends on a value in the current row being processed in the outer query.
+* Non-correlated subquery: not dependent on an external value--it could be run as a separate query when not embedded in another query.
+
+**Non-correlated subqueries:** Normally there are two cases:
+* As a filtered set of data in a `FROM` clause.
+* As a single-column set of data for an `IN` predicate in a `WHERE` clause or a single value (scalar subquery) for a comparison predicate in a `WHERE` or `HAVING` clause.
+
+```
+-- Example 1: Non-correlated subquery in a FROM clause
+--The first subquery returns the recipe and title of all
+-- recipes containing beef; the second subquery returns
+-- the id of recipes containing garlic.  The filter in each
+-- subquery's WHERE clause doesn't depend on the outer join
+-- clause and can be run independently
+
+SELECT beef_recipes.recipetitle
+FROM (
+    SELECT r1.recipeid, r1.recipetitle
+    FROM recipessample.recipes r1
+    INNER JOIN recipessample.recipe_ingredients ri
+    ON r1.recipeid = ri.recipeid
+    INNER JOIN recipessample.ingredients i
+    ON i.ingredientid = ri.ingredientid
+    WHERE i.ingredientname = 'Beef') AS beef_recipes
+INNER JOIN (
+    -- This query only needs two tables because the overall
+    -- join only needs the recipeid
+    SELECT ri_2.recipeid
+    FROM recipessample.recipe_ingredients ri_2
+    INNER JOIN recipessample.ingredients i_2
+    ON i_2.ingredientid = ri_2.ingredientid
+    WHERE i_2.ingredientname = 'Garlic') AS garlic_recipes
+ON beef_recipes.recipeid = garlic_recipes.recipeid
+```
+
+```
+-- Example 2: Non-correlated subquery in a WHERE clause
+-- The subquery does not depend on any value returned
+-- outside the subquery and can be run independently
+
+SELECT r.recipetitle
+FROM recipessample.recipes r
+WHERE r.recipeclassid IN (
+    SELECT r.recipeclassid
+    FROM recipessample.recipe_classes rc
+    WHERE rc.recipeclassdescription IN
+    ('Salad', 'Soup', 'Main course')
+)
+```
+
+```
+-- Example 3: Non-correlated scalar subquery in a WHERE clause
+-- The subquery can be run independently
+
+ SELECT r.recipetitle
+ FROM recipessample.recipes r
+ INNER JOIN recipessample.recipe_ingredients ri
+ ON r.recipeid = ri.recipeid
+ INNER JOIN recipessample.ingredients i
+ ON ri.ingredientid = i.ingredientid
+ WHERE i.ingredientname = 'Garlic'
+ AND ri.amount = (
+   SELECT MAX(amount)
+   FROM recipessample.recipe_ingredients ri
+   Inner JOIN recipessample.ingredients i
+   ON ri.ingredientid = i.ingredientid
+   WHERE ingredientname = 'Garlic'
+ )
 ```
 
 ## Set Clauses
