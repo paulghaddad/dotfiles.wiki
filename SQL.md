@@ -389,6 +389,30 @@ WHERE r.recipeclassid IN (
  )
 ```
 
+**Correlated subqueries:** 
+* Use one or more filters in either a `WHERE` or `HAVING` clause that depend on a value provided by the outer query.
+* Because of this dependence on the outer query, the database must run the subquery once for every row returned by the outer query.
+
+```
+-- Example 1: The subquery is correlated because it must be filtered on 
+-- a value fro the recipe_classes table in the outer query. It will be run
+-- once for every row in the recipe_classes table.
+
+SELECT rc.recipeclassdescription, (
+    SELECT COUNT(*)
+    FROM recipessample.recipes r
+    WHERE r.recipeclassid = rc.recipeclassid
+) AS recipecount
+FROM recipessample.recipe_classes rc
+```
+
+Summary:
+* A correlated subquery uses a reference in a `WHERE` or `HAVING` clause that depends on a value from the query in which the subquery is embedded.
+* A non-correlated subquery has no dependence on the outer query and could be run by itself.
+* You typically use a non-correlated subquery as either a filtered set of data in a `FROM` clause, as a single-column set of data for an `IN` predicate in a `WHERE` clause, or to return a scalar value (scalar subquery) for a comparison predicate in a `WHERE` or `HAVING` clause.
+* You use a correlated subquery to return a scalar value in a `SELECT` clause, to provide a single value to test in a comparison predicate in a `WHERE` or `HAVING` clause, or to provide a set for existence testing in an `EXISTS` clause.
+* A correlated subquery is not necessarily slower than some other method, and it may be the only way to return the correct answer.
+
 ## Set Clauses
 
 ![Set Theory Venn Diagrams](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/set_theory_venn_diagrams.png)
