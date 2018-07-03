@@ -457,6 +457,11 @@ Two other reasons to use a join over a subquery:
 1. More flexibility on the columns to select from the second table.
 2. If there is a possibility that the foreign key might not have a value, you can use a left join to still retrieve those rows that match the criterion or do not have a value.
 
+Summary:
+1. Do not always assume that breaking the problem down sequentially is the preferred way. SQL works best with a set, not row by row.
+2. Test the specifics of how the optimizer handles the various approaches to decide on the preferred solution.
+3. Make sure to have the appropriate indexes for any joins.
+
 ## Set Clauses
 
 ![Set Theory Venn Diagrams](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/set_theory_venn_diagrams.png)
