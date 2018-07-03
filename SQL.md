@@ -413,6 +413,50 @@ Summary:
 * You use a correlated subquery to return a scalar value in a `SELECT` clause, to provide a single value to test in a comparison predicate in a `WHERE` or `HAVING` clause, or to provide a set for existence testing in an `EXISTS` clause.
 * A correlated subquery is not necessarily slower than some other method, and it may be the only way to return the correct answer.
 
+### Joins may be more efficient than subqueries
+
+Suppose we want to select beer styles from Belgium. We could use a subquery:
+
+```
+SELECT stylenm
+FROM beerstylesexample.styles styles
+WHERE styles.countryfk IN (
+    SELECT countryid
+    FROM beerstylesexample.countries
+    WHERE countrynm = 'Belgium'
+)
+```
+
+This would first run the subquery to determine the countryid matching Belgium. However, the entire subquery must be processed before the overall query can evaluate the `IN` clause. Unless the subquery is very small, it is usually more efficient to use a join because the database engine can usually optimize it better:
+
+```
+SELECT stylenm
+FROM beerstylesexample.styles s
+INNER JOIN beerstylesexample.countries c
+ON s.countryfk = c.countryid
+WHERE c.countrynm = 'Belgium'
+```
+
+However, be aware that joins can return duplicated data (ie if there are multiple countries named Belgium). One way around this is to use `EXISTS`:
+
+```
+SELECT stylenm
+FROM beerstylesexample.styles s
+WHERE EXISTS (
+    SELECT NULL
+    FROM beerstylesexample.countries c
+    WHERE c.countrynm = 'Belgium'
+    AND c.countryid = s.countryfk
+)
+```
+
+In the `EXISTS` solution, the database simply needs to check the relationship specified to return true or false as opposed to evaluating the entire subquery. The query planner may also transform the `EXISTS` query into a semi-join.
+
+Two other reasons to use a join over a subquery:
+
+1. More flexibility on the columns to select from the second table.
+2. If there is a possibility that the foreign key might not have a value, you can use a left join to still retrieve those rows that match the criterion or do not have a value.
+
 ## Set Clauses
 
 ![Set Theory Venn Diagrams](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/set_theory_venn_diagrams.png)
