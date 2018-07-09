@@ -520,6 +520,34 @@ INNER JOIN glove_orders OGl
 ON c.customerid = OGl.customerid
 ```
 
+CTEs have a number of advantages over subqueries:
+
+* They are read from top to bottom instead of inside-out.
+* They are reusable.
+* They are easier to maintain than views.
+
+### Recursive CTEs
+
+A CTE can call itself to generate additional rows.
+
+```
+-- Generate a table from 1 to 100
+WITH RECURSIVE seqnumtable AS (
+    SELECT 1 AS seq_num
+    UNION ALL
+    SELECT seq_num + 1
+    FROM seqnumtable
+    WHERE seq_num < 100
+)
+
+You can use a recursive CTE to traverse a hierarchy in a self-referencing table.
+
+SELECT seq_num
+FROM seqnumtable
+```
+
+A recursive CTE allows you to join against results already produced to produce even more.
+
 ## Set Clauses
 
 ![Set Theory Venn Diagrams](https://github.com/paulghaddad/dotfiles/blob/master/images/databases/set_theory_venn_diagrams.png)
