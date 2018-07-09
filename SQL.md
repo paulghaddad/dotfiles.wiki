@@ -528,7 +528,17 @@ CTEs have a number of advantages over subqueries:
 
 ### Recursive CTEs
 
-A CTE can call itself to generate additional rows.
+A CTE can call itself to generate additional rows. Basic form:
+
+```
+WITH RECURSIVE NAME(columns) as (
+	<initial statement>
+	UNION ALL 
+	<recursive statement>
+)
+```
+
+Here's a simple example:
 
 ```
 -- Generate a table from 1 to 100
