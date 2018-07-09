@@ -538,6 +538,8 @@ WITH RECURSIVE NAME(columns) as (
 )
 ```
 
+The initial statement populates the initial data, and then the recursive statement runs repeatedly to produce more. Each step of the recursion can access the CTE, but it sees within it only the data produced by the previous iteration. It repeats until an iteration produces no additional data.
+
 Here's a simple example:
 
 ```
