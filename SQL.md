@@ -465,7 +465,60 @@ Summary:
 
 ## Common Table Expressions
 
+CTEs allow you to define reusable, named queries that you can compose into other CTEs. 
 
+[Postgres Documentation](https://www.postgresql.org/docs/10/static/queries-with.html)
+
+Example of composing CTEs into a broader query:
+
+```
+-- Define general CTE to find the products all customers have ordered
+With cust_prod AS (
+    SELECT o.customerid, p.productname
+    FROM salesorderssample.orders o
+    INNER JOIN salesorderssample.order_details od
+    ON o.ordernumber = od.ordernumber
+    INNER JOIN salesorderssample.products p
+    ON p.productnumber = od.productnumber
+),
+-- Define a new CTE that filters the general CTE for Skateboards
+skateboard_orders AS (
+    SELECT DISTINCT customerid
+    FROM cust_prod
+    WHERE productname LIKE '%Skateboard%'
+),
+-- Define a new CTE that filters the general CTE for Helmets
+helmet_orders AS (
+    SELECT DISTINCT customerid
+    FROM cust_prod
+    WHERE productname LIKE '%Helmet%'
+),
+-- Define a new CTE that filters the general CTE for Knee Pads
+kneepad_orders AS (
+    SELECT DISTINCT customerid
+    FROM cust_prod
+    WHERE productname LIKE '%Knee Pads%'
+),
+-- Define a new CTE that filters the general CTE for Gloves
+glove_orders AS (
+    SELECT DISTINCT customerid
+    FROM cust_prod
+    WHERE productname LIKE '%Gloves%'
+)
+
+-- Use all the CTEs to build a query finding all customers
+-- who ordered all four products
+SELECT c.customerid, c.custfirstname, c.custlastname
+FROM salesorderssample.customers c
+INNER JOIN skateboard_orders OSk
+ON c.customerid = OSk.customerid
+INNER JOIN helmet_orders OHel
+ON c.customerid = OHel.customerid
+INNER JOIN kneepad_orders OKn
+ON c.customerid = OKn.customerid
+INNER JOIN glove_orders OGl
+ON c.customerid = OGl.customerid
+```
 
 ## Set Clauses
 
