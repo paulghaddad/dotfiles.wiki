@@ -4,6 +4,7 @@
 * [SELECT](#select)
 * [Joins](#joins)
 * [Subqueries](#subqueries)
+* [Common Table Expressions (CTEs)](#common-table-expressions)
 * [Set Clauses](#set-clauses)
 * [Filtering](#filtering)
 * [Aggregation](#aggregation)
@@ -461,6 +462,10 @@ Summary:
 1. Do not always assume that breaking the problem down sequentially is the preferred way. SQL works best with a set, not row by row.
 2. Test the specifics of how the optimizer handles the various approaches to decide on the preferred solution.
 3. Make sure to have the appropriate indexes for any joins.
+
+## Common Table Expressions
+
+
 
 ## Set Clauses
 
