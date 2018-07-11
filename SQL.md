@@ -1108,3 +1108,36 @@ color | dimension | quantity
 ```
 
 [Postgres has excellent documentation on these operations](https://www.postgresql.org/docs/10/static/queries-table-expressions.html#QUERIES-GROUPING-SETS)
+
+### Finding maximum or minimum values without using GROUP BY
+
+When you need to answer the question of finding a max or min record that is contained within an aggregation, you can't simply add the attribute to the `SELECT` statement because that will alter the aggregation.
+
+```
+-- We can't determine the name of the specific beer style under each aggregated category
+-- because that would alter our GROUP BY and the aggregation
+SELECT categoryds, MAX(abvhighnb) AS max_alcohol
+FROM beerstylesexample.styles s
+INNER JOIN beerstylesexample.categories cat
+ON s.categoryfk = cat.categoryid
+INNER JOIN beerstylesexample.countries cnt
+ON s.countryfk = cnt.countryid
+GROUP BY categoryds
+```
+
+One way around this is to `LEFT JOIN` the table against itself, using a comparison in the `LEFT JOIN` to only return rows where `l.abvhighnb < r.abvhighnb` results in a `NULL` value (meaning they are equal to each other).
+
+```
+SELECT categoryds, countrynm, l.stylenm, l.abvhighnb AS left_max_abv
+FROM beerstylesexample.styles AS l
+LEFT JOIN beerstylesexample.styles AS r
+    ON l.categoryfk = r.categoryfk
+    AND l.abvhighnb < r.abvhighnb
+INNER JOIN beerstylesexample.categories cat
+    ON l.categoryfk = cat.categoryid
+INNER JOIN beerstylesexample.countries cnt
+    ON l.countryfk = cnt.countryid
+WHERE r.abvhighnb IS NULL
+```
+
+Another way is to use a correlated subquery, but that can often be resource-intensive.
