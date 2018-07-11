@@ -1141,3 +1141,36 @@ WHERE r.abvhighnb IS NULL
 ```
 
 Another way is to use a correlated subquery, but that can often be resource-intensive.
+
+### Avoid getting an erroneous COUNT() when using OUTER JOINs
+
+A common problem is getting a count of the number of associated records for a table, even if there are 0 associated records. Since we always want to get one record from the left table, we need to use a `LEFT OUTER JOIN`:
+
+```
+-- Using COUNT(*) will return a 1 for a record even if the right side is NULL!
+SELECT rc.recipeclassdescription, COUNT(*) AS recipe_count
+FROM recipessample.recipe_classes rc
+LEFT OUTER JOIN recipessample.recipes r
+ON rc.recipeclassid = r.recipeclassid
+GROUP BY rc.recipeclassdescription
+```
+
+```
+-- Using COUNT(column_name) to count only the rows where the column value is not NULL
+SELECT rc.recipeclassdescription, COUNT(r.recipeclassid) AS recipe_count
+FROM recipessample.recipe_classes rc
+LEFT OUTER JOIN recipessample.recipes r
+ON rc.recipeclassid = r.recipeclassid
+GROUP BY rc.recipeclassdescription
+```
+
+Always see if a subquery is a better performance option. This subquery returns the same values:
+
+```
+SELECT rc.recipeclassdescription, (
+    SELECT COUNT(r.recipeclassid)
+    FROM recipessample.recipes r
+    WHERE r.recipeclassid = rc.recipeclassid
+) AS recipe_count
+FROM recipessample.recipe_classes rc
+```
