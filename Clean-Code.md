@@ -88,7 +88,8 @@ def x():
   q = 0
   z = 0
   
-  for kk in range(10):
+  kk = 0
+  while kk < 10: 
     if l[z] == 10:
       q += 10 + (l[z + 1] + l[z + 2])
       z += 1
@@ -110,8 +111,9 @@ def x():
 def score():
   score = 0
   frame = 0
+  frame_number = 0
 
- for framenumber in range(10):
+ while frame_number < 10:
     if is_strike(frame):
       score += 10 + next_two_balls_for_strike(frame)
       frame += 1
