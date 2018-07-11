@@ -1,5 +1,9 @@
 This wiki has a list of commands and shortcuts for all my workflow tools and documentation for the languages and tools I use.
 
+## Programming
+
+* [Clean Code](https://github.com/paulghaddad/dotfiles/wiki/Clean-Code)
+
 ## Languages
 
 * [JavaScript](https://github.com/paulghaddad/dotfiles/wiki/JavaScript)
