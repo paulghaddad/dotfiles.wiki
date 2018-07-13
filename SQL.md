@@ -1205,3 +1205,28 @@ Summary:
 * If you filter the "right" side of a "left" join, you get the equivalent of an inner join. Push the filter into a subquery or use the `ON` predicate to filter the right side.
 * Looking for a count of zero when you expect a count of 1 or more can help you identify problems in your data.
 
+### Use DISTINCT to get distinct counts
+
+There are three different ways to use the `COUNT()` aggregate function:
+
+1. `COUNT(*)` returns the number of items in a group, _including null values and duplicates._
+2. `COUNT(ALL <expression>)` or `COUNT(<expression>)` as `ALL` is the default, evaluates an expression for each row in a group and _returns the number of non-null values._
+3. `COUNT(DISTINCT <expression>)` evaluates an expression for each row in a group and _returns the number of unique, non-null values.
+
+You can make use of this in more interesting expressions:
+
+```
+-- One way
+SELECT COUNT(*)
+FROM orders
+WHERE order_total > 1000
+
+-- But we can also make use of logic in the COUNT function
+-- since this use of COUNT picks up non-null, unique values
+SELECT COUNT(DISTINCT CASE WHEN order_total > 1000 THEN customerid END)
+FROM orders
+```
+
+Summary: 
+* Use the appropriate form of the `COUNT()` function to simplify calculations.
+* Consider using functions as the argument for the `COUNT()` function in order to be able to combine calculations without needing a `WHERE` clause.
