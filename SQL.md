@@ -1233,7 +1233,7 @@ Summary:
 
 ### Window Functions
 
-A "window" refers to a set of rows that surround a considered row, either preceding or following it.
+A "window" refers to a set of rows that surround a considered row, either preceding or following it. **Window functions do not cause rows to become grouped into a single output row like non-window aggregate calls would. Instead, the rows retain their separate identities.**
 
 The `OVER` clause indicates that we want to use a window over the `SUM()` expression. Inside the `OVER` are two predicates: `PARTITION` specifies how the window should be divided and `ORDER BY`, which specifies the ordering of the rows inside the window, since the running totals are sensitive to the order.
 
@@ -1253,6 +1253,7 @@ ORDER BY o.ordernumber, o.customerid
 
 Summary:
 * Window functions are aware of the surrounding rows, which makes it easier to create running or moving aggregations than with the traditional aggregation functions and statement-level grouping.
+* Window functions do not cause rows to become grouped into a single output row like non-window aggregate calls would. Instead, the rows retain their separate identities.
 * Window functions are great alternatives for aggregations that need to be applied over data differently or independently.
 * Window functions can be used with existing aggregate functions such as `SUM()`, `COUNT()` and `AVG()` and are enabled by including an `OVER` clause.
 * The `PARTITION BY` predicate can be used to specify that grouping must be applied to the aggregation expression.
