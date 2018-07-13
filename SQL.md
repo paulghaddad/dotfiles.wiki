@@ -1230,3 +1230,32 @@ FROM orders
 Summary: 
 * Use the appropriate form of the `COUNT()` function to simplify calculations.
 * Consider using functions as the argument for the `COUNT()` function in order to be able to combine calculations without needing a `WHERE` clause.
+
+### Window Functions
+
+A "window" refers to a set of rows that surround a considered row, either preceding or following it.
+
+The `OVER` clause indicates that we want to use a window over the `SUM()` expression. Inside the `OVER` are two predicates: `PARTITION` specifies how the window should be divided and `ORDER BY`, which specifies the ordering of the rows inside the window, since the running totals are sensitive to the order.
+
+```
+SELECT o.ordernumber, o.customerid, o.ordertotal,
+    SUM(o.ordertotal) OVER (
+        PARTITION BY o.customerid
+        ORDER BY o.ordernumber, o.customerid
+    ) AS total_by_customer,
+    -- by default, if you omit PARTITION, it will group over the entire set of rows
+    SUM(o.ordertotal) OVER (
+        ORDER BY o.ordernumber
+    ) AS total_overall
+FROM salesorderssample.orders o
+ORDER BY o.ordernumber, o.customerid
+```
+
+Summary:
+* Window functions are aware of the surrounding rows, which makes it easier to create running or moving aggregations than with the traditional aggregation functions and statement-level grouping.
+* Window functions are great alternatives for aggregations that need to be applied over data differently or independently.
+* Window functions can be used with existing aggregate functions such as `SUM()`, `COUNT()` and `AVG()` and are enabled by including an `OVER` clause.
+* The `PARTITION BY` predicate can be used to specify that grouping must be applied to the aggregation expression.
+* The `ORDER BY` predicate is often important as it influences how subsequent rows will have their aggregate expression calculated.
+
+[Postgres Documentation](https://www.postgresql.org/docs/10/static/tutorial-window.html)
