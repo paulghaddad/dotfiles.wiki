@@ -1174,3 +1174,34 @@ SELECT rc.recipeclassdescription, (
 ) AS recipe_count
 FROM recipessample.recipe_classes rc
 ```
+
+### Include Zero-Value Rows when testing for HAVING COUNT(x) < Some Number
+
+To get zero counts, we have to start off with a `LEFT JOIN` as seen in the previous item. However, we cannot then apply a `WHERE` clause on the "right" side of a left join because it will negate the effect of the outer join (the `WHERE` clause applies its predicates after the joins, which is too late). Instead, we must move the filter into a subquery _before_ doing the join (you can also apply the filter in the `ON` clause because conditions defined in the `ON` clause are filtered before joining to the outer table).
+
+```
+SELECT r.recipetitle, COUNT(ri2.recipeid) AS ingred_count
+FROM recipessample.recipe_classes rc
+INNER JOIN recipessample.recipes r
+ON rc.recipeclassid = r.recipeclassid
+LEFT OUTER JOIN (
+    SELECT ri1.recipeid, ic.ingredientclassdescription
+    FROM recipessample.recipe_ingredients ri1
+    INNER JOIN recipessample.ingredients i
+    ON ri1.ingredientid = i.ingredientid
+    INNER JOIN recipessample.ingredient_classes ic
+    ON i.ingredientclassid = ic.ingredientclassid
+    WHERE ic.ingredientclassdescription = 'Spice'
+) AS ri2
+ON r.recipeid = ri2.recipeid
+WHERE rc.recipeclassdescription = 'Main course'
+GROUP BY r.recipetitle
+HAVING COUNT(ri2.recipeid) < 3
+```
+
+Summary:
+
+* Looking for a count of zero will not work if you use `INNER JOIN`.
+* If you filter the "right" side of a "left" join, you get the equivalent of an inner join. Push the filter into a subquery or use the `ON` predicate to filter the right side.
+* Looking for a count of zero when you expect a count of 1 or more can help you identify problems in your data.
+
