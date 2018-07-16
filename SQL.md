@@ -1286,9 +1286,36 @@ ORDER BY orderdate
 You can also specify the bounds of the window frame for the functions to be applied upon.
 
 * `RANGE`: specify the range of the window frame with three bounding options:
-** `BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` (shorthand: `UNBOUNDED PRECEDING`)
-** `BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING` (shorthand: `UNBOUNDED FOLLOWING`)
-** `BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`
+  * `BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` (shorthand: `UNBOUNDED PRECEDING`)
+  * `BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING` (shorthand: `UNBOUNDED FOLLOWING`)
+  * `BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`
+* `ROWS`: specify a physical offset with the three bounding options:
+  * `BETWEEN N PRECEDING and CURRENT ROW` (shorthand: `UNBOUNDED PRECEDING`)
+  * `BETWEEN CURRENT ROW AND N FOLLOWING` (shorthand: `UNBOUNDED FOLLOWING`)
+  * `BETWEEN N PRECEDING and N FOLLOWING`
+
+Example (also uses the `LAG` and `LEAD` window functions:
+
+```
+SELECT
+  s.customerid, s.purchaseyear, s.purchasemonth,
+  LAG(s.purchasetotal, 1) OVER (
+    PARTITION BY s.customerid, s.purchasemonth
+    ORDER BY s.purchaseyear
+  ) as previous_month_total,
+  s.purchasetotal AS current_month_total,
+  LEAD(s.purchasetotal, 1) OVER (
+    PARTITION BY s.customerid, s.purchasemonth
+    ORDER BY s.purchaseyear
+  ) AS next_month_total,
+  AVG(s.purchasetotal) OVER (
+    PARTITION BY s.customerid, s.purchasemonth
+    ORDER BY s.purchaseyear
+    ROWS BETWEEN 1 PRECEDING and 1 FOLLOWING
+  ) AS month_of_year_average
+FROM purchasestatistics AS s -- a CTE defined elsewhere
+ORDER BY s.customerid, s.purchaseyear, s.purchasemonth
+```
 
 Summary:
 * Window functions are aware of the surrounding rows, which makes it easier to create running or moving aggregations than with the traditional aggregation functions and statement-level grouping.
