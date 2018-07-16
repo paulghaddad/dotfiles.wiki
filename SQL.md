@@ -1327,6 +1327,10 @@ Summary:
 * `ROW_NUMBER()`, `RANK()` and other ranking functions must always be windowed and therefore cannot appear without a corresponding `OVER` clause.
 * Give consideration to how ties should be handled with ranking functions. If you need contiguous ranking, you should use `DENSE_RANK()` instead.
 * The `ORDER BY` predicate is mandatory for this class of functions because it influences how the results will be sequenced or ranked.
+* Whenever you need to change the window frame's bounding to a non-default setting, you must specify an `ORDER BY` predicate even when it is optional.
+* If you need to define an arbitrary size for a window frame, you must use `ROWS`, which allows you to input how many rows preceding or following are to be included in the window frame.
+* `RANGE` can accept on `UNBOUNDED PRECEDING`, `CURRENT ROW` or `UNBOUNDED FOLLOWING` as valid options.
+* You can choose between `RANGE` for logical grouping of rows and `ROWS` for physical offset of the rows. IF the `ORDER BY` predicate does not return duplicate values, the results are equivalent.
 
 [Postgres Documentation](https://www.postgresql.org/docs/10/static/tutorial-window.html)
 [Syntax](https://www.postgresql.org/docs/10/static/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS)
