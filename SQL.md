@@ -1260,3 +1260,5 @@ Summary:
 * The `ORDER BY` predicate is often important as it influences how subsequent rows will have their aggregate expression calculated.
 
 [Postgres Documentation](https://www.postgresql.org/docs/10/static/tutorial-window.html)
+[Postgres Documentation for the various window functions available](https://www.postgresql.org/docs/10/static/functions-window.html)
+[Syntax](https://www.postgresql.org/docs/10/static/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS)
