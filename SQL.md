@@ -1251,6 +1251,38 @@ FROM salesorderssample.orders o
 ORDER BY o.ordernumber, o.customerid
 ```
 
+There are many useful window functions that allow you to do things such as rank partitions or output the row number of the record within its partition.
+
+[Postgres Documentation for the various window functions available](https://www.postgresql.org/docs/10/static/functions-window.html)
+
+```
+SELECT
+    -- outputs a column with the row number ordered
+    -- by orderdate-ordernumber over the entire set
+    ROW_NUMBER() OVER (
+        ORDER BY o.orderdate, o.ordernumber
+    ) AS order_sequence,
+    -- outputs a column with the row number ordered
+    -- by orderdate-ordernumber when grouping by customerid
+    ROW_NUMBER() OVER (
+        PARTITION BY o.customerid
+        ORDER BY o.orderdate, o.ordernumber
+    ) AS customer_order_seqence,
+    o.ordernumber, o.customerid, o.orderdate, o.ordertotal,
+    -- outputs a column with the rank of the record
+    -- based on ordertotal over the entire set
+    RANK() OVER (
+        ORDER BY o.ordertotal DESC
+    ) AS order_ranking,
+    -- similar to the previous column except grouped by customerid
+    RANK() OVER (
+        PARTITION BY o.customerid
+        ORDER BY o.ordertotal DESC
+    ) AS customer_order_ranking
+FROM salesorderssample.orders o
+ORDER BY orderdate
+```
+
 Summary:
 * Window functions are aware of the surrounding rows, which makes it easier to create running or moving aggregations than with the traditional aggregation functions and statement-level grouping.
 * Window functions do not cause rows to become grouped into a single output row like non-window aggregate calls would. Instead, the rows retain their separate identities.
@@ -1258,7 +1290,9 @@ Summary:
 * Window functions can be used with existing aggregate functions such as `SUM()`, `COUNT()` and `AVG()` and are enabled by including an `OVER` clause.
 * The `PARTITION BY` predicate can be used to specify that grouping must be applied to the aggregation expression.
 * The `ORDER BY` predicate is often important as it influences how subsequent rows will have their aggregate expression calculated.
+* `ROW_NUMBER()`, `RANK()` and other ranking functions must always be windowed and therefore cannot appear without a corresponding `OVER` clause.
+* Give consideration to how ties should be handled with ranking functions. If you need contiguous ranking, you should use `DENSE_RANK()` instead.
+* The `ORDER BY` predicate is mandatory for this class of functions because it influences how the results will be sequenced or ranked.
 
 [Postgres Documentation](https://www.postgresql.org/docs/10/static/tutorial-window.html)
-[Postgres Documentation for the various window functions available](https://www.postgresql.org/docs/10/static/functions-window.html)
 [Syntax](https://www.postgresql.org/docs/10/static/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS)
