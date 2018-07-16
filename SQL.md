@@ -1283,6 +1283,13 @@ FROM salesorderssample.orders o
 ORDER BY orderdate
 ```
 
+You can also specify the bounds of the window frame for the functions to be applied upon.
+
+* `RANGE`: specify the range of the window frame with three bounding options:
+** `BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` (shorthand: `UNBOUNDED PRECEDING`)
+** `BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING` (shorthand: `UNBOUNDED FOLLOWING`)
+** `BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`
+
 Summary:
 * Window functions are aware of the surrounding rows, which makes it easier to create running or moving aggregations than with the traditional aggregation functions and statement-level grouping.
 * Window functions do not cause rows to become grouped into a single output row like non-window aggregate calls would. Instead, the rows retain their separate identities.
