@@ -1337,3 +1337,23 @@ Summary:
 
 # Metadata
 
+## Optimizer
+
+Before a SQL statement is executed, the database's optimizer determines how to best run it. It creates an execution plan, which it then follows. An optimizer is analogous to a compiler: optimizers convert SQL statements into execution plans.
+
+To display the execution plan in Postgres, use `EXPLAIN`:
+
+```
+EXPLAIN SELECT * FROM users;
+```
+
+There are a number of options you can provide:
+
+* `ANALYZE`: Carry out the comment and show actual run times and other statistics (Default FALSE).
+* `VERBOSE`: Display additional information regarding the plan (Default FALSE).
+* `COSTS`: Include information on the estimated start-up and total cost of each plan node, as well as the estimated number of rows and the estimated width of each row (Default TRUE).
+* `BUFFERS`: Include information on buffer usage. May only be used when `ANALYZE` is enabled (Default FALSE).
+* `TIMING`: Include the actual start-up time and time spent in the node in the output. May only be used when `ANALYZE` is enabled (Default TRUE).
+* `FORMAT`: Specify the output format, which can be TEXT, XML, JSON or YAML (defaults to TEXT).
+
+[Postgres Documentation](https://www.postgresql.org/docs/10/static/sql-explain.html)
