@@ -8,7 +8,7 @@
 * [Set Clauses](#set-clauses)
 * [Filtering](#filtering)
 * [Aggregation](#aggregation)
-
+* [Metadata](#metadata)
 
 ***
 
@@ -1334,3 +1334,6 @@ Summary:
 
 [Postgres Documentation](https://www.postgresql.org/docs/10/static/tutorial-window.html)
 [Syntax](https://www.postgresql.org/docs/10/static/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS)
+
+# Metadata
+
