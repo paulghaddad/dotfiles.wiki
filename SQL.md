@@ -1335,9 +1335,9 @@ Summary:
 [Postgres Documentation](https://www.postgresql.org/docs/10/static/tutorial-window.html)
 [Syntax](https://www.postgresql.org/docs/10/static/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS)
 
-# Metadata
+## Metadata
 
-## Optimizer
+### Optimizer and EXPLAIN
 
 Before a SQL statement is executed, the database's optimizer determines how to best run it. It creates an execution plan, which it then follows. An optimizer is analogous to a compiler: optimizers convert SQL statements into execution plans.
 
@@ -1357,3 +1357,35 @@ There are a number of options you can provide:
 * `FORMAT`: Specify the output format, which can be TEXT, XML, JSON or YAML (defaults to TEXT).
 
 [Postgres Documentation](https://www.postgresql.org/docs/10/static/sql-explain.html)
+
+### Getting metadata about the database
+
+When a physical data model is implemented, not only are each of the objects such as tables, columns and views created in the database, but also your system stores information about each of those objects in system tables. A set of read-only views exists on those system tables, and those views can provide information about all the tables, views, columns, procedures, constraints and everything else necessary to re-create the structure of the database.
+
+This information is stored in `information_schema` views.
+
+Example usage:
+
+```
+-- Get a list of tables and views
+SELECT *
+FROM information_schema.tables as t
+WHERE t.table_type IN ('BASE TABLE', 'VIEW')
+```
+
+```
+-- Get a list of constraints
+SELECT *
+FROM information_schema.table_constraints as tc
+```
+
+```
+-- Get a list of all tables and columns used in any view
+-- Useful to see is a possible change has any impacts
+SELECT vcu.view_name, vcu.table_name, vcu.column_name
+FROM information_schema.view_column_usage AS vcu
+```
+
+One caveat, however, is that `information_schema` does not contain 100% of the necessary metadata, and you may have to use `information_schema` in conjunction with `psql`'s `/d` command to capture all the information on your database.
+
+[Postgres documentation on the information schema](https://www.postgresql.org/docs/10/static/information-schema.html)
