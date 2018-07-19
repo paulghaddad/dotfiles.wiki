@@ -1389,3 +1389,10 @@ FROM information_schema.view_column_usage AS vcu
 One caveat, however, is that `information_schema` does not contain 100% of the necessary metadata, and you may have to use `information_schema` in conjunction with `psql`'s `/d` command to capture all the information on your database.
 
 [Postgres documentation on the information schema](https://www.postgresql.org/docs/10/static/information-schema.html)
+
+### Reading an execution plan
+
+* Whenever you read an execution plan, translate it into physical actions, analyze where you have indices that are not being used, and determine why they are not being used.
+* Analyze the individual steps and consider whether they are effective. Note that efficiency is influenced by the data distribution. Consequently, there are no "bad" operations. Rather, analyze whether the operation used is appropriate for the query being used.
+* Do not fixate on one query and add indices to get a good execution plan. You must consider the overall usage of the database to ensure that indices serve as many queries as possible.
+* Watch out for a "mouse and elephant" situation, where the data distribution is unequal and thus requires different optimizations for an identical query. That is especially problematic when execution plans are cached and reused (typically the case with stored procedures or client-side prepared statements).
