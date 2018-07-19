@@ -1396,3 +1396,9 @@ One caveat, however, is that `information_schema` does not contain 100% of the n
 * Analyze the individual steps and consider whether they are effective. Note that efficiency is influenced by the data distribution. Consequently, there are no "bad" operations. Rather, analyze whether the operation used is appropriate for the query being used.
 * Do not fixate on one query and add indices to get a good execution plan. You must consider the overall usage of the database to ensure that indices serve as many queries as possible.
 * Watch out for a "mouse and elephant" situation, where the data distribution is unequal and thus requires different optimizations for an identical query. That is especially problematic when execution plans are cached and reused (typically the case with stored procedures or client-side prepared statements).
+
+Resources:
+* [Reading an EXPLAIN ANALYZE plan](https://robots.thoughtbot.com/reading-an-explain-analyze-query-plan)
+* [Why Postgres won't always use an index](https://robots.thoughtbot.com/why-postgres-wont-always-use-an-index)
+* [Postgres Documentation on Using EXPLAIN](https://www.postgresql.org/docs/10/static/using-explain.html)
+* [Postgres Performance Tips](https://www.postgresql.org/docs/10/static/performance-tips.html)
