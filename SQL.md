@@ -9,6 +9,7 @@
 * [Filtering](#filtering)
 * [Aggregation](#aggregation)
 * [Metadata](#metadata)
+* [Cartesian Products](#cartesian-products)
 
 ***
 
@@ -1402,3 +1403,6 @@ Resources:
 * [Why Postgres won't always use an index](https://robots.thoughtbot.com/why-postgres-wont-always-use-an-index)
 * [Postgres Documentation on Using EXPLAIN](https://www.postgresql.org/docs/10/static/using-explain.html)
 * [Postgres Performance Tips](https://www.postgresql.org/docs/10/static/performance-tips.html)
+
+## Cartesian Products
+
