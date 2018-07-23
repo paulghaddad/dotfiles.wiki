@@ -1417,3 +1417,49 @@ Suppose we want to see, for each customer, which products that customer has purc
 3. Use a left join between the first table and the second to allow you to mark the actual purchases.
 
 However, simply having a list of what each customer has purchased is not sufficient to be able to determine what the customer has not purchased. You must also have a list of all possible purchases (the Cartesian Product). When you left join this table on the left and the actual purchases on the right, you can identify what was not purchased by finding the null values on the right side.
+
+In Postgres, ff more than one table reference is listed in the FROM clause, the tables are cross-joined (that is, the Cartesian product of their rows is formed).
+
+[Documentation](https://www.postgresql.org/docs/10/static/queries-table-expressions.html)
+
+```
+-- Use a Cartesian Product to obtain a list of every customer and every product combination
+SELECT c.customerid, c.custfirstname, c.custlastname, p.productnumber, p.productname, p.productdescription
+FROM salesorderssample.customers c, salesorderssample.products p
+
+-- You can also use CROSS JOIN (there's no difference between these two queries
+SELECT c.customerid, c.custfirstname, c.custlastname, p.productnumber, p.productname, p.productdescription
+FROM salesorderssample.customers c CROSS JOIN salesorderssample.products p
+
+-- Produce a list of what products each customer has purchased
+SELECT o.ordernumber, o.customerid, od.productnumber
+FROM salesorderssample.orders o
+INNER JOIN salesorderssample.order_details od
+ON o.ordernumber = od.ordernumber
+
+-- Listing all customers and products and flagging products already purchased by each customer
+SELECT cust_prod.customerid, cust_prod.custfirstname, cust_prod.custlastname, cust_prod.productnumber, cust_prod.productname,
+(CASE WHEN order_count > 0
+THEN 'You purchased this!'
+ELSE ''
+END) AS product_ordered
+FROM
+(SELECT c.customerid, c.custfirstname, c.custlastname, p.productnumber, p.productname, p.productdescription
+FROM salesorderssample.customers c, salesorderssample.products p) AS cust_prod
+    LEFT JOIN
+        (SELECT o.customerid, od.productnumber, COUNT(*) AS order_count
+        FROM salesorderssample.orders o
+        INNER JOIN salesorderssample.order_details od
+        ON o.ordernumber = od.ordernumber
+        GROUP BY o.customerid, od.productnumber) AS ord_det
+    ON cust_prod.customerid = ord_det.customerid AND cust_prod.productnumber = ord_det.productnumber
+ORDER BY cust_prod.customerid, cust_prod.productname    
+```
+
+An alternative approach to using a cross join is to use `IN` to determine whether the given customer purchased the given product.
+
+Summary:
+* Use a Cartesian Product to produce every possible combination of records between two tables.
+* Use `INNER JOIN` to determine those combinations that actually did occur.
+* Consider using `LEFT JOIN` to compare the result of the Cartesian Product to the list of combinations that actually occurred.
+* You can also use an `IN` subquery in a `CASE` statement in the `SELECT` clause to product the same results as using a Cartesian Product and `LEFT JOIN`, but the relative performance depends on the amount of data and indexes.
