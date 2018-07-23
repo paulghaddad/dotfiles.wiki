@@ -1406,3 +1406,14 @@ Resources:
 
 ## Cartesian Products
 
+Cartesian Products are the result of combining all rows in one table or row set with all rows in a second table or row set. You create them using `CROSS JOIN`.
+
+### Produce combinations of rows between two tables and flag rows in the second that indirectly relate to the first
+
+Suppose we want to see, for each customer, which products that customer has purchased and which he has not purchased:
+
+1. Product a list of all possible combinations of customers and products (the Cartesian Product).
+2. Produce a list of all purchases each customer made.
+3. Use a left join between the first table and the second to allow you to mark the actual purchases.
+
+However, simply having a list of what each customer has purchased is not sufficient to be able to determine what the customer has not purchased. You must also have a list of all possible purchases (the Cartesian Product). When you left join this table on the left and the actual purchases on the right, you can identify what was not purchased by finding the null values on the right side.
