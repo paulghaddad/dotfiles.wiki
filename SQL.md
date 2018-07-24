@@ -1463,3 +1463,63 @@ Summary:
 * Use `INNER JOIN` to determine those combinations that actually did occur.
 * Consider using `LEFT JOIN` to compare the result of the Cartesian Product to the list of combinations that actually occurred.
 * You can also use an `IN` subquery in a `CASE` statement in the `SELECT` clause to product the same results as using a Cartesian Product and `LEFT JOIN`, but the relative performance depends on the amount of data and indexes.
+
+### Understand how to rank rows by equal quantiles
+
+Determine how the sales of products in a particular category rank with respect to one another. To determine the quintile, we need a cross join so the total number of products is available to the table that ranks sales by product.
+
+```
+-- Total sales by product
+WITH prod_sale AS (
+    SELECT od.productnumber, SUM(od.quantityordered * od.quotedprice) AS product_sales
+    FROM salesorderssample.order_details od
+    WHERE od.productnumber IN (
+        SELECT p.productnumber
+        FROM salesorderssample.products p
+        INNER JOIN salesorderssample.categories c
+        USING (categoryid)
+        WHERE c.categorydescription = 'Accessories'
+    )
+    GROUP BY od.productnumber
+),
+-- rank of each category by sales
+ranked_categories AS (
+    SELECT c.categorydescription, p.productname, prod_sale.product_sales,
+    RANK() OVER (
+        ORDER BY prod_sale.product_sales DESC
+    ) AS rank_in_category
+    FROM salesorderssample.categories c
+    INNER JOIN salesorderssample.products p
+    USING (categoryid)
+    INNER JOIN prod_sale
+    USING (productnumber)
+),
+-- Total count of sold products
+prod_count AS (
+    SELECT COUNT(productnumber) AS num_products
+    FROM prod_sale
+)
+
+-- cross join ranked_categories against the total count so the num_products value is available
+-- for each product
+SELECT p1.categorydescription, p1.productname, p1.product_sales, p1.rank_in_category,
+CASE
+    WHEN rank_in_category <= ROUND(0.2 * num_products, 0)
+        THEN 'First'
+    WHEN rank_in_category <= ROUND(0.4 * num_products, 0)
+        THEN 'Second'
+    WHEN rank_in_category <= ROUND(0.6 * num_products, 0)
+        THEN 'Third'
+    WHEN rank_in_category <= ROUND(0.8 * num_products, 0)
+        THEN 'Fourth'
+    ELSE 'Fifth'
+    END AS quintile
+FROM ranked_categories AS p1
+CROSS JOIN prod_count
+ORDER BY p1.product_sales DESC
+```
+
+Summary:
+* Breaking a set of quantified data into ranking partitions can be an interesting and useful way to evaluate information.
+* Use the `RANK()` window function to easily create a ranking value.
+* Divide 1 by the number of groups you want to create the count multiplier for each group.
