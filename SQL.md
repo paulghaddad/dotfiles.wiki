@@ -7,6 +7,7 @@
 * [Common Table Expressions (CTEs)](#common-table-expressions)
 * [Set Clauses](#set-clauses)
 * [Filtering](#filtering)
+* [Modifying Data](#modifying-data)
 * [Aggregation](#aggregation)
 * [Metadata](#metadata)
 * [Cartesian Products](#cartesian-products)
@@ -954,6 +955,8 @@ Summary:
 * Use `OUTER JOIN` to perform a difference operation in SQL.
 * You won't achieve the result you want when you apply a filter in an outer `WHERE` clause to the "right" side of a "left" join or vice versa.
 * To correctly subtract a filtered subset, you must apply any filter before the database system performs the outer join. 
+
+## Modifying Data
 
 ## Aggregation
 
