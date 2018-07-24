@@ -958,6 +958,30 @@ Summary:
 
 ## Modifying Data
 
+### Inserting data
+
+To insert a single value, you can include the column names, or exclude them if using all of them. The output of `VALUES` is a temporary table that is then inserted into the table declared by `INSERT INTO`.
+
+```
+-- Not specifying the columns
+INSERT INTO films VALUES
+    ('UA502', 'Bananas', 105, '1971-07-13', 'Comedy', '82 minutes');
+
+-- Specifying the columns using VALUES
+INSERT INTO films (code, title, did, date_prod, kind)
+    VALUES ('T_601', 'Yojimbo', 106, '1961-06-16', 'Drama');
+```
+
+Inserting multiple values:
+
+```
+INSERT INTO films (code, title, did, date_prod, kind) VALUES
+    ('B6717', 'Tampopo', 110, '1985-02-10', 'Comedy'),
+    ('HG120', 'The Dinner Game', 140, DEFAULT, 'Comedy');
+```
+
+[Postgres Documentation](https://www.postgresql.org/docs/current/static/sql-insert.html)
+
 ## Aggregation
 
 `GROUP BY` partitions your data into groups or buckets where a group is a set of rows with the same values for all of the grouping columns. Aggregate functions are then applies to each of these buckets.
