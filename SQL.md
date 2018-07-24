@@ -980,6 +980,12 @@ INSERT INTO films (code, title, did, date_prod, kind) VALUES
     ('HG120', 'The Dinner Game', 140, DEFAULT, 'Comedy');
 ```
 
+`VALUES` is best for inserting constant data. But when you need to generate a computed value, say the next id, you can use a `SELECT` in place of `VALUES`:
+
+```
+INSERT INTO films SELECT * FROM tmp_films WHERE date_prod < '2004-05-07';
+```
+
 [Postgres Documentation](https://www.postgresql.org/docs/current/static/sql-insert.html)
 
 ## Aggregation
