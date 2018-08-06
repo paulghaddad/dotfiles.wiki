@@ -1556,3 +1556,18 @@ Summary:
 * Breaking a set of quantified data into ranking partitions can be an interesting and useful way to evaluate information.
 * Use the `RANK()` window function to easily create a ranking value.
 * Divide 1 by the number of groups you want to create the count multiplier for each group.
+
+### Pair rows in a table with all other rows
+
+Finding all possible combinations of a set of data can be very useful. Suppose we want to create a list of all combinations (unique numbers, not unique positions which is the permutation).
+
+```
+SELECT teams1.team_id AS team1_id, teams1.teamname AS team1_name,
+       teams2.team_id AS team2_id, teams2.teamname AS team2_name
+FROM teams AS teams1
+CROSS JOIN teams AS teams2
+WHERE teams2.team_id > teams1.team_id -- this only creates combinations of unique pairs not based on position
+ORDER BY teams1.team_id, teams2.team_id
+```
+
+The query above generates combinations of pairs of two. You can add another `CROSS JOIN` to create pairs of three.
