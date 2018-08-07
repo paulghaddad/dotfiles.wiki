@@ -959,6 +959,10 @@ Summary:
 
 ## Modifying Data
 
+You can update a record using results from another record with `UPDATE...FROM`. [Documentation](https://www.postgresql.org/docs/10/static/sql-update.html)
+
+`TRUNCATE` is an alternative to `DELETE`. It is usually faster because it doesn't have to do a scan and reclaims disk space immediately. [Documentation](https://www.postgresql.org/docs/10/static/sql-truncate.html)
+
 ### Inserting data
 
 To insert a single value, you can include the column names, or exclude them if using all of them. The output of `VALUES` is a temporary table that is then inserted into the table declared by `INSERT INTO`.
