@@ -1622,8 +1622,8 @@ ORDER BY custzipcode
 And to make the parameter dynamic, use a `FUNCTION`:
 
 ```
-CREATE FUNCTION salesorderssample.mailing_labels(skip integer)
-RETURNS Table (f1 text, f2 text, f3 text, f4 text)
+CREATE OR REPLACE FUNCTION salesorderssample.mailing_labels(skip integer)
+RETURNS Table (custname text, custstreetaddress text, custcitystate text, custzipcode text)
 AS $$
     SELECT ' ' AS custname, ' ' AS custstreetaddress, ' ' AS custcitystate, ' ' AS custzipcode
     FROM salesorderssample.ztblseqnumbers
@@ -1636,7 +1636,13 @@ AS $$
 $$
 LANGUAGE SQL;
 
-SELECT * FROM salesorderssample.mailing_labels(5)
+SELECT * FROM salesorderssample.mailing_labels(5) AS ml
+ORDER BY custzipcode
 ```
 
 [Postgres Functions](https://www.postgresql.org/docs/10/static/sql-createfunction.html)
+
+Summary:
+* Generating blank rows can be useful, particularly for reports.
+* You can use either a recursive CTE or a tally table to help you generate blank rows. In some cases, using the table may be faster.
+* To make it easy to supply a parameter value for the number of blank rows, create a function that accepts the parameter so that you can call it from a `SELECT` statement.
