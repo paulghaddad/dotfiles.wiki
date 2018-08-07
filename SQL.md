@@ -1574,3 +1574,69 @@ ORDER BY teams1.team_id, teams2.team_id
 The query above generates combinations of pairs of two. You can add another `CROSS JOIN` to create pairs of three.
 
 ## Tally Tables
+
+A tally table is a table with a single column of sequential numbers, with values starting from 1 or 0 to a maximum number appropriate for the situation. It can also be a single column of sequential dates that cover a range of interest, or something more complex to aid in "pivoting" a set of summaries. These allow us to solve problems that cannot be solved with Cartesian Products because Cartesian Products are dependent on actual values in the underlying tables, whereas tally tables cover all possibilities.
+
+### Use a Tally Table to generate null rows based on a parameter
+
+Suppose you want to generate `N` blank rows ahead of your data. Once way to do this is to use a recursive CTE that generates blank rows and `UNION` it with the data:
+
+```
+With RECURSIVE seq_num_tbl AS (
+    SELECT 1 AS seq_num
+    UNION ALL
+    SELECT seq_num + 1
+    FROM seq_num_tbl
+    WHERE seq_num < 100
+),
+seq_list AS (
+    SELECT seq_num
+    FROM seq_num_tbl
+)
+
+SELECT ' ' AS cust_name, ' ' AS cust_street_address, ' ' AS cust_city_state, ' ' AS cust_zip_code
+FROM seq_list
+WHERE seq_num <= 3
+UNION ALL
+SELECT concat(c.custfirstname, ' ', c.custlastname) AS custname,
+c.custstreetaddress,
+concat(c.custcity, ', ', c.custstate, ' ', c.custzipcode) AS custcitystate, c.custzipcode
+FROM salesorderssample.customers c
+ORDER BY cust_zip_code
+```
+
+Another way, however, is to use a tally table to provide the number sequence. The `ztblseqnumbers` table simply contains the numbers 1 - 60.
+
+```
+SELECT ' ' AS custname, ' ' AS custstreetaddress, ' ' AS custcitystate, ' ' AS custzipcode
+FROM salesorderssample.ztblseqnumbers
+WHERE sequence <= 3
+UNION ALL
+SELECT concat(c.custfirstname, ' ', c.custlastname) AS custname,
+c.custstreetaddress,
+concat(c.custcity, ', ', c.custstate, ' ', c.custzipcode) AS custcitystate, c.custzipcode
+FROM salesorderssample.customers c
+ORDER BY custzipcode
+```
+
+And to make the parameter dynamic, use a `FUNCTION`:
+
+```
+CREATE FUNCTION salesorderssample.mailing_labels(skip integer)
+RETURNS Table (f1 text, f2 text, f3 text, f4 text)
+AS $$
+    SELECT ' ' AS custname, ' ' AS custstreetaddress, ' ' AS custcitystate, ' ' AS custzipcode
+    FROM salesorderssample.ztblseqnumbers
+    WHERE sequence <= $1
+    UNION ALL
+    SELECT concat(c.custfirstname, ' ', c.custlastname) AS custname,
+    c.custstreetaddress,
+    concat(c.custcity, ', ', c.custstate, ' ', c.custzipcode) AS custcitystate, c.custzipcode
+    FROM salesorderssample.customers c
+$$
+LANGUAGE SQL;
+
+SELECT * FROM salesorderssample.mailing_labels(5)
+```
+
+[Postgres Functions](https://www.postgresql.org/docs/10/static/sql-createfunction.html)
