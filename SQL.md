@@ -11,6 +11,7 @@
 * [Aggregation](#aggregation)
 * [Metadata](#metadata)
 * [Cartesian Products](#cartesian-products)
+* [Tally Tables](#tally-tables)
 
 ***
 
@@ -1571,3 +1572,5 @@ ORDER BY teams1.team_id, teams2.team_id
 ```
 
 The query above generates combinations of pairs of two. You can add another `CROSS JOIN` to create pairs of three.
+
+## Tally Tables
