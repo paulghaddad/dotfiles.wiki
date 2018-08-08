@@ -1650,3 +1650,61 @@ Summary:
 * Generating blank rows can be useful, particularly for reports.
 * You can use either a recursive CTE or a tally table to help you generate blank rows. In some cases, using the table may be faster.
 * To make it easy to supply a parameter value for the number of blank rows, create a function that accepts the parameter so that you can call it from a `SELECT` statement.
+
+### Use a Tally Table and Window Functions for Sequencing
+
+You can use a tally table in combination with window functions to sequence an order of data. Suppose we need to inventory the buys and sells of a stock. The buys and sells need to be properly sequenced so we match one share's buy price to its sell price. The following query does this:
+
+```
+WITH buys AS (
+  SELECT
+    ROW_NUMBER() OVER (
+      PARTITION BY t.stock_id
+      ORDER BY t.transaction_date, t.transaction_id, c.num
+    ) AS transaction_seq,
+    c.num AS stock_seq,
+    t.stock_id,
+    t.transaction_id,
+    t.transaction_date,
+    t.price AS cost_of_product
+  FROM tally AS c
+  INNER JOIN transactions AS t
+  ON c.num <= t.quantity
+  WHERE t.transaction_type_id = 1 -- the buy id
+),
+sells AS (
+  SELECT
+    ROW_NUMBER() OVER (
+      PARTITION BY t.stock_id
+      ORDER BY t.transaction_date, t.transaction_id, c.num
+    ) AS transaction_seq,
+    c.num AS stock_seq,
+    t.stock_id,
+    t.transaction_id,
+    t.transaction_date,
+    t.price AS cost_of_product
+  FROM tally AS c
+  INNER JOIN transactions AS t
+  ON c.num <= t.quantity
+  WHERE t.transaction_type_id = 2 -- the sell id
+)
+
+SELECT
+  b.stock_id,
+  b.transaction_seq,
+  b.transaction_id AS buy_id,
+  s.transaction_id AS sell_id,
+  b.transaction_date AS buy_date,
+  s.transaction_date AS sell_date,
+  b.cost_of_product,
+  s.revenue_of_product,
+  s.revenue_of_product - b.cost_of_product AS gross_margin
+FROM buys AS b
+INNER JOIN sells AS s
+ON b.stock_id = s.stock_id AND b.transaction_seq = s.transaction_seq
+ORDER BY b.transaction_seq
+```
+
+Summary:
+* Tally tables can be used in tandem with window functions to provide more ways to sequence or otherwise describe formulas that require a window.
+* Non-equijoins with tally tables are useful when you need to create records out of thin air.
