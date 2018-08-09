@@ -1708,3 +1708,33 @@ ORDER BY b.transaction_seq
 Summary:
 * Tally tables can be used in tandem with window functions to provide more ways to sequence or otherwise describe formulas that require a window.
 * Non-equijoins with tally tables are useful when you need to create records out of thin air.
+
+### Convert a value based on a range of values in a tally table
+
+`GROUP BY` requires the aggregated buckets to have the same values. What if you want buckets for ranges, such as a numerical grade range that maps to a letter grade, ie 90 - 100 => A?
+
+Using `GROUP BY`, as in the query below, doesn't work because it returns counts of 1 for each numerical grade.
+
+```
+WITH student_grades AS (
+  SELECT stu.student_first_name AS student, sub.subject_name AS subject,
+  ss.final_grade
+  FROM student_subjects AS ss
+  INNER JOIN students AS stu
+  USING (student_id)
+  INNER JOIN subjects AS sub
+  USING (subject_id) 
+)
+
+SELECT subject, final_grade, COUNT(*) AS number_of_students
+FROM student_grades
+GROUP BY subject, final_grade
+ORDER BY subject, final_grade
+
+=>
+
+Subject       Final Grade     Number of Students
+Advanced SQL      90                  1
+Advanced SQL      92                  1
+...
+```
