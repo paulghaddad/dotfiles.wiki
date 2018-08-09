@@ -9,6 +9,7 @@
 * [Filtering](#filtering)
 * [Modifying Data](#modifying-data)
 * [Aggregation](#aggregation)
+* [Functions](#functions)
 * [Metadata](#metadata)
 * [Cartesian Products](#cartesian-products)
 * [Tally Tables](#tally-tables)
@@ -1373,6 +1374,12 @@ Summary:
 
 [Postgres Documentation](https://www.postgresql.org/docs/10/static/tutorial-window.html)
 [Syntax](https://www.postgresql.org/docs/10/static/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS)
+
+## Functions
+
+[Set-returning functions](https://www.postgresql.org/docs/10/static/functions-srf.html) are excellent at generating a series of numbers or timestamps, with the `generate_series` function.
+
+[Postgres Functions](https://www.postgresql.org/docs/10/static/sql-createfunction.html)
 
 ## Metadata
 
