@@ -1804,3 +1804,9 @@ Advanced SQL      A+                  2
 Advanced SQL      A                   1
 ... 
 ```
+
+### Use a date table to simplify date calculations
+
+* For applications that are heavy on dates and date-based calculations, a date table may simplify the logic significantly, which would otherwise be contained in datetime functions.
+* The date table can be extended to include application-specific domains such as working days, holidays or fiscal years.
+* Because the date table is basically a dimension table, it can be heavily indexed.
