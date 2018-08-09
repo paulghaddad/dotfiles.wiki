@@ -1738,3 +1738,69 @@ Advanced SQL      90                  1
 Advanced SQL      92                  1
 ...
 ```
+
+Instead, we can create a tally table that maps a range of grades to a letter grade:
+
+```
+Letter Grade     Low Grade Point     High Grade Point
+A+                     97                   120
+A                      93                    96.99
+...
+```
+
+We can now join the students and their grades to this tally table:
+
+```
+WITH student_grades AS (
+  SELECT stu.student_first_name AS student, sub.subject_name AS subject,
+  ss.final_grade
+  FROM student_subjects AS ss
+  INNER JOIN students AS stu
+  USING (student_id)
+  INNER JOIN subjects AS sub
+  USING (subject_id) 
+)
+
+SELECT sg.student, sg.subject, sg.final_grade, gr.letter_grade
+FROM student_grades AS sg
+INNER JOIN grade_ranges AS gr
+ON sg.final_grade >= gr.low_grade_point
+AND sg.final_grade <= gr.high_grade_point
+ORDER BY sg.student, sg.subject
+
+=>
+
+Student          Subject          Final Grade      Letter Grade
+Ben             Advanced SQL          102               A+
+Ben             Arithmetic             99               A+
+...
+```
+
+Now, we can summarize all the marks by letter grade:
+
+```
+WITH student_grades AS (
+  SELECT stu.student_first_name AS student, sub.subject_name AS subject,
+  ss.final_grade
+  FROM student_subjects AS ss
+  INNER JOIN students AS stu
+  USING (student_id)
+  INNER JOIN subjects AS sub
+  USING (subject_id) 
+)
+
+SELECT ag.subject, gr.final_grade, COUNT(*) AS number_of_students
+FROM student_grades AG sg
+INNER JOIN grade_ranges AS gr
+ON sg.final_grade >= gr.low_grade_point
+AND sg.final_grade <= gr.high_grade_point
+GROUP BY subject, gr.letter_grade
+ORDER BY subject, gr.letter_grade
+
+=>
+
+Subject       Letter Grade     Number of Students
+Advanced SQL      A+                  2
+Advanced SQL      A                   1
+... 
+```
