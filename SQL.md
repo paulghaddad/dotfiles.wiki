@@ -1377,7 +1377,7 @@ Summary:
 
 ## Functions
 
-[Set-returning functions](https://www.postgresql.org/docs/10/static/functions-srf.html) are excellent at generating a series of numbers or timestamps, with the `generate_series` function.
+[Set-returning functions](https://www.postgresql.org/docs/10/static/functions-srf.html) are excellent at generating a series of numbers or timestamps, with the `generate_series` function. These are especially helpful when you need to generate a series for aggregating data, such as each month of the year, but certain dates may not have values (and would thus be missing). You can generate a table with `generate_series` to ensure all intervals are covered, even if they have zero aggregations.
 
 [Postgres Functions](https://www.postgresql.org/docs/10/static/sql-createfunction.html)
 
