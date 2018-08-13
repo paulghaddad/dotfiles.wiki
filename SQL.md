@@ -1864,6 +1864,8 @@ Summary:
 
 It the hierarchical data does not change frequently, nested sets are a great option to obtain fast query performance.
 
+![Nested Sets](https://github.com/paulghaddad/dotfiles/blob/master/images/nested_sets.jpg)
+
 Each node in the hierarchy gets a set of numbers: left and right. The range of numbers available to a hierarchy is double the number of nodes (24 in the example above). The topmost node would have the difference of `(<number of nodes> * 2) - 1`. Other properties include:
 
 * A node with no children will have a difference of only 1 in its left and right numbers.
