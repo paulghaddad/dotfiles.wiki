@@ -1860,3 +1860,40 @@ Summary:
 * The adjacency list simply adds a column to the table and uses a FK that self-references the table's primary key. No metadata is needed.
 * Always use the adjacency list model to build a consistent hierarchy that is useful for the other models.
 
+### Use nested sets for fast querying performance with infrequent updates
+
+It the hierarchical data does not change frequently, nested sets are a great option to obtain fast query performance.
+
+Each node in the hierarchy gets a set of numbers: left and right. The range of numbers available to a hierarchy is double the number of nodes (24 in the example above). The topmost node would have the difference of `(<number of nodes> * 2) - 1`. Other properties include:
+
+* A node with no children will have a difference of only 1 in its left and right numbers.
+* We can count numbers of nodes below a node with the formula `(right - (left + 1))/2`.
+* We can determine all children of a given node by looking for nodes whose left and right numbers are both contained within the range of the considered node's own left and right numbers.
+* We can trace the ancestry by finding nodes whose left and right numbers are not contained within the considered node's own range.
+
+To implement this model on an existing adjacency list model, we simply have to add two columns: `lft` and `rgt`. Note that if the hierarchy changes, we'll need to rebuild these numbers, which is why this model is best for infrequent updates.
+
+```
+-- Get all children
+SELECT e.*
+FROM employees AS e
+WHERE e.lft >= $1
+AND e.rgt <= $2
+```
+
+```
+-- Get all ancestors
+SELECT e.*
+FROM employees AS e
+WHERE e.lft <= $1
+AND e.rgt >= $2
+```
+
+To manage the updating of the nested sets, you'll need to use stored procedures or triggers.
+
+Summary:
+
+* You must maintain the nested sets model using a stored procedure to encapsulate the logic behind building the set and assigning correct left and right numbers to each node.
+* The nested sets model is not good for frequent updates because changes to the hierarchy require renumbering several other nodes, likely the entire table, which makes it susceptible to deadlocking.
+* Getting a count requires no lookups of other records as it can be calculated from the `lft` and `rgt` metadata columns, making the nested sets very efficient for maintaining records.
+* The nested sets model works best with only a single hierarchy with a single root node. If you need multiple hierarchies and therefore multiple rootnodes, consider other models.
