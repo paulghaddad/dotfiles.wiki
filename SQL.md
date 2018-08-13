@@ -1822,3 +1822,41 @@ Advanced SQL      A                   1
 * Because the date table is basically a dimension table, it can be heavily indexed.
 
 ## Modeling Hierarchical Data
+
+Although the relational model is not strictly hierarchical, we often need to describe more complex relationship between entities that are hierarchical. Whenever you have requirements for modeling hierarchical data, you must make a tradeoff between data normalization and ease of querying and maintenance of metadata. There are four different models that you can use. Each modeling will work optimally depending on your answers to the following questions:
+
+1. How much work do you want to invest in storing and maintaining the required metadata? Note that the metadata itself might not be normalized.
+2. How efficient and fast should the queries on the hierarchy be?
+3. Will queries on the tree search in only one direction?
+
+### Use an Adjacency List Model as the starting point
+
+Suppose we have employees that have supervisors. All employees have supervisors, but supervisors themselves are actually employees. We do not want to have separate tables for employees and supervisors because people could belong in both. Instead, we should create a column on the employees table with a foreign key constraint that self-references its primary key.
+
+```
+id    |     name     |     position     | supervisor
+1            Amy           President          NULL
+2            Tom            Manager            1
+3            Alice          Manager            1
+4            Bob            Associate          2
+5            Lee            Associate          2
+```
+
+We can model unlimited depths of hierarchy with this model. Note that Amy is at the top-level in the hierarchy because her supervisor column is `NULL`. This is also the only one of the four models that is completely and properly normalized, requiring no metadata to maintain.
+
+The tradeoff with this model is query performance for an arbitrary hierarchy depth. It is easy to create a query for a fixed-depth, in this case 3:
+
+```
+SELECT *
+FROM employees AS e1
+LEFT JOIN employees AS e2 ON e1.supervisor_id = e2.employee_id
+LEFT JOIN employees AS e3 ON e2.supervisor_id = e3.employee_id
+```
+
+But if you need to query at a different depth, the query would have to be revised. And one that allows for variable depth using this model would be slow and inefficient. Therefore, it is recommended to combine the adjacency list model with one of the other models. You would use the adjacency list model to build a consistent hierarchy, then derive the required metadata to accurately represent the other models.
+
+Summary:
+
+* The adjacency list simply adds a column to the table and uses a FK that self-references the table's primary key. No metadata is needed.
+* Always use the adjacency list model to build a consistent hierarchy that is useful for the other models.
+
