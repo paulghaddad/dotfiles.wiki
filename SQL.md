@@ -13,6 +13,7 @@
 * [Metadata](#metadata)
 * [Cartesian Products](#cartesian-products)
 * [Tally Tables](#tally-tables)
+* [Modeling Hierarchical Data](#modeling-hierarchical-data)
 
 ***
 
@@ -1819,3 +1820,5 @@ Advanced SQL      A                   1
 * For applications that are heavy on dates and date-based calculations, a date table may simplify the logic significantly, which would otherwise be contained in datetime functions.
 * The date table can be extended to include application-specific domains such as working days, holidays or fiscal years.
 * Because the date table is basically a dimension table, it can be heavily indexed.
+
+## Modeling Hierarchical Data
