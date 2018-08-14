@@ -1899,3 +1899,36 @@ Summary:
 * The nested sets model is not good for frequent updates because changes to the hierarchy require renumbering several other nodes, likely the entire table, which makes it susceptible to deadlocking.
 * Getting a count requires no lookups of other records as it can be calculated from the `lft` and `rgt` metadata columns, making the nested sets very efficient for maintaining records.
 * The nested sets model works best with only a single hierarchy with a single root node. If you need multiple hierarchies and therefore multiple rootnodes, consider other models.
+
+### Use a Materialized Path for simple setup and limited searching
+
+A materialized path is similar to file system paths:
+
+```
+id    |     name     |     position     | supervisor   |    path
+1            Amy           President          NULL            1
+2            Tom            Manager            1              1/2
+3            Alice          Manager            1              1/3
+4            Bob            Associate          2              1/2/4
+5            Lee            Associate          2              1/2/5
+```
+
+The slash is simply a placeholder to separate the keys in the `path` column.
+
+To query for all employees under a person, you'll filter on the `path` using a `LIKE` followed by a `%` wildcard:
+
+```
+SELECT *
+FROM employees
+WHERE path LIKE '1/2/%'
+```
+
+You'll likely need to index the path to speed up queries. The above query is sargable because the wildcard comes at the end.
+
+To find ancestors, you won't be able to use a sargable query. In this case, the materialized path solution may not be best.
+
+Summary:
+
+* Materialized path has the advantage of being fairly simple to understand and follow, because it is based on familiar metaphors such as file system paths.
+* It is difficult to clearly identify the limit of the design because there is no simple way of knowing in advance if you will break the character limit of the index because a hierarchy is too deep or too wide. For that reason, you must place an arbitrary and conservative restriction on how large the hierarchy can be to avoid problems.
+* The search on materialized path is effective in only one direction because you cannot create a sargable query when there are wildcards at the start or within the predicate, rather than at the end. Factor this consideration into your design.
