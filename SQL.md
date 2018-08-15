@@ -1940,3 +1940,42 @@ This approach is similar to the materialized path approach, except the connectio
 Because all possible connections are enumerated in the ancestry table, you can now join the ancestry table to the data tale to trace the complete path from a given node to whatever node is of interest.
 
 ![Ancestry Traversal Closure](https://github.com/paulghaddad/dotfiles/blob/master/images/ancestry_traversal_closure.jpg)
+
+Maintenance of the table can be a challenge, though. Records will be inserted and deleted when you change the hierarchy, but this logic can be place in a stored procedure or trigger.
+
+To find all children for a node:
+
+```
+SELECT e.*
+FROM employees e
+INNER JOIN employees_ancestry a
+ON e.employee_id = a.supervised_employee_id
+WHERE a.supervising_employee_id = @employee_id AND a.distance > 0
+```
+
+To find all ancestors for a node:
+
+```
+SELECT e.*
+FROM employees e
+INNER JOIN employees_ancestry a
+ON e.employee_id = a.supervised_employee_id
+WHERE a.employee_id = @employee_id AND a.distance > 0
+```
+
+To find all nodes without children:
+
+```
+SELECT e.*
+FROM employees e
+WHERE NOT EXISTS (
+  SELECT NULL
+  FROM employees_ancestry a
+  WHERE e.employee_id = a.supervising_employee_id AND a.distance > 0
+)
+```
+
+Summary:
+
+* Consider the ancestry closure traversal model for when you require both frequent updates and ease of searching, especially in the middle of a tree, to justify the extra complexity of maintaining an ancestry table.
+* Though it is normalized, failing to keep the metadata in the ancestry table up to date could result in incorrect query results. This can be alleviated by using triggers on the `employees` table to automatically modify the ancestry table, but this is not free.
