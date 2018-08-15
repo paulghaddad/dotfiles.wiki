@@ -1939,4 +1939,4 @@ This approach is similar to the materialized path approach, except the connectio
 
 Because all possible connections are enumerated in the ancestry table, you can now join the ancestry table to the data tale to trace the complete path from a given node to whatever node is of interest.
 
-![Nested Sets](https://github.com/paulghaddad/dotfiles/blob/master/images/nested_sets.jpg)
+![Ancestry Traversal Closure](https://github.com/paulghaddad/dotfiles/blob/master/images/ancestry_traversal_closure.jpg)
