@@ -1932,3 +1932,11 @@ Summary:
 * Materialized path has the advantage of being fairly simple to understand and follow, because it is based on familiar metaphors such as file system paths.
 * It is difficult to clearly identify the limit of the design because there is no simple way of knowing in advance if you will break the character limit of the index because a hierarchy is too deep or too wide. For that reason, you must place an arbitrary and conservative restriction on how large the hierarchy can be to avoid problems.
 * The search on materialized path is effective in only one direction because you cannot create a sargable query when there are wildcards at the start or within the predicate, rather than at the end. Factor this consideration into your design.
+
+### Use Ancestry Traversal Closure for Complex Searching
+
+This approach is similar to the materialized path approach, except the connections are stored in a separate table, not in a column. All possible connections are recorded regardless of how many nodes there are between the two nodes considered.
+
+Because all possible connections are enumerated in the ancestry table, you can now join the ancestry table to the data tale to trace the complete path from a given node to whatever node is of interest.
+
+![Nested Sets](https://github.com/paulghaddad/dotfiles/blob/master/images/nested_sets.jpg)
