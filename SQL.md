@@ -22,7 +22,29 @@
 
 A good reference is [Database Design for Mere Mortals](https://www.amazon.com/Database-Design-Mere-Mortals-Hands/dp/0321884493/ref=sr_1_1?ie=UTF8&qid=1534418554&sr=8-1&keywords=database+design+for+mere+mortals)
 
+### Ensure all tables have a primary key
 
+To distinguish every row in a table, it must have a primary key that is unique and not `NULL`. A primary key should have the following characteristics:
+
+* Unique
+* Not Null
+* Should be stable and never need updating
+* Should be as simple as possible, preferring an integer data type over floating point or character data types, and single column over multiple columns.
+
+Primary keys go a long way toward achieving referential integrity. Enforced referential integrity means there must be a matching record in a parent table for every record in a child table with a non-null foreign key.
+
+Compound primary keys should be avoid for the following reasons:
+
+1. When you define a primary key, most databases enforce the definition with a unique index. A unique index on more than one column requires the database to do more work.
+2. Performing a join on a PK is quite common, but doing so on multiple columns in a PK is more complex and slower.
+
+One exception to this is a join table with two FKs that point to the PKs in the related tables. A third column with a generated ID is not necessary because the combination of the two FKs is unique and will be the keys you join against.
+
+Summary:
+
+* All tables should have a column (or set of columns) designated as a primary key.
+* If you are concerned about duplicate values in a non-key column, you can define a unique index on the column to ensure integrity.
+* Use as simple a key as possible, with values that do not need to be updated.
 
 ## Relational Algebra
 
