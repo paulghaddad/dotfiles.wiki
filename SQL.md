@@ -46,6 +46,14 @@ Summary:
 * If you are concerned about duplicate values in a non-key column, you can define a unique index on the column to ensure integrity.
 * Use as simple a key as possible, with values that do not need to be updated.
 
+### Eliminate redundant storage of data items
+
+Databases should be normalized.
+
+* A goal of database normalization is the elimination of redundant data and minimizing resource use when processing data.
+* By eliminating redundant data, you eliminate insert, update and delete anomalies.
+* By eliminating redundant data, you minimize the occurrence of inconsistent data.
+
 ## Relational Algebra
 
 There are eight main operations you can perform in SQL:
