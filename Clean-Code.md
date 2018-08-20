@@ -1,6 +1,6 @@
-# Principles
+# Meaningful Names
 
-## Meaningful Names
+## Principles
 
 ### Use intention-revealing names
 
@@ -41,7 +41,7 @@ The name of a variable, function or class should answer all the big questions: w
 
 * Methods should have verb or verb phrase names like `post_payment`.
 
-### Don't be cute
+## Don't be cute
 
 ### Pick one word per concept
 
@@ -73,11 +73,11 @@ The name of a variable, function or class should answer all the big questions: w
 * Shorter names are generally better than longer ones, as long as they are clear.
 * Add no more context to a name than is necessary.
 
-# Smells and Heuristics
+## Smells and Heuristics
 
-## Names
+### Names
 
-### Choose Descriptive Names
+#### Choose Descriptive Names
 
 Don't be too quick to choose a name. Make sure the name is descriptive. Meanings tend to drift as software evolves, so frequently reevaluate the appropriateness of the names you choose.
 
@@ -131,3 +131,6 @@ def _is_strike(frame):
 ```
 
 The power of carefully chosen names is that they overload the structure of the code with description. The code is exactly what you expect.
+
+## 5. Meaningful Names
+
