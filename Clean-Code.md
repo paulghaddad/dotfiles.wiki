@@ -1,4 +1,5 @@
 * [Meaningful Names](#meaningful-names)
+* [Formatting(#formatting)
 
 
 ***
@@ -138,5 +139,92 @@ def _is_strike(frame):
 
 The power of carefully chosen names is that they overload the structure of the code with description. The code is exactly what you expect.
 
-## 5. Meaningful Names
+# Formatting
 
+## Principles
+
+### The Purpose of Formatting
+
+The coding style and readability set precedents that continue to affect maintainability and extensibility long after the original code has been changed beyond recognition. Your style and discipline survive, even though your code does not.
+
+### Vertical Formatting
+
+It is possible to build significant systems out of files that are typically 200 lines long, with an upper limit of 500. Although this is not a hard and fast rule, it should be considered very desirable. Small files are usually easier to understand than large files are.
+
+#### The Newspaper Metaphor
+
+Think of your code as a newspaper. You read it vertically and expect to start with a headline that describes the story at a high level with increasing detail as you move down. The same applies to your files. The name should be simple but explanatory. High-level concepts and algorithms should be at the top of the file and detail should increase as we move downward, until at the end we find the lowest level functions and details in the source file.
+
+#### Vertical Openness Between Concepts
+
+Nearly all code is read left to right and top to bottom. Each line represents an expression or a clause, and each group of lines represents a complete thought. Those thoughts should be separated from each other with blank lines.
+
+Consider this code:
+
+```
+import math
+def foo(x):
+    if x >= 0:
+        return math.sqrt(x)
+    else:
+        return None
+def bar(x):
+    if x < 0:
+        return None
+    return math.sqrt(x)
+```
+
+With this code:
+
+```
+import math
+
+def foo(x):
+    if x >= 0:
+        return math.sqrt(x)
+    else:
+        return None
+
+def bar(x):
+    if x < 0:
+        return None
+    return math.sqrt(x)
+```
+The vertical separation functions like a paragraph break and separates different thoughts.
+
+#### Vertical Density
+
+If openness separates concepts, then vertical density implies close association. Lines of code that are tightly related should appear vertically dense.
+
+```
+# Bad
+a = 0
+
+b = 2
+
+def foo(x):
+
+    if x >= 0:
+
+        return math.sqrt(x)
+
+    else:
+        # Return None
+        return None
+
+# Good
+a = 0
+b = 2
+
+def foo(x):
+    if x >= 0:
+        return math.sqrt(x)
+    else:
+        return None
+```
+
+### Horizontal Formatting
+
+### Team Rules
+
+### Uncle Bob's Formatting Rules
