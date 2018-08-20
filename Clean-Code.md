@@ -1,5 +1,5 @@
 * [Meaningful Names](#meaningful-names)
-* [Formatting(#formatting)
+* [Formatting](#formatting)
 
 
 ***
