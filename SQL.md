@@ -78,6 +78,14 @@ Calculated data may result from the same table (order total  = order quantity * 
 * Most of the time, you will want to create an index on the calculated columns to reap some benefits in exchange for increased storage and slower updates.
 * Using views to define calculations is often a desirable alternative to actually storing calculations on a table for cases where indexing does not apply.
 
+#### Define foreign keys to protect referential integrity
+
+The database system knows how to enforce data integrity when inserting or changing a table on the "many" side of a relationship or changing or deleting a table on the "one" side of a relationship. You need to ensure that or child rows can be created that contain an invalid or missing parent_id. It it is possible to change the parent record's id in the parent table, you want to be sure that the value propagates (`ON UPDATE CASCADE`) to all related child rows. And if a user attempts to delete a parent row that has related rows in the child table, you want to ensure that either the deletion of the parent row is disallowed, or that all related rows in the child table are also deleted (`ON DELETE CASCADE`).
+
+* Making foreign keys explicit helps ensure data integrity between related tables by ensuring that no child row exists without a matching parent row.
+* Attempting to add a `FOREIGN KEY` constraint in tables that contain data will fail if data exists that violates the constraint.
+* Create an index to cover the `FOREIGN KEY` constraint.d
+
 ## Relational Algebra
 
 There are eight main operations you can perform in SQL:
