@@ -223,6 +223,22 @@ def foo(x):
         return None
 ```
 
+#### Vertical Distance
+
+Concepts that are closely related should be kept vertically close to each other (unless they belong in separate files, but that is rare). The vertical separation should be a measure of how important each is to the understanding of each other. We don't want to hop around searching for related concepts.
+
+_Variable Declarations:_ Variables should be declared as close to their usage as possible. Local variables should appear at the top of each function; control variables for loops should usually be declared within the loop statement.
+
+_Instance Variables:_ Should be declared at the top of the class.
+
+_Dependent Functions:_ If one funciton calls another, they should be vertically close, and the caller should be above the callee (if possible). This gives the program a natural flow.
+
+_Conceptual Affinity:_ Certain bits of code want to be near other bits. They have a certain conceptual affinity. The stronger that affinity, the less vertical distance there should be between them. In addition to dependent functions, affinity may arise because a group of functions perform a similar operation, or they share a common naming scheme.
+
+#### Vertical Ordering
+
+We want function call dependencies to point in the downward direction: a function that is called should be below a function that does the calling. This creates a nice flow down the code from high level to low level, just like a newspaper article.
+
 ### Horizontal Formatting
 
 ### Team Rules
