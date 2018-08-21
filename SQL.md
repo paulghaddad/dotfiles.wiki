@@ -1,5 +1,3 @@
-# SQL
-
 * [Data Model Design](#data-model-design)
 * [Relational Algebra](#relational-algebra)
 * [SELECT](#select)
