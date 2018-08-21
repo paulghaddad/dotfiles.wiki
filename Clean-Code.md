@@ -241,6 +241,62 @@ We want function call dependencies to point in the downward direction: a functio
 
 ### Horizontal Formatting
 
+Programmers prefer short lines, hence we should keep our lines short. Python has some [recommendations](https://www.python.org/dev/peps/pep-0008/#maximum-line-length), but in general, 80 is arbitrary and 100-120 is the upper limit.
+
+#### Horizontal Openness and Density
+
+Use horizontal white space to associate things that are strongly related and disassociate things that are more weakly related.
+
+```
+# Good
+a = 100
+def foo(a, b, c):
+
+((a/b) * (a+b) # the spacing between the outside operators accentuates them over the inner parentheses
+
+# Bad
+a=100
+def foo (a,b,c):
+
+((a/b)*(a+b)
+```
+
+#### Horizontal Alignment
+
+Prefer unaligned declarations and assignments.
+
+```
+# Good
+foo = 0
+dotfiles = 100
+whale = 'blue'
+
+# Bad
+foo      = 0
+dotfiles = 100
+whale    = 'blue'
+```
+
+#### Identation
+
+A file should be horizontally indented like an outside. Classes have no indent, functions are one-level in, and blocks are further indented. This provides visual clues to where scopes are and what you're dealing with.
+
+#### Breaking indentation
+
+Don't break the indentation rules for short statements or loops.
+
+```
+// Good
+function(a,b) {
+  return a + b
+}
+
+// Bad
+function(a,b) { return a + b }
+```
+
 ### Team Rules
+
+A team and project should have a consistent set of rules. Once agreed to, stick with them (even if you disagree), because a project should read consistently from one file to the next.
 
 ### Uncle Bob's Formatting Rules
