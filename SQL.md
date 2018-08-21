@@ -62,6 +62,24 @@ If you see table attributes such as address1, address2, etc, this is a repeating
 * By eliminating repeating groups of data, you can use indexing to prevent accidental duplication of data, and you great simplify any queries needed.
 * Removing repeating groups of data makes the design more flexible because adding a new group simply requires adding another row of data, not changing the table design to add more columns.
 
+#### Store only one property per column
+
+It is not a good idea to store more than one property value in a single column (ie storing street, city, state and zip in one column) because that makes it difficult to isolate that property value when performing searches or aggregating values. Fundamentally, you should consider putting important individual properties in their own columns.
+
+* Correct table design assigns each individual property to its own column, because when a column contains multiple properties, searching and grouping become difficult if not impossible.
+* For some applications, the need to filter the parts in columns such as address or phone number may dictate the level of granularity.
+* When you need to reassemble properties for a report or a printed listing, use concatenation.
+
+#### Storing calculated data is usually a bad idea
+
+Calculated data may result from the same table (order total  = order quantity * order price), or require a lookup on another table.
+
+* Many systems let you define calculated columns when you define your table, but you need to be aware of the performance implications, particularly when using non-deterministic expressions or functions.
+* YOu can also define calculated columns as regular columns and then maintain them with triggers, but the code to do so may be complex.
+* Calculated columns cause additional overhead in your database system, so use them only when the benefits outweigh the costs.
+* Most of the time, you will want to create an index on the calculated columns to reap some benefits in exchange for increased storage and slower updates.
+* Using views to define calculations is often a desirable alternative to actually storing calculations on a table for cases where indexing does not apply.
+
 ## Relational Algebra
 
 There are eight main operations you can perform in SQL:
