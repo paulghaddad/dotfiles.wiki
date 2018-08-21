@@ -54,6 +54,14 @@ Databases should be normalized.
 * By eliminating redundant data, you eliminate insert, update and delete anomalies.
 * By eliminating redundant data, you minimize the occurrence of inconsistent data.
 
+### Get rid of repeating groups
+
+If you see table attributes such as address1, address2, etc, this is a repeating group.
+
+* A goal of database normalization is the elimination of repeating groups of data and minimizing the schema change.
+* By eliminating repeating groups of data, you can use indexing to prevent accidental duplication of data, and you great simplify any queries needed.
+* Removing repeating groups of data makes the design more flexible because adding a new group simply requires adding another row of data, not changing the table design to add more columns.
+
 ## Relational Algebra
 
 There are eight main operations you can perform in SQL:
