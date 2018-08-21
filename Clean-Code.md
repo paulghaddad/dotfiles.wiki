@@ -80,65 +80,6 @@ The name of a variable, function or class should answer all the big questions: w
 * Shorter names are generally better than longer ones, as long as they are clear.
 * Add no more context to a name than is necessary.
 
-## Smells and Heuristics
-
-### Names
-
-#### Choose Descriptive Names
-
-Don't be too quick to choose a name. Make sure the name is descriptive. Meanings tend to drift as software evolves, so frequently reevaluate the appropriateness of the names you choose.
-
-```
-# Bad Code
-
-def x():
-  q = 0
-  z = 0
-  
-  kk = 0
-  while kk < 10: 
-    if l[z] == 10:
-      q += 10 + (l[z + 1] + l[z + 2])
-      z += 1
-    elif (l[z] + l[z + 1] == 10):
-      q += 10 + l[z + 2]
-      z += 2
-    else:
-      q += l[z] + l[z + 1]
-      z += 2
-
-  return q
-```
-
-```
-# Good code: You can infer what it is doing, and you can even write
-# the missing functions based on this inferred meaning. The magic numbers
-# are no longer there and the algorithm structure is descriptive
-
-def score():
-  score = 0
-  frame = 0
-  frame_number = 0
-
- while frame_number < 10:
-    if is_strike(frame):
-      score += 10 + next_two_balls_for_strike(frame)
-      frame += 1
-    elif is_spare*frame)
-      score += 10 + next_ball_for_spare(frame)
-      frame += 2
-    else:
-      score += two_balls_in_frame(frame)
-      frame += 2
-
-  return score
-
-def _is_strike(frame):
-  return rolls[fame] == 10
-```
-
-The power of carefully chosen names is that they overload the structure of the code with description. The code is exactly what you expect.
-
 # Formatting
 
 ## Principles
@@ -299,4 +240,74 @@ function(a,b) { return a + b }
 
 A team and project should have a consistent set of rules. Once agreed to, stick with them (even if you disagree), because a project should read consistently from one file to the next.
 
-### Uncle Bob's Formatting Rules
+
+***
+
+# Code Smells and Heuristics
+
+## Smells and Heuristics
+
+### General
+
+#### Vertical Separation (G10)
+
+Variables and functions should be defined close to where they are used. Local variables should be declared just above their first usage and should have a small vertical scope. Local variables should not be far away from their usage.
+
+Private functions should be defined just below their first usage. Finding a private function should be just a matter of scanning downward from the first usage.
+
+### Names
+
+#### Choose Descriptive Names (N1)
+
+Don't be too quick to choose a name. Make sure the name is descriptive. Meanings tend to drift as software evolves, so frequently reevaluate the appropriateness of the names you choose.
+
+```
+# Bad Code
+
+def x():
+  q = 0
+  z = 0
+  
+  kk = 0
+  while kk < 10: 
+    if l[z] == 10:
+      q += 10 + (l[z + 1] + l[z + 2])
+      z += 1
+    elif (l[z] + l[z + 1] == 10):
+      q += 10 + l[z + 2]
+      z += 2
+    else:
+      q += l[z] + l[z + 1]
+      z += 2
+
+  return q
+```
+
+```
+# Good code: You can infer what it is doing, and you can even write
+# the missing functions based on this inferred meaning. The magic numbers
+# are no longer there and the algorithm structure is descriptive
+
+def score():
+  score = 0
+  frame = 0
+  frame_number = 0
+
+ while frame_number < 10:
+    if is_strike(frame):
+      score += 10 + next_two_balls_for_strike(frame)
+      frame += 1
+    elif is_spare*frame)
+      score += 10 + next_ball_for_spare(frame)
+      frame += 2
+    else:
+      score += two_balls_in_frame(frame)
+      frame += 2
+
+  return score
+
+def _is_strike(frame):
+  return rolls[fame] == 10
+```
+
+The power of carefully chosen names is that they overload the structure of the code with description. The code is exactly what you expect.
