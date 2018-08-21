@@ -84,7 +84,7 @@ The database system knows how to enforce data integrity when inserting or changi
 
 * Making foreign keys explicit helps ensure data integrity between related tables by ensuring that no child row exists without a matching parent row.
 * Attempting to add a `FOREIGN KEY` constraint in tables that contain data will fail if data exists that violates the constraint.
-* Create an index to cover the `FOREIGN KEY` constraint.d
+* Create an index to cover the `FOREIGN KEY` constraint.
 
 ## Relational Algebra
 
