@@ -103,3 +103,24 @@ Denormalized databases work well under heavy read loads, because the data is pre
 * Refactor the queries to use the denormalized fields.
 
 # Index Design
+
+## Factor in Nulls when creating indexes
+
+When you index a column, you need to consider whether the column contains null values and understand how your database system treats null values in indexes.
+
+In Postgres, nulls are not allowed within a primary key; it also treats null values as being unequal. Therefore, you can create a `UNIQUE` index and insert several null values into the column covered by the `UNIQUE` index. Postgres includes null values in the index, but you can exclude them by defining a `WHERE` predicate:
+
+```
+CREATE INDEX cust_phone_idx
+  ON customers(cust_phone_number)
+  WHERE cust_phone_number IS NOT NULL
+```
+
+Finally, Postgres does not convert a zero-length string to `NULL` or vice versa and considers the two things to be different.
+
+Summary:
+
+* Consider whether a column you want to index will contain null values.
+* If you want to search for null values, but the majority of values in the column are likely to be `NULL`, it is better not to index the column. It may also be an indication that redesign of the table is warranted.
+* When you want to be able to search for values on a column more quickly, but the majority of the values will be `NULL`, build the index without null values if your database supports it.
+* Every database system supports null values in indexes differently. Be sure you understand the options for your database system before considering building an index on a column that may contain null values.
