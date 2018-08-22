@@ -1,4 +1,5 @@
 * [Data Model Design](#data-model-design)
+* [Index Design](#index-design)
 
 ***
 
@@ -100,3 +101,5 @@ Denormalized databases work well under heavy read loads, because the data is pre
 * Decide what data to duplicate and why.
 * Plan how to keep the data in sync.
 * Refactor the queries to use the denormalized fields.
+
+# Index Design
