@@ -88,3 +88,15 @@ It is the business that dictates whether a data model is correct, and you need t
 * Fifth normal form deals with ensuring that all join dependencies are implied by candidate keys, meaning that you should be able to constrain what are valid values for a candidate key based on the individual elements. This can happen only if the key is composite.
 * Six normal form deals with reducing the relations to only one non-key attribute generally, thus resulting in an explosion of tables, but enabling us to never need to define a nullable column.
 * Testing for lossless decomposition can be an effective tool for detecting if your table violates higher normal forms.
+
+## Use denormalization for information warehouses
+
+In normalized data models, performance is usually better because the tables are small enough to fit into the buffer. Because the data is located in a single place, updates and inserts are fast. And because the data is not duplicated, there is less need for heavy-duty `GROUP BY` and `DISTINCT` queries.
+
+These arguments only apply to applications that are write-intensive. For read-heavy applications such as data warehouses, there is likely little to no write load and a high read load. A concern with fully normalized tables is that normalized data means joins between tables. The more joins there are, the more difficult it is for the optimizer to find the best possible execution plan, which hurts the performance of reads.
+
+Denormalized databases work well under heavy read loads, because the data is present in fewer tables and the need for joins is low or non-existent, thus resulting in faster selects. A single table with all the required data also allows for much more efficient index usage. If the columns are indexed properly, results can be filtered and sorted quickly using those indexes without reading the wide table directly. Also, because writes are infrequent, there is no concern about too many indexes dramatically affecting write performance. You can, if necessary, index every column in the table to dramatically improve search and sort performance.
+
+* Decide what data to duplicate and why.
+* Plan how to keep the data in sync.
+* Refactor the queries to use the denormalized fields.
