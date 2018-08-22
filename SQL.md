@@ -86,6 +86,15 @@ The database system knows how to enforce data integrity when inserting or changi
 * Attempting to add a `FOREIGN KEY` constraint in tables that contain data will fail if data exists that violates the constraint.
 * Create an index to cover the `FOREIGN KEY` constraint.
 
+### Make sure table relationships make sense
+
+It is the business that dictates whether a data model is correct, and you need to factor in the application's design. This is often a challenge because people are more likely to allow the application to drive the data model design when it should actually be the other way around. In reality, choose one data model over another usually entails significant changes in how one should design the applications that will use the database. These changes can influence the costs and time to market for the application.
+
+* Carefully examine whether it really makes sense to combine tables that appear to contain similar columns in order to simplify relationships.
+* You can create a join between columns in two tables as long as the data types match (or can be implicitly casted), but a relationship is valid only if the columns are in the same domain. However, it is optimal to have the same data types on both sides of the join.
+* Check whether you are in fact dealing with structured data before including it in your data model. If the data is semi-structured, make the necessary provisions (JSON documents).
+* It is usually helpful to clearly identify the goals of a data model to help you assess whether a given design justifies the added complexity or anomalies due to simplifications and the design of the applications using the data model.
+
 ## Relational Algebra
 
 There are eight main operations you can perform in SQL:
