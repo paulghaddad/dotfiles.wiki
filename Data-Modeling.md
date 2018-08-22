@@ -1,0 +1,90 @@
+* [Data Model Design](#data-model-design)
+
+***
+
+# Data Model Design
+
+A good reference is [Database Design for Mere Mortals](https://www.amazon.com/Database-Design-Mere-Mortals-Hands/dp/0321884493/ref=sr_1_1?ie=UTF8&qid=1534418554&sr=8-1&keywords=database+design+for+mere+mortals)
+
+## Ensure all tables have a primary key
+
+To distinguish every row in a table, it must have a primary key that is unique and not `NULL`. A primary key should have the following characteristics:
+
+* Unique
+* Not Null
+* Should be stable and never need updating
+* Should be as simple as possible, preferring an integer data type over floating point or character data types, and single column over multiple columns.
+
+Primary keys go a long way toward achieving referential integrity. Enforced referential integrity means there must be a matching record in a parent table for every record in a child table with a non-null foreign key.
+
+Compound primary keys should be avoid for the following reasons:
+
+1. When you define a primary key, most databases enforce the definition with a unique index. A unique index on more than one column requires the database to do more work.
+2. Performing a join on a PK is quite common, but doing so on multiple columns in a PK is more complex and slower.
+
+One exception to this is a join table with two FKs that point to the PKs in the related tables. A third column with a generated ID is not necessary because the combination of the two FKs is unique and will be the keys you join against.
+
+Summary:
+
+* All tables should have a column (or set of columns) designated as a primary key.
+* If you are concerned about duplicate values in a non-key column, you can define a unique index on the column to ensure integrity.
+* Use as simple a key as possible, with values that do not need to be updated.
+
+## Eliminate redundant storage of data items
+
+Databases should be normalized.
+
+* A goal of database normalization is the elimination of redundant data and minimizing resource use when processing data.
+* By eliminating redundant data, you eliminate insert, update and delete anomalies.
+* By eliminating redundant data, you minimize the occurrence of inconsistent data.
+
+## Get rid of repeating groups
+
+If you see table attributes such as address1, address2, etc, this is a repeating group.
+
+* A goal of database normalization is the elimination of repeating groups of data and minimizing the schema change.
+* By eliminating repeating groups of data, you can use indexing to prevent accidental duplication of data, and you great simplify any queries needed.
+* Removing repeating groups of data makes the design more flexible because adding a new group simply requires adding another row of data, not changing the table design to add more columns.
+
+## Store only one property per column
+
+It is not a good idea to store more than one property value in a single column (ie storing street, city, state and zip in one column) because that makes it difficult to isolate that property value when performing searches or aggregating values. Fundamentally, you should consider putting important individual properties in their own columns.
+
+* Correct table design assigns each individual property to its own column, because when a column contains multiple properties, searching and grouping become difficult if not impossible.
+* For some applications, the need to filter the parts in columns such as address or phone number may dictate the level of granularity.
+* When you need to reassemble properties for a report or a printed listing, use concatenation.
+
+## Storing calculated data is usually a bad idea
+
+Calculated data may result from the same table (order total  = order quantity * order price), or require a lookup on another table.
+
+* Many systems let you define calculated columns when you define your table, but you need to be aware of the performance implications, particularly when using non-deterministic expressions or functions.
+* YOu can also define calculated columns as regular columns and then maintain them with triggers, but the code to do so may be complex.
+* Calculated columns cause additional overhead in your database system, so use them only when the benefits outweigh the costs.
+* Most of the time, you will want to create an index on the calculated columns to reap some benefits in exchange for increased storage and slower updates.
+* Using views to define calculations is often a desirable alternative to actually storing calculations on a table for cases where indexing does not apply.
+
+## Define foreign keys to protect referential integrity
+
+The database system knows how to enforce data integrity when inserting or changing a table on the "many" side of a relationship or changing or deleting a table on the "one" side of a relationship. You need to ensure that or child rows can be created that contain an invalid or missing parent_id. It it is possible to change the parent record's id in the parent table, you want to be sure that the value propagates (`ON UPDATE CASCADE`) to all related child rows. And if a user attempts to delete a parent row that has related rows in the child table, you want to ensure that either the deletion of the parent row is disallowed, or that all related rows in the child table are also deleted (`ON DELETE CASCADE`).
+
+* Making foreign keys explicit helps ensure data integrity between related tables by ensuring that no child row exists without a matching parent row.
+* Attempting to add a `FOREIGN KEY` constraint in tables that contain data will fail if data exists that violates the constraint.
+* Create an index to cover the `FOREIGN KEY` constraint.
+
+## Make sure table relationships make sense
+
+It is the business that dictates whether a data model is correct, and you need to factor in the application's design. This is often a challenge because people are more likely to allow the application to drive the data model design when it should actually be the other way around. In reality, choose one data model over another usually entails significant changes in how one should design the applications that will use the database. These changes can influence the costs and time to market for the application.
+
+* Carefully examine whether it really makes sense to combine tables that appear to contain similar columns in order to simplify relationships.
+* You can create a join between columns in two tables as long as the data types match (or can be implicitly casted), but a relationship is valid only if the columns are in the same domain. However, it is optimal to have the same data types on both sides of the join.
+* Check whether you are in fact dealing with structured data before including it in your data model. If the data is semi-structured, make the necessary provisions (JSON documents).
+* It is usually helpful to clearly identify the goals of a data model to help you assess whether a given design justifies the added complexity or anomalies due to simplifications and the design of the applications using the data model.
+
+## When 3NF is not enough, normalize more
+
+* Higher normal forms are likely to be already achieved in most data models. Therefore, you need to watch for cases where higher normal forms are explicitly violated. It is more likely for tables that have composite keys or participate in several many-to-many relationships.
+* Fourth normal form can be violated by the special case where all possible combinations of two unrelated attributes on an entity must be enumerated for that entity.
+* Fifth normal form deals with ensuring that all join dependencies are implied by candidate keys, meaning that you should be able to constrain what are valid values for a candidate key based on the individual elements. This can happen only if the key is composite.
+* Six normal form deals with reducing the relations to only one non-key attribute generally, thus resulting in an explosion of tables, but enabling us to never need to define a nullable column.
+* Testing for lossless decomposition can be an effective tool for detecting if your table violates higher normal forms.
