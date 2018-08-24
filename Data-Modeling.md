@@ -150,3 +150,32 @@ B-tree indexes are more common. Postgres has a number of other index types, [ref
 * If an index will not result in the database engine reading less than a minimum percentage of the table, the engine will not use the index.
 * An index only makes sense if the table is large. Most engines load small tables into memory. And once there, searching it goes quickly.
 * When searching multiple indexes, individual indexes on the columns may work, or a [multi-column index](https://www.postgresql.org/docs/10/static/indexes-multicolumn.html) may be needed (see discussion [here](https://www.postgresql.org/docs/10/static/indexes-bitmap-scans.html) and [here](https://www.postgresql.org/docs/10/static/indexes-index-only-scans.html). Also note the order in which the columns are specified in creating a multi-column index matters.
+
+Summary:
+
+* Analyze your data so that the appropriate indexes are created to improve performance.
+* Ensure that the indexes you have created are, in fact, going to be used.
+
+## Use indexes for more than just filtering
+
+Whether or not a column is indexed can affect how efficiently joins between tables get executed. The `JOIN` operation allows the data from a normalized data model to be transformed into a denormalized form for a specific processing purpose. Because `JOIN` operations combine data that is scattered through many tables, thus needing more reads from different pages, they are particularly sensitive to disk seek latencies, so proper indexing can have a great impact on response times.
+
+There are three common join algorithms [see reference](https://www.postgresql.org/docs/9.5/static/planner-optimizer.html):
+
+* Nested loops
+* Hash join
+* Sort-merge join
+
+All process two tables at a time. A SQL query involving more tables requires multiple steps. First, an intermediate result set is built by joining two tables, then that result set is joined with the next table, etc.
+
+### Nest loops join
+
+Think of this as two nested queries: the outer (driving) query fetches the results from one table, and the second query fetches the corresponding data from the other table for each row of the driving query. Nested loops joins, therefore, work best with indexes on the columns being joined. They deliver good performance if the driving query returns a small result set, otherwise the optimizer will likely choose a different join algorithm.
+
+### Hash join
+
+Hash joins load the candidate records from one side of the join into a hash table that can be probed very quickly for each row from the other side of the join. Tuning a hash join requires an entirely different indexing approach from the nested loops join. Because the join is done using the hash table, there is no need to index the columns that are being joined. The only indexes that can improve the performance of a hash join are on columns in the `WHERE` predicate or the `ON` predicate of joins. In fact, that is the only time when a hash join uses an index. Realistically, the performance of hash joins is achieved by reducing the size of the hash table either horizontally (fewer rows) or vertically (fewer columns).
+
+### Sort-merge join
+
+A sort-merge join requires that both sides of the join be sorted by the join predicates. It then combines the two sorted lists like a zipper. In many ways, a sort-merge join is similar to a hash join. Indexing the join predicates alone is useless, but there should be an index for the independent conditions to read all candidate records in one shot. THere is one aspect, however, that is unique to the sort-merge join: the join order does not make any difference, not even for performance. For the other algorithms, the direction of the outer joins (left or right) implies the join order. However, that is not the case for sort-merge joins. THe sort-merge join can even do a full join at the same time.  Although the sort-merge join performs well once the inputs are sorted, it is seldom used because sorting both sides is very expensive. However, if there is an index corresponding to the sort order, the sort operations can be avoided entirely, and the sort-merge is best. Otherwise, the hash join needs to pre-process only one of the join, and is superior in many cases.
