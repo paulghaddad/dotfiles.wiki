@@ -179,3 +179,11 @@ Hash joins load the candidate records from one side of the join into a hash tabl
 ### Sort-merge join
 
 A sort-merge join requires that both sides of the join be sorted by the join predicates. It then combines the two sorted lists like a zipper. In many ways, a sort-merge join is similar to a hash join. Indexing the join predicates alone is useless, but there should be an index for the independent conditions to read all candidate records in one shot. THere is one aspect, however, that is unique to the sort-merge join: the join order does not make any difference, not even for performance. For the other algorithms, the direction of the outer joins (left or right) implies the join order. However, that is not the case for sort-merge joins. THe sort-merge join can even do a full join at the same time.  Although the sort-merge join performs well once the inputs are sorted, it is seldom used because sorting both sides is very expensive. However, if there is an index corresponding to the sort order, the sort operations can be avoided entirely, and the sort-merge is best. Otherwise, the hash join needs to pre-process only one of the join, and is superior in many cases.
+
+Summary:
+
+* Whether or not columns in `WHERE` clauses are included in indexes has an impact on the performance of the query.
+* Whether  or not columns in `SELECT` clauses are indexed can also affect the efficiency of the query.
+* Whether or not a column is indexed can affect how efficiently joins between tables get executed.
+* Indexes can also have an impact on the efficiency of `ORDER BY` clauses.
+* The existence of multiple indexes can have an impact on write operations.
