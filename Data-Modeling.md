@@ -124,3 +124,29 @@ Summary:
 * If you want to search for null values, but the majority of values in the column are likely to be `NULL`, it is better not to index the column. It may also be an indication that redesign of the table is warranted.
 * When you want to be able to search for values on a column more quickly, but the majority of the values will be `NULL`, build the index without null values if your database supports it.
 * Every database system supports null values in indexes differently. Be sure you understand the options for your database system before considering building an index on a column that may contain null values.
+
+## Carefully consider creation of indexes to minimize index and data scanning
+
+A common problem is a lack of indexes or having incorrect indexes, which results in processing more data to find the results of a query. These issues are _index scans_ and _table scans_, which occur when the engine has to scan the index or data pages to find the appropriate records, as opposed to a _seek_, where an index is used to pinpoint the records that are needed for the query.
+
+Queries can use indexes in two ways.
+
+1. Suppose we run `SELECT * FROM users WHERE id = 1`. This will do a unique index seek of the primary key, then enter the table from the index to return everything for the query (in `EXPLAIN`, this will have `INDEX SCAN using...`).
+
+2. If instead we run `SELECT id FROM users WHERE id = 1`, then the engine just needs to reference the index and not enter the table because the index contains the needed data (in `EXPLAIN`, this will have `INDEX ONLY SCAN using...`).
+
+There is also a difference where a value in the index is unique. If it's unique, the engine can refer to the index and stop looking once it finds the value. If it's not unique, such as `SELECT state FROM users WHERE state = 'OH'`, then the engine has to look through the entire index to find all matches.
+
+Be aware that many indexes do not speed up retrieval and can actually slow down updates. A problem is that whenever you update an indexed column, you force an update to one or more "index tables", which means more disk reads and writes. Because indexes are highly organized, making updates to them is often more expensive than the update to the table.
+
+### Types of indexes
+
+B-tree indexes are more common. Postgres has a number of other index types, [referenced here](https://www.postgresql.org/docs/10/static/indexes-types.html).
+
+### Factors to consider when indexing
+
+* If a column is not typically included in a `WHERE` clause, there is little benefit in having it indexed.
+* If a column has low cardinality (a large percentage of the index entries all have the same value), there is little benefit in having it indexed.
+* If an index will not result in the database engine reading less than a minimum percentage of the table, the engine will not use the index.
+* An index only makes sense if the table is large. Most engines load small tables into memory. And once there, searching it goes quickly.
+* When searching multiple indexes, individual indexes on the columns may work, or a [multi-column index](https://www.postgresql.org/docs/10/static/indexes-multicolumn.html) may be needed (see discussion [here](https://www.postgresql.org/docs/10/static/indexes-bitmap-scans.html) and [here](https://www.postgresql.org/docs/10/static/indexes-index-only-scans.html). Also note the order in which the columns are specified in creating a multi-column index matters.
