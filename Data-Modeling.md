@@ -3,9 +3,15 @@
 
 ***
 
+
+
 # Data Model Design
 
+Good references:
+
 A good reference is [Database Design for Mere Mortals](https://www.amazon.com/Database-Design-Mere-Mortals-Hands/dp/0321884493/ref=sr_1_1?ie=UTF8&qid=1534418554&sr=8-1&keywords=database+design+for+mere+mortals)
+
+[Postgres Tutorial](http://www.postgresqltutorial.com)
 
 ## Ensure all tables have a primary key
 
@@ -210,10 +216,6 @@ Summary:
 * Triggers are generally not portable: it is difficult to create a trigger for one DBMS and expect it to run without modification on another DBMS.
 * Use triggers only when absolutely necessary. If possible, ensure that the triggers are idempotent.
 
-# Resources
-
-[Postgres Tutorial](http://www.postgresqltutorial.com)
-
 ## Use a partial index to include or exclude a subset of data
 
 A partial index is a non-clustered index that contains only a subset of the number of rows contained in a table. They are typically much smaller than traditional non-clustered indexes which have a 1:1 ratio between the number of rows in the table and the number of rows in the index. So a partial index can provide both performance and storage advantages because there are fewer rows in the index, and therefore less I/O is required.
@@ -226,4 +228,28 @@ Summary:
 * Partial indexes can be used to implement unique constraints on a subset of rows (ie, `WHERE active = TRUE`).
 * Partial indexes can be used to avoid a sort operation.
 * Consider whether partitioning your table can offer benefit similar to a partial index without the overhead of maintaining another index.
+
+## Use declarative constraints 
+
+SQL constraints provide a way to specify rules for the data in a table. For any data action (Insert, Delete, Update), all constraints are checked. If there are any violations of those constraints, the action is aborted.
+
+* `NOT NULL`
+* `UNIQUE`
+* `PRIMARY KEY`
+* `FOREIGN KEY`
+* `CHECK`
+* `DEFAULT`
+
+There are alternative ways to enforce referential integrity other than constraints. It can be enforced through procedural referential integrity, where rules are checked using procedural code, with the following mechanisms:
+
+* Code in the client application
+* Stored procedures
+* Triggers
+
+It is not a good idea to enforce and maintain referential integrity is the application. Enforcing and maintaining business rules and relationships in the data is part of the data model, and the responsibility belongs to the database. Data rules should be separated from the application.
+
+Summary:
+
+* Consider using constraints to enforce data integrity.
+* The query optimizer can use constraint definitions to build high-performance query execution plans.
 
