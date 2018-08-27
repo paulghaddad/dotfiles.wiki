@@ -187,3 +187,11 @@ Summary:
 * Whether or not a column is indexed can affect how efficiently joins between tables get executed.
 * Indexes can also have an impact on the efficiency of `ORDER BY` clauses.
 * The existence of multiple indexes can have an impact on write operations.
+
+## Be cautious of triggers
+
+Triggers are stored procedures that are run automatically whenever a `DELETE`, `INSERT` or `UPDATE` is performed.
+
+# Resources
+
+[Postgres Tutorial](http://www.postgresqltutorial.com)
