@@ -316,6 +316,51 @@ The power of carefully chosen names is that they overload the structure of the c
 
 #### Choose Names at the Appropriate Level of Abstraction (N2)
 
+Don't pick names that communicate implementation; choose names that reflect the level of abstraction of the class or function you are working in. Each time you make a pass over your code, look for some variable or function that is named at too low a level. Take the opportunity to change those names when you find them.
+
+```
+# Bad
+class Modem:
+
+  # This function is at too low a level of abstraction.
+  # Modems may have other means of being connected.
+  def dial(): 
+    #
+
+  def disconnect():
+    #
+  
+  def send():
+    #
+
+  def receive():
+    #
+
+  def get_connected_phone_number:
+    ##
+
+# Good
+class Modem:
+
+  # Now it's at a higher level of abstraction. The names don't make any
+  # commitments for phone numbers. Other connection strategies will work nicely.
+  def connect(): 
+    #
+
+  def disconnect():
+    #
+  
+  def send():
+    #
+
+  def receive():
+    #
+
+  # This change also affects this function name
+  def get_connected_locator:
+    ##
+```
+
 #### Use Standard Nomenclature Where Possible (N3)
 
 #### Unambiguous Names (N4)
