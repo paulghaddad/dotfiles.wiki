@@ -190,7 +190,25 @@ Summary:
 
 ## Be cautious of triggers
 
-Triggers are stored procedures that are run automatically whenever a `DELETE`, `INSERT` or `UPDATE` is performed.
+Triggers are stored procedures that are run automatically whenever a `DELETE`, `INSERT` or `UPDATE` is performed. In Postgres, you can also use the `PL/pgSQL` languages to run "stored procedures."
+
+In most cases, using database constructs, such as constraints, foreign keys, checks, actions (`CASCADE`, `NO ACTION`, `SET NULL`, `SET DEFAULT`, accomplish the same thing triggers are used for an are more efficient.
+
+[Postgres Reference for contraints/actions](https://www.postgresql.org/docs/10/static/ddl-constraints.html)
+[Postgres Reference for triggers](https://www.postgresql.org/docs/10/static/sql-createtrigger.html)
+
+As with many things in databases, there are several ways of achieving the same results. Although triggers are one approach to maintaining data, they may not be the best, as noted above. However, there are cases where they are appropriate:
+
+* Maintenance of duplicate or derived data: Denormalized databases generally introduce data redundancy. You can keep the data synchronized through triggers.
+* Complex column constraints: If a column constraint depends on other rows within the same table, or rows in other tables, a trigger is the best method for that column constraint.
+* Complex defaults: You can use a trigger to generate default values based on data in other columns, rows or tables.
+* Inter-database referential integrity: When related tables are found in two different databases, you can use triggers to ensure referential integrity across the databases.
+
+Summary:
+
+* Because performance is usually better with constraints and with calculated columns using built-in features when you create a table, using constraints or the built-in features for calculated columns should be the default approach.
+* Triggers are generally not portable: it is difficult to create a trigger for one DBMS and expect it to run without modification on another DBMS.
+* Use triggers only when absolutely necessary. If possible, ensure that the triggers are idempotent.
 
 # Resources
 
