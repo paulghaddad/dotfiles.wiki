@@ -48,7 +48,7 @@ The name of a variable, function or class should answer all the big questions: w
 
 * Methods should have verb or verb phrase names like `post_payment`.
 
-## Don't be cute
+### Don't be cute
 
 ### Pick one word per concept
 
@@ -261,6 +261,8 @@ Private functions should be defined just below their first usage. Finding a priv
 
 Don't be too quick to choose a name. Make sure the name is descriptive. Meanings tend to drift as software evolves, so frequently reevaluate the appropriateness of the names you choose.
 
+The power of carefully chosen names is that they overload the structure of the code with description. That overloading sets the readers' expectations about what the other functions in the module do.
+
 ```
 # Bad Code
 
@@ -311,3 +313,15 @@ def _is_strike(frame):
 ```
 
 The power of carefully chosen names is that they overload the structure of the code with description. The code is exactly what you expect.
+
+#### Choose Names at the Appropriate Level of Abstraction (N2)
+
+#### Use Standard Nomenclature Where Possible (N3)
+
+#### Unambiguous Names (N4)
+
+#### Use Long Names for Long Scopes (N5)
+
+#### Avoid Encodings (N6)
+
+#### Names Should Describe Side-Effects (N7)
