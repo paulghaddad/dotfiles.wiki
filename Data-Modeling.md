@@ -213,3 +213,17 @@ Summary:
 # Resources
 
 [Postgres Tutorial](http://www.postgresqltutorial.com)
+
+## Use a partial index to include or exclude a subset of data
+
+A partial index is a non-clustered index that contains only a subset of the number of rows contained in a table. They are typically much smaller than traditional non-clustered indexes which have a 1:1 ratio between the number of rows in the table and the number of rows in the index. So a partial index can provide both performance and storage advantages because there are fewer rows in the index, and therefore less I/O is required.
+
+[Postgres Documentation](https://www.postgresql.org/docs/10/static/indexes-partial.html)
+
+Summary:
+
+* Partial indexes are useful to preserve space when the index is useful for only a small fraction of the rows.
+* Partial indexes can be used to implement unique constraints on a subset of rows (ie, `WHERE active = TRUE`).
+* Partial indexes can be used to avoid a sort operation.
+* Consider whether partitioning your table can offer benefit similar to a partial index without the overhead of maintaining another index.
+
