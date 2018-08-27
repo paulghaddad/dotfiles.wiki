@@ -3,13 +3,11 @@
 
 ***
 
-
-
 # Data Model Design
 
 Good references:
 
-A good reference is [Database Design for Mere Mortals](https://www.amazon.com/Database-Design-Mere-Mortals-Hands/dp/0321884493/ref=sr_1_1?ie=UTF8&qid=1534418554&sr=8-1&keywords=database+design+for+mere+mortals)
+[Database Design for Mere Mortals](https://www.amazon.com/Database-Design-Mere-Mortals-Hands/dp/0321884493/ref=sr_1_1?ie=UTF8&qid=1534418554&sr=8-1&keywords=database+design+for+mere+mortals)
 
 [Postgres Tutorial](http://www.postgresqltutorial.com)
 
