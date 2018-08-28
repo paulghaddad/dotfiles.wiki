@@ -292,3 +292,17 @@ Summary:
 * ETL tools help you reformat and rearrange imported data so that you can turn it into information.
 * Most database systems offer some level of ETL tools, and there are also commercial tools available.
 
+## Create summary tables and maintain them
+
+Although views can be used to simplify complex queries, depending on the volume of data, there are times when it may be more appropriate to create summary tables.
+
+One way to do this is to create a table that summarizes your data, and write triggers to update the summary table every time something changes in the underlying table(s). However, if these tables are frequently modified, this can be processor intensive.
+
+Another approach is to use a stored procedure to refresh the summary table on a regular basis: delete all existing data rows and reinsert the summarized information.
+
+Summary:
+
+* Storing summarized data can help minimize the processing required for aggregation.
+* Using tables to store the summarized data allows you to index fields containing the aggregated data for more efficient queries on aggregates.
+* Summarization works best on tables that are more or less static. If the source tables change too often, the overhead of summarization may be too great.
+* Triggers can be used to perform summarization, but a stored procedure to rebuild the summary table is usually better.
