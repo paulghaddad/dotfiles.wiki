@@ -1,6 +1,6 @@
 * [Data Model Design](#data-model-design)
 * [Index Design](#index-design)
-* [When you can't change the design](#)
+* [When you can't change the design](#when-you-cant-change-the-design)
 
 ***
 
@@ -253,3 +253,42 @@ Summary:
 * The query optimizer can use constraint definitions to build high-performance query execution plans.
 
 # When you can't change the design
+
+## Use views to simplify what cannot be changed
+
+Views are simply a composition of a table in the form of a predefined SQL query on one or many tables or other views. 
+
+Consider using views in the following situations:
+
+* Solving some denormalization issues.
+* "Normalizing" a table that contains repeating groups.
+* Focus on specific data.
+* To simplify or clarify column names.
+* To bring data together from different tables.
+* To simplify data manipulation.
+* To protect sensitive data.
+* Provide backward compatibility.
+* To customize data.
+* To provide summarizations.
+* To export and import data.
+
+Summary:
+
+* Use views to structure data in a way that users will find natural or intuitive.
+* Use views to restrict access to the data such that users can see (and sometimes modify) exactly what they need and no more. Remember to use `WITH CHECK OPTION` when necessary.
+* Use views to hide and reuse complex queries.
+* Use views to summarize data from various tables that can be used to generate reports.
+* Use views to implement and enforce naming and coding standards, especially when working with legacy database designs that need to be updated.
+
+[Postgres Reference](https://www.postgresql.org/docs/10/static/sql-createview.html)
+
+## Use ETC to turn non-relational data into information
+
+ETL: Extract; Transform; Load. A set of procedures or tools to extract data from an external source. Transform it to conform to relational design rules or to conform to other requirements. Then Load it into your database for further use or analysis.
+
+Summary:
+
+* ETL tools allow you to import non-relational data into your database with less effort.
+* ETL tools help you reformat and rearrange imported data so that you can turn it into information.
+* Most database systems offer some level of ETL tools, and there are also commercial tools available.
+
