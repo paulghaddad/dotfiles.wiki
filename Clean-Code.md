@@ -1,4 +1,5 @@
 * [Meaningful Names](#meaningful-names)
+* [Functions](#functions)
 * [Formatting](#formatting)
 
 
@@ -79,6 +80,34 @@ The name of a variable, function or class should answer all the big questions: w
 * Don't do things like preface all classes with a prefix, like `GSDAddress`.
 * Shorter names are generally better than longer ones, as long as they are clear.
 * Add no more context to a name than is necessary.
+
+# Functions
+
+## Principles
+
+### Small!
+
+### Done One Thing
+
+### One Level of Abstraction per Function
+
+### Switch Statements
+
+### Use Descriptive Names
+
+### Function Arguments
+
+### Have No Side Effects
+
+### Command Query Separation
+
+### Prefer Exceptions to Returning Error Codes
+
+### Don't Repeat Yourself
+
+### Structured Programming
+
+### How Do You Write Functions Like This?
 
 # Formatting
 
