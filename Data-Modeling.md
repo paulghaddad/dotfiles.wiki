@@ -1,5 +1,6 @@
 * [Data Model Design](#data-model-design)
 * [Index Design](#index-design)
+* [When you can't change the design](#)
 
 ***
 
@@ -251,3 +252,4 @@ Summary:
 * Consider using constraints to enforce data integrity.
 * The query optimizer can use constraint definitions to build high-performance query execution plans.
 
+# When you can't change the design
