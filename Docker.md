@@ -13,22 +13,25 @@ docker version
 docker info
 ```
 
-## Execute Docker image
-
-```
-docker run hello-world
-```
-
 ## Docker images
 
 ```
 # List Docker images
-docker image ls  
+docker image ls
+
+# Build image
+docker build -t friendlyname .
+
+# Execute Docker images
+docker run hello-world
 ```
 
 ## Docker containers
 
 ```
+# Run a container; use the -d flag to run the process in the background
+docker run -p 4000:80 friendlyhello
+
 # List all running containers
 docker container ls
 
