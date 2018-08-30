@@ -40,4 +40,7 @@ docker container ls --all
 
 # List all container in quiet mode 
 docker container ls -aq
+
+# Stop a running container
+docker container stop container_id
 ```
