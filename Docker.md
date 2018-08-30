@@ -19,16 +19,22 @@ docker info
 docker run hello-world
 ```
 
-## List Docker images
+## Docker images
 
 ```
-docker image ls
+# List Docker images
+docker image ls  
 ```
 
-## List Docker containers (running, all, all in quiet mode)
+## Docker containers
 
 ```
+# List all running containers
 docker container ls
+
+# List all containers
 docker container ls --all
+
+# List all container in quiet mode 
 docker container ls -aq
 ```
