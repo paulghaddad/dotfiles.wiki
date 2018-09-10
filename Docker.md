@@ -22,7 +22,7 @@ docker image ls
 # Build image
 docker build -t friendlyname .
 
-# Execute Docker images
+# Create Docker images
 docker run hello-world
 ```
 
