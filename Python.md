@@ -17,7 +17,7 @@
 * [Classes](https://github.com/paulghaddad/dotfiles/wiki/Python#classes)
 * [Files and Resources](https://github.com/paulghaddad/dotfiles/wiki/Python#files-and-resources)
 * [Tips](https://github.com/paulghaddad/dotfiles/wiki/Python#tips)
-* [pip](https://github.com/paulghaddad/dotfiles/wiki/Python#pip)
+* [Python Libraries](#python-libraries)
 
 ## Objects
 
@@ -825,7 +825,9 @@ help(math.factorial)
 
 [PDB Commands](https://docs.python.org/3/library/pdb.html)
 
-## pip
+## Python libraries
+
+### pip
 
 ```
 # Basic syntax
