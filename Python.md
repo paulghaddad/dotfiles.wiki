@@ -801,12 +801,14 @@ f = open('filename.txt', mode='rt', encoding='utf-8')
 for line in f:
     print(line)
 f.close()
+```
 
 ### Context Managers
 
 Used for resource clean-up. `open()` returns a context manager, for example.
 
 There is no need to close the file using context managers.
+
 ```
 with open('filename.txt', mode='rt', encoding='utf-8') as f:
     ## process file
