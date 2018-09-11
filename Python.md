@@ -17,6 +17,7 @@
 * [Classes](https://github.com/paulghaddad/dotfiles/wiki/Python#classes)
 * [Files and Resources](https://github.com/paulghaddad/dotfiles/wiki/Python#files-and-resources)
 * [Tips](https://github.com/paulghaddad/dotfiles/wiki/Python#tips)
+* [pip](#pip)
 
 ## Objects
 
@@ -821,3 +822,17 @@ help(math.factorial)
 ```
 
 [PDB Commands](https://docs.python.org/3/library/pdb.html)
+
+## pip
+
+```
+# Basic syntax
+pip install requests
+
+# Upgrading
+pip install --upgrade requests
+
+# Use a specific version
+pip install requests==2.11.1
+pip install requests>=2.9
+```
