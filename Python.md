@@ -17,7 +17,7 @@
 * [Classes](https://github.com/paulghaddad/dotfiles/wiki/Python#classes)
 * [Files and Resources](https://github.com/paulghaddad/dotfiles/wiki/Python#files-and-resources)
 * [Tips](https://github.com/paulghaddad/dotfiles/wiki/Python#tips)
-* [pip](#pip)
+* [pip](https://github.com/paulghaddad/dotfiles/wiki/Python#pip)
 
 ## Objects
 
