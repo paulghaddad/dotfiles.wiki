@@ -837,6 +837,24 @@ pip install requests
 pip install --upgrade requests
 
 # Use a specific version
-pip install requests==2.11.1
-pip install requests>=2.9
+python3.6 -m pip install requests==2.11.1
+python3.6 -m pip install requests>=2.9
+```
+
+### Virtual Environments
+
+Self-contained directory structure that contains the python installation and its additional packages. Since it's self-contained, the libraries and modules in a virtual environment can't conflict with those in the main system or other venvs.
+
+```
+# Create virtual environment
+python3.7 -m venv test-env
+
+# Activate virtual environment
+source test-env/bin/activate
+
+# Inside the environment, you can use pip to manage packages as a standalone command
+pip install requests
+
+# Deactivate virtual environment
+deactivate
 ```
