@@ -8,6 +8,10 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 
 * [JavaScript](https://github.com/paulghaddad/dotfiles/wiki/JavaScript)
 
+## Python
+
+* [Alembic](#alembic)
+
 ## Browsers and HTTP
 
 * [Working the DOM](https://github.com/paulghaddad/dotfiles/wiki/Working-the-DOM)
