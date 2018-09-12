@@ -10,7 +10,7 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 
 ## Python
 
-* [Alembic](#alembic)
+* [Alembic](https://github.com/paulghaddad/dotfiles/wiki/Alembic)
 
 ## Browsers and HTTP
 
