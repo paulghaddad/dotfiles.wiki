@@ -34,3 +34,15 @@ For this Poker program, these are the concepts (Understand phase) that are then 
 * poker(hands) -> hands
 * hand rank, ie hand -> 2 pair, n-kind, straight, flush
 ```
+
+## Poker Problem: creating the high-level interface of the `poker` function
+
+```
+def poker(hands):
+    "Return the best hand: poker([hand,...]) => hand"
+    return max(hands, key=hand_rank)
+
+def hand_rank(hand):
+    # will be implemented later on, for now assume it provides a rank given a hand
+    pass
+```
