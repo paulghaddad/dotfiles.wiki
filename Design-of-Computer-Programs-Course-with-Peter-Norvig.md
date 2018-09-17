@@ -11,3 +11,26 @@
 * The attributes of good programs: correctness; efficiency; generality.
 * A process for thinking about design: going from the uncertain stage of not knowing what the problem is about to working your way through to a good solution.
 * A set of tools for you to use along the way.
+
+## Outlining the problem
+
+We go through the following steps:
+1. **Understand:** Starting with a vague understanding of the problem, we refine our understanding of the problem. 
+2. **Specify:** We specify that into a formal specification of the problem, which is amenable to being coded.
+3. **Design:** We design the solution to the problem, ending up with working code.
+
+In the understanding phase, make a list of the concepts we have to deal with.
+
+For this Poker program, these are the concepts (Understand phase) that are then specified (Specify phase):
+
+```
+# Data to deal with
+* Hands
+* Cards
+* Ranks
+* Suits
+
+# Operations/functions on the data
+* poker(hands) -> hands
+* hand rank, ie hand -> 2 pair, n-kind, straight, flush
+```
