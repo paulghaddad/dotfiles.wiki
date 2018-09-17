@@ -1,5 +1,6 @@
 # Contents
 
+* [Tips](https://github.com/paulghaddad/dotfiles/wiki/Python#tips)
 * [Objects](https://github.com/paulghaddad/dotfiles/wiki/Python#objects)
 * [Functions](https://github.com/paulghaddad/dotfiles/wiki/Python#functions)
 * [Scopes](https://github.com/paulghaddad/dotfiles/wiki/Python#scopes)
@@ -18,6 +19,13 @@
 * [Files and Resources](https://github.com/paulghaddad/dotfiles/wiki/Python#files-and-resources)
 * [Tips](https://github.com/paulghaddad/dotfiles/wiki/Python#tips)
 * [Python Libraries](#python-libraries)
+
+***
+
+## Tips
+
+* `sum`: sum the items in an iterable in a functional style. [Documentation](https://docs.python.org/3/library/functions.html#sum)
+* `max`: return the largest item in an iterable or list of arguments. [Documentation](https://docs.python.org/3/library/functions.html#max)
 
 ## Objects
 
