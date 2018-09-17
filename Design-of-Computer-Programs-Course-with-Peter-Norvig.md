@@ -46,3 +46,7 @@ def hand_rank(hand):
     # will be implemented later on, for now assume it provides a rank given a hand
     pass
 ```
+
+## Testing
+
+Tests are a vital part of software development. Each part of the specification gets turned into a piece of code that implements it and a test that tests it. If you don't have tests you won't have confidence and won't know if later changes break your code. Remember that to be a good programmer you must be a good tester.
