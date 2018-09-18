@@ -112,3 +112,34 @@ Although any of the three would work, a tuple is best. The different components 
 ```
 
 This is exactly what we want as 99995 ranks higher that 33332.
+
+Here's how we can represent a variety of hands using tuples:
+
+```
+# Straight Flush, Jack high (J, 10, 9, 8, 7)
+(8, 11) => 11 represents the Jack high
+
+# Four Aces and a Queen Kicker
+(7, 14, 12)
+
+# Full House, 8s over Kings
+(6, 8, 13)
+
+# Flush, 10-8 high (10, 8, 7, 5, 3)
+(5, [10, 8, 7, 5, 3]) # we need all the cards in the hand to break all possible ties
+
+# Straight, Jack high (J, 10, 9, 8, 7)
+(4, 11)
+
+# Three 7s (7, 7, 7, 5, 2)
+(3, 7, [7, 7, 7, 5, 2]) # may need a tiebreaker if someone else has three 7s and a 5
+
+# Two Pair, Jacks and 3s (J, J, 3, 3, K)
+(2, 11, 3, [13, 11, 11, 3, 3])
+
+# Pair of 2s, Jack high (2, 2, J, 6, 3)
+(1, 2, [11, 6, 3, 2, 2])
+
+# Nothing (7, 5, 4, 3, 2)
+(0, 7, 5, 4, 3, 2)
+```
