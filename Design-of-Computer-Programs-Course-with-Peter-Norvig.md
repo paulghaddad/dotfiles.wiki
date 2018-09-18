@@ -50,3 +50,13 @@ def hand_rank(hand):
 ## Testing
 
 Tests are a vital part of software development. Each part of the specification gets turned into a piece of code that implements it and a test that tests it. If you don't have tests you won't have confidence and won't know if later changes break your code. Remember that to be a good programmer you must be a good tester.
+
+## Testing for Extreme Values
+
+It is important to test the boundaries or extreme values of your program. In this Poker program, testing one hand against itself is an example:
+
+```
+assert poker([fh, fh]) == fh
+```
+
+Other examples are the number of hands passed to the `poker` function. What if 0, 1 or 100 items are passed in? One hand is a good extreme values, because even though Poker is not normally played with one hand, nothing in the specification rules it out. Zero hands is problematic. Nothing is mentioned in the specification, but the `poker` function should return one hand. So in this case, raising an error makes sense (returning `None` is also reasonable). On the other end of the spectrum, testing `poker` with 100 hands ensures it works correctly with a lot of hands.
