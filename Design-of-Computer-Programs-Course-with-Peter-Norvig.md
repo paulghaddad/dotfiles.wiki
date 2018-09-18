@@ -70,3 +70,25 @@ assert poker([fh]) == fh
 # 100 hands
 assert poker([sf] + 99*[fh]) == sf
 ```
+
+## First pass at implementing `hand_rank` function
+
+One way to implement `hand_rank` is for it to return a number indicating the rank. Then the `max` function would be able to use this as the key to compare ranks. We can write the code we wish we had:
+
+```
+def poker(hands):
+  return max(hands, key=hand_rank)
+
+def hand_rank(hand):
+  "Return a value indicating the ranking of a hand."
+  # Extract ranks from the hand  
+  ranks = card_ranks(hand)
+  # Check if it's a straight flush
+  if straight(ranks) and flush(ranks):
+    return 8 # there are 9 possible levels of poker hands, so return 0-8
+  elif kind(4, ranks):
+    return 7
+  ...
+```
+
+This implementation would work for most hands, but not all. A pair of 10s would return the same value as a pair of 9s, even though the former ranks higher.
