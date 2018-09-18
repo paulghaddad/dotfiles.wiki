@@ -60,3 +60,13 @@ assert poker([fh, fh]) == fh
 ```
 
 Other examples are the number of hands passed to the `poker` function. What if 0, 1 or 100 items are passed in? One hand is a good extreme values, because even though Poker is not normally played with one hand, nothing in the specification rules it out. Zero hands is problematic. Nothing is mentioned in the specification, but the `poker` function should return one hand. So in this case, raising an error makes sense (returning `None` is also reasonable). On the other end of the spectrum, testing `poker` with 100 hands ensures it works correctly with a lot of hands.
+
+```
+# Test extreme values
+
+# 1 hand
+assert poker([fh]) == fh
+
+# 100 hands
+assert poker([sf] + 99*[fh]) == sf
+```
