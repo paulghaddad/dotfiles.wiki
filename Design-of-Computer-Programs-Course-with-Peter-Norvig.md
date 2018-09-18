@@ -92,3 +92,23 @@ def hand_rank(hand):
 ```
 
 This implementation would work for most hands, but not all. A pair of 10s would return the same value as a pair of 9s, even though the former ranks higher.
+
+## How to represent the rank
+
+So returning a single integer to represent the rank of a hand won't work because we need to distinguish between hands of the same type. We have some choices on how to go about this. Here's three options:
+
+```
+# Representing 99995 and 33332 (both four of a kinds)
+Using an int: 70905 / 70302
+Using a real number: 7.0905  7.0302
+Using a tuple: (7, 9, 5) / (7, 3, 2)
+```
+
+Although any of the three would work, a tuple is best. The different components of the rank are already split out. Also, tuples can be compared and work in the same lexicographic fashion as strings, being compared left to right:
+
+```
+(7, 9, 5) > (7, 8, 4) => True
+'hello' > 'help' => True
+```
+
+This is exactly what we want as 99995 ranks higher that 33332.
