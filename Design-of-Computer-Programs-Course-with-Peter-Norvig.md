@@ -141,7 +141,7 @@ Here's how we can represent a variety of hands using tuples:
 (1, 2, [11, 6, 3, 2, 2])
 
 # High-card (7, 5, 4, 3, 2)
-(0, 7, 5, 4, 3, 2)
+(0, [7, 5, 4, 3, 2])
 ```
 
 ## Implementing the `hand_rank` function
