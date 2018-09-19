@@ -143,3 +143,20 @@ Here's how we can represent a variety of hands using tuples:
 # Nothing (7, 5, 4, 3, 2)
 (0, 7, 5, 4, 3, 2)
 ```
+
+## Implementing the `hand_rank` function
+
+```
+def hand_rank(hand):
+    ranks = card_ranks(hand)
+    if straight(ranks) and flush(hand):
+        # We only need the high card to break ties
+        # A A A A 4 => (8, 14)
+        return (8, max(ranks)) 
+    elif kind(4, ranks):
+        # kind must return the rank of the kind
+        # 9 9 9 9 3 => (7, 9, 3)
+        return (7, kind(4, ranks), kind(1, ranks))
+```
+
+A couple notes here. We need to make sure our implementation matches the spec we wrote in the section above on representing various hands, considering ties. `#kind` is also noteworthy. We are overloading it's return value in a sense. In the `elif`, we are relying on the fact that it returns a truthy value if there is indeed a kind. Then, we also have it return the card rank of the kind we're searching for. As long as we don't have it return 0 (which is falsy), this approach will work.
