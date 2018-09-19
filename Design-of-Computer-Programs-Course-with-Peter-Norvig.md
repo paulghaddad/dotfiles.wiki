@@ -157,6 +157,21 @@ def hand_rank(hand):
         # kind must return the rank of the kind
         # 9 9 9 9 3 => (7, 9, 3)
         return (7, kind(4, ranks), kind(1, ranks))
+    elif kind(3, ranks) and kind(2, ranks):
+        return (6, kind(3, ranks), kind(2, ranks))
+    elif flush(hand):
+        return (5, ranks)
+    elif straight(ranks):
+        return (4, max(ranks))
+    elif kind(3, ranks):
+        return (3, kind(3, ranks), ranks)
+    elif two_pair(ranks):
+        pairs = two_pair(ranks)
+        return (2, two_pair(ranks), ranks)
+    elif kind(2, ranks):
+        return (1, kind(2, ranks), ranks)
+    else:
+        return (0, ranks)
 ```
 
 A couple notes here. We need to make sure our implementation matches the spec we wrote in the section above on representing various hands, considering ties. `#kind` is also noteworthy. We are overloading it's return value in a sense. In the `elif`, we are relying on the fact that it returns a truthy value if there is indeed a kind. Then, we also have it return the card rank of the kind we're searching for. As long as we don't have it return 0 (which is falsy), this approach will work.
