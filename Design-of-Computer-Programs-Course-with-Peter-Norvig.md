@@ -175,3 +175,5 @@ def hand_rank(hand):
 ```
 
 A couple notes here. We need to make sure our implementation matches the spec we wrote in the section above on representing various hands, considering ties. `#kind` is also noteworthy. We are overloading it's return value in a sense. In the `elif`, we are relying on the fact that it returns a truthy value if there is indeed a kind. Then, we also have it return the card rank of the kind we're searching for. As long as we don't have it return 0 (which is falsy), this approach will work.
+
+Also note that we're writing code as we want it to behave. `kind`, `two_pair`, `straight` and `flush` aren't implemented yet, but we're assuming how they respond to input.
