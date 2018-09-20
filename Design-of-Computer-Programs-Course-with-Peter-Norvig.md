@@ -263,10 +263,12 @@ def kind(n, ranks):
             n_counts[rank] += 1
         else:
             n_counts[rank] = 1
-     for rank, count in n_counts.items():
-        if count == n:
-            return rank
-     return None
+
+    for rank, count in n_counts.items():
+       if count == n:
+           return rank
+    
+    return None
 ```
 
 And this was Norvig's, taking advantage of the `count` method on lists:
