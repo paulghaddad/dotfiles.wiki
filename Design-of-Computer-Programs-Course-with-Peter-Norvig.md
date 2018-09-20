@@ -217,3 +217,32 @@ def card_ranks(cards):
     ranks = ['--23456789TJQKA'.index(r) for r,s in cards]
     return sorted(ranks, reverse=True)
 ```
+
+## Implement `straight` and `flush` functions
+
+Starting with tests first, here's the implementations I came up with for these functions:
+
+```
+# Straight
+
+def straight(ranks):
+    "Return True if the ordered ranks from a 5-card straight"
+    return ranks == [max(ranks) - rank for rank in range(5)]
+
+# Norvig had this solution, which is similar in terms of complexity to mine
+# I like either one
+
+def straight(ranks):
+    "Return True if the ordered ranks from a 5-card straight"
+    return (max(ranks) - min(ranks) == 4 and len(set(ranks)) == 5)
+```
+
+```
+# Flush
+
+def flush(hand):
+    "Return True if all the cards have the same suit"
+    suits = [s for r, s in hand]
+    unique_suits = set(suits)
+    return len(unique_suits) == 1
+```
