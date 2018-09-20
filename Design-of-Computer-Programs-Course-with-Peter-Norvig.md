@@ -246,3 +246,42 @@ def flush(hand):
     unique_suits = set(suits)
     return len(unique_suits) == 1
 ```
+
+## Implement `kind`
+
+This was my solution:
+
+```
+def kind(n, ranks):
+    """
+    Return the first rank that this hand has exactly n of.
+    Return None if there is no n-of-a-kind in the hand.
+    """
+    n_counts = {}
+    for rank in ranks:
+        if rank in n_counts:
+            n_counts[rank] += 1
+        else:
+            n_counts[rank] = 1
+     for rank, count in n_counts.items():
+        if count == n:
+            return rank
+     return None
+```
+
+And this was Norvig's, taking advantage of the `count` method on lists:
+
+```
+def kind(n, ranks):
+    """
+    Return the first rank that this hand has exactly n of.
+    Return None if there is no n-of-a-kind in the hand.
+    """
+    for rank in ranks:
+        if ranks.count(rank) == n:
+            return rank
+
+    return None
+```
+
+This is much, much simpler.
