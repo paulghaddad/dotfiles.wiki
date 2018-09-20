@@ -177,3 +177,43 @@ def hand_rank(hand):
 A couple notes here. We need to make sure our implementation matches the spec we wrote in the section above on representing various hands, considering ties. `#kind` is also noteworthy. We are overloading it's return value in a sense. In the `elif`, we are relying on the fact that it returns a truthy value if there is indeed a kind. Then, we also have it return the card rank of the kind we're searching for. As long as we don't have it return 0 (which is falsy), this approach will work.
 
 Also note that we're writing code as we want it to behave. `kind`, `two_pair`, `straight` and `flush` aren't implemented yet, but we're assuming how they respond to input.
+
+## Implementing the `card_rank` function
+
+Two different approaches to solving this problem:
+  * Dictionary lookup
+  * String lookup
+
+Either works, but the string lookup is simpler.
+
+```
+# Dictionary Lookup
+
+CARD_RANK_TO_VALUES = {
+    '2': 2,
+    '3': 3,
+    '4': 4,
+    '5': 5,
+    '6': 6,
+    '7': 7,
+    '8': 8,
+    '9': 9,
+    'T': 10,
+    'J': 11,
+    'Q': 12,
+    'K': 13,
+    'A': 14
+}
+
+def card_ranks(cards):
+    "Return a list of the ranks, sorted with higher first."
+    ranks = [CARD_RANK_TO_VALUES[r] for r,s in cards]
+    return sorted(ranks, reverse=True)
+
+# String Lookup
+
+def card_ranks(cards):
+    "Return a list of the ranks, sorted with higher first."
+    ranks = ['--23456789TJQKA'.index(r) for r,s in cards]
+    return sorted(ranks, reverse=True)
+```
