@@ -287,3 +287,44 @@ def kind(n, ranks):
 ```
 
 This is much, much simpler.
+
+## Implement `two_pair`
+
+Here's my solution:
+
+```
+def two_pair(ranks):
+    """
+    If there are two pair, return the two ranks as a
+    tuple: (highest, lowest); otherwise return None.
+    """
+    unique_ranks = set(ranks)
+    pairs = []
+    for rank in unique_ranks:
+        if ranks.count(rank) == 2:
+            pairs.append(rank)
+
+    if len(pairs) == 2:
+        return tuple(pairs)
+    else:
+        return None
+```
+
+And here's Norvig's:
+
+```
+def two_pair(ranks):
+    """
+    If there are two pair, return the two ranks as a
+    tuple: (highest, lowest); otherwise return None.
+    """
+    high_pair = kind(2, ranks)
+    low_pair = kind(2, sorted(ranks))
+
+    if high_pair and low_pair and high_pair != low_pair:
+        return (high_pair, low_pair)
+    else:
+        return None
+```
+
+I think that this is defined in terms of `kind`. I think this solution is slightly better because it doesn't do a type conversion on the list.
