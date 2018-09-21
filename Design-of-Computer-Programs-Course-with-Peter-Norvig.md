@@ -319,7 +319,8 @@ def two_pair(ranks):
     tuple: (highest, lowest); otherwise return None.
     """
     high_pair = kind(2, ranks)
-    low_pair = kind(2, sorted(ranks))
+    # reversed returns a iterator object, which must be converted to a list
+    low_pair = kind(2, list(reversed(ranks))) 
 
     if high_pair and low_pair and high_pair != low_pair:
         return (high_pair, low_pair)
