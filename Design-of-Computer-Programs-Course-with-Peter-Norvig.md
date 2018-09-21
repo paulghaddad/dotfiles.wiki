@@ -330,9 +330,9 @@ def two_pair(ranks):
 
 I think that this is defined in terms of `kind`. I think this solution is slightly better because it doesn't do a type conversion on the list.
 
-## Handling low-Ace straights
+## Handling Ace Low straights
 
-We need to handle the case when we have a low-Ace straight: A, 2, 3, 4, 5.
+We need to handle the case when we have a Ace Low straight: A, 2, 3, 4, 5.
 
 There seem to be three functions where we need to make changes:
 * `straight`
@@ -344,3 +344,17 @@ But we should be able to do better by isolating this change to one location.
 **Rule of thumb:** The amount of change to the code should be proportional to the amount of change in the conceptualization.
 
 We have one change in conceptualization (an Ace can be part of a low straight); hence, we should strive to make one change to the code.
+
+## Making the change to handle Ace Low straights
+
+We can isolate this change to the `card_ranks` function:
+
+```
+ACE_LOW_STRAIGHT = [14, 5, 4, 3, 2]
+
+def card_ranks(cards):
+    "Return a list of the ranks, sorted with higher first."
+    ranks = ['--23456789TJQKA'.index(r) for r,s in cards]
+    sorted_ranks = sorted(ranks, reverse=True) # we could also use ranks.sort() to sort in place
+    return [5, 4, 3, 2, 1] if (sorted_ranks == ACE_LOW_STRAIGHT) else sorted_ranks
+``
