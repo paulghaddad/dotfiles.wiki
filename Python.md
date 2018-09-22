@@ -358,13 +358,22 @@ Useful methods:
 * Shallow copy: `set_a.copy()` or `set(set_a)`.
 
 Set algebra methods:
-* Union: `set_a.union(set_b)`.
-* Intersection: `set_a.intersection(set_b)`.
+* Union: `set_a.union(set_b)` or `set_a | set_b`
+* Intersection: `set_a.intersection(set_b)` or `set_a  & set_b`
 * Difference (elements in set_a that aren't in set_b): `set_a.difference(set_b)`.
-* Symmetric Difference (elements that are in set_a and set_b but not both): `set_a.symmetric_difference(set_b)`.
+* Symmetric Difference (elements that are in set_a and set_b but not both): `set_a.symmetric_difference(set_b)` or `set_a ^ set_b`
 * Test whether one set is a subset of another: `set_a.issubset(set_b)`.
 * Test whether one set is a superset of another: `set_a.issuperset(set_b)`.
 * Test whether two sets have no common elements: `set_a.isdisjoint(set_b)`.
+
+Frozensets: Because sets aren't immutable and hashable, they can't can't to other sets. The `frozenset` set type is immutable and hashable, and thus, can be members of other sets:
+
+```
+x = set([1, 2, 3, 1, 3, 5])
+z = frozenset(x)
+x.add(z)
+  => {1, 2, 3, 5, frozenset({1, 2, 3, 5})}
+```
 
 ## Iterables
 
