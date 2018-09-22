@@ -36,6 +36,8 @@ help(math.factorial)
 
 [PDB Commands](https://docs.python.org/3/library/pdb.html)
 
+## Boolean Values and Expressions
+
 ## Objects
 
 Variables are object references. When we assign from one variable to another, we are simply referencing one object with another. The assignment operator always binds to names, it never copies an object by value. **In Python, variables are named references to objects.**
