@@ -17,7 +17,7 @@
 * [Exceptions](https://github.com/paulghaddad/dotfiles/wiki/Python#exceptions)
 * [Classes](https://github.com/paulghaddad/dotfiles/wiki/Python#classes)
 * [Files and Resources](https://github.com/paulghaddad/dotfiles/wiki/Python#files-and-resources)
-* [Tips](https://github.com/paulghaddad/dotfiles/wiki/Python#tips)
+* [Documentation](https://github.com/paulghaddad/dotfiles/wiki/Python#documentation)
 * [Python Libraries](#python-libraries)
 
 ***
@@ -26,6 +26,14 @@
 
 * `sum`: sum the items in an iterable in a functional style. [Documentation](https://docs.python.org/3/library/functions.html#sum)
 * `max`: return the largest item in an iterable or list of arguments. [Documentation](https://docs.python.org/3/library/functions.html#max)
+* To get help on an object at the REPL:
+
+```
+help(math)
+help(math.factorial)
+```
+
+[PDB Commands](https://docs.python.org/3/library/pdb.html)
 
 ## Objects
 
@@ -878,16 +886,15 @@ with open('filename.txt', mode='rt', encoding='utf-8') as f:
     ## process file
 ```
 
-## Tips
+## Documentation
 
-To get help on an object at the REPL:
+You can retrieve the docstring from within Python with `__doc__`: `print(repr(palindrome.__doc__))`
 
-```
-help(math)
-help(math.factorial)
-```
-
-[PDB Commands](https://docs.python.org/3/library/pdb.html)
+Guidelines:
+* Write documentation for every module, class and function using docstrings. Keep them up to date as your code changes.
+* For modules, introduce the contents of the module and any important classes or functions all users should know about.
+* For classes, document behavior, important attributes and subclass behavior in the docstring following the `class` statement.
+* For functions and methods, document every argument, returned value, raised exception and other behaviors in the docstring following the `def` statement.
 
 ## Python libraries
 
