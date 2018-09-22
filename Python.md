@@ -1,6 +1,7 @@
 # Contents
 
 * [Tips](https://github.com/paulghaddad/dotfiles/wiki/Python#tips)
+* [Boolean Values and Expressions](https://github.com/paulghaddad/dotfiles/wiki/Python#objects)
 * [Objects](https://github.com/paulghaddad/dotfiles/wiki/Python#objects)
 * [Functions](https://github.com/paulghaddad/dotfiles/wiki/Python#functions)
 * [Scopes](https://github.com/paulghaddad/dotfiles/wiki/Python#scopes)
