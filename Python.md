@@ -1,7 +1,7 @@
 # Contents
 
 * [Tips](https://github.com/paulghaddad/dotfiles/wiki/Python#tips)
-* [Boolean Values and Expressions](https://github.com/paulghaddad/dotfiles/wiki/Python#objects)
+* [Boolean Values and Expressions](https://github.com/paulghaddad/dotfiles/wiki/Python#boolean-values-and-expressions)
 * [Objects](https://github.com/paulghaddad/dotfiles/wiki/Python#objects)
 * [Functions](https://github.com/paulghaddad/dotfiles/wiki/Python#functions)
 * [Scopes](https://github.com/paulghaddad/dotfiles/wiki/Python#scopes)
@@ -37,6 +37,29 @@ help(math.factorial)
 [PDB Commands](https://docs.python.org/3/library/pdb.html)
 
 ## Boolean Values and Expressions
+
+What is `True` and what is `False`:
+* The numbers `0`, `0.0` and `0+0j` are all `False`; any other number is `True`.
+* The empty string `""` is `False`; all others are `True`.
+* The empty list `[]` is `False`; any other is `True`.
+* The empty dictionary `{}` is `False`; any other is `True`.
+* The empty set `set()` is `False`; any other is `True`.
+* `None` is always `False`.
+
+Comparison operators:
+* Boolean operators: `<`, `<=`, `!=`, etc.
+* Membership in sequences: `in` and `not in`.
+* Object equality: `is` and `not is`.
+
+Expressions that return a Boolean value may be combined into more complex expressions using `and`, `or` and `not`.
+
+```
+if 0 < x and x < 10:
+
+# this can also be written as:
+
+if 0 < x < 10:
+```
 
 ## Objects
 
