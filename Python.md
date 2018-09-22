@@ -250,11 +250,28 @@ You can create a tuple from an iterable series of objects:
 tuple([1, 2, 3]) => (1, 2, 3)
 ```
 
+You can also create tuples from existing ones with `+` and `*`:
+
+```
+x = (1, 2, 3)
+x + x
+  => (1, 2, 3, 1, 2, 3)
+2 * x
+  => (1, 2, 3, 1, 2, 3)
+```
+
 Tuple unpacking:
 
 ```
-# Used to destructure a tuple
+# Used to destructure a tupled
+(a, b) = (1, 2)
+
+# You can just omit the parentheses on the left hand side, too
 a, b = (1, 2)
+
+# Or both sides
+a, b = 1, 2
+
 a => 1
 b => 2
 ```
@@ -265,6 +282,36 @@ You can swap two variables in Python:
 a = 'hello'
 b = 'world'
 a, b = b, a
+```
+
+You can use `*` to absorb any number of elements. The starred element receives all the surplus items as a list; if there are none, it is an empty list.
+
+```
+x = (1, 2, 3, 4)
+a, b, *c = x 
+  a => 1
+  b => 2
+  c => (3, 4)
+
+a, *b, c = x 
+  a => 1
+  b => (2, 3)
+  c => 4
+
+# Lists can also be used as delimiters
+[a, b] = 1, 2
+  a => 1
+  b => 2
+```
+
+Use `list` and `tuple` to convert between lists and tuples:
+
+```
+list((1, 2, 3, 4))
+  => [1, 2, 3, 4]
+
+tuple([1, 2, 3, 4])
+  => (1, 2, 3, 4)
 ```
 
 ## Range
