@@ -358,3 +358,7 @@ def card_ranks(cards):
     sorted_ranks = sorted(ranks, reverse=True) # we could also use ranks.sort() to sort in place
     return [5, 4, 3, 2, 1] if (sorted_ranks == ACE_LOW_STRAIGHT) else sorted_ranks
 ``
+
+## Handling ties
+
+As our program stands, the `poker` function will pick only one hand as the winner, even though there could be ties. To handle this, we _should not_ change `hand_rank`, because it should return the same value for both. Better, we should change the consumer, `poker`, to instead return a list of the winners instead of just one of them. We could also create a new function, such as `poker_with_ties`, but this isn't as good as then what's the point of the `poker` function then. The game of poker should handle ties correctly, and thus, we should modify `poker`.
