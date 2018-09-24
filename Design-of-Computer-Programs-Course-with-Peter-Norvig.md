@@ -362,3 +362,32 @@ def card_ranks(cards):
 ## Handling ties
 
 As our program stands, the `poker` function will pick only one hand as the winner, even though there could be ties. To handle this, we _should not_ change `hand_rank`, because it should return the same value for both. Better, we should change the consumer, `poker`, to instead return a list of the winners instead of just one of them. We could also create a new function, such as `poker_with_ties`, but this isn't as good as then what's the point of the `poker` function then. The game of poker should handle ties correctly, and thus, we should modify `poker`.
+
+First, `poker` currently has the right idea: it goes through the list of hands and returns the max:
+
+```
+def poker(hands):
+    "Return the best hand: poker([hand,...]) => hand"
+    return max(hands, key=hand_rank)
+```
+
+What we want is to return a collection, so let's invent a new function, `allmax`, that does this:
+
+```
+def poker(hands):
+    "Return the best hand: poker([hand,...]) => hand"
+    return allmax(hands, key=hand_rank)
+
+def allmax(iterable, key=None):
+    "Return a list of all items equal to the max of the iterable."
+    max_hand = max(iterable, key=key)
+    max_hands = []
+    for hand in iterable:
+        if key(hand) == key(max_hand):
+            max_hands.append(hand)
+
+    return max_hands
+```
+
+My solution is above. My approach is to find the max value for the key and then filter the iterable by this key. However, I am not accounting for the key being `None`. I need to establish a default by creating a lambda. Also, I can take the approach of going through the iterable, setting a variable to the max hand if it's not set or if it's greater than the current max. Then if it's equal, just appending to it. This is Norvig's solution:
+
