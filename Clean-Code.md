@@ -415,6 +415,16 @@ A better name for that function is `rename_page_and_optionally_all_references`. 
 
 #### Use Long Names for Long Scopes (N5)
 
+The length of a name should be related to the length of the scope. YOu can use very short variable names for tiny scopes, but use longer names for bigger scopes. Variable names like `i` and `j` and find if their scope is short:
+
+```
+def rollmany(n, pins):
+  for i in range(n):
+    g.roll(pins)
+```
+
+This is perfectly clear and would be obfuscated if the variable `i` were replaced with `roll_count`. On the other hand, variables and functions with short names lose their meaning over long distances. So the longer the scope of the name, the longer and more precise the name should be.
+
 #### Avoid Encodings (N6)
 
 #### Names Should Describe Side-Effects (N7)
