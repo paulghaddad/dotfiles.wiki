@@ -427,4 +427,8 @@ This is perfectly clear and would be obfuscated if the variable `i` were replace
 
 #### Avoid Encodings (N6)
 
+Names should not be encoded with type of scope information such as `m_` or `f`.
+
 #### Names Should Describe Side-Effects (N7)
+
+Names should describe everything that a function, variable or class is or does. Don't hide side effects with a name. Don't use a simple verb to describe a function that does more than just that simple action.
