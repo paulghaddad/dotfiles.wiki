@@ -87,9 +87,15 @@ The name of a variable, function or class should answer all the big questions: w
 
 ### Small!
 
+#### Blocks and Indenting
+
 ### Done One Thing
 
+#### Sections within Functions
+
 ### One Level of Abstraction per Function
+
+#### Reading code from top to bottom: The Stepdown Rule
 
 ### Switch Statements
 
@@ -97,11 +103,31 @@ The name of a variable, function or class should answer all the big questions: w
 
 ### Function Arguments
 
+#### Common monadic forms
+
+#### Flag Arguments
+
+#### Dyadic Functions
+
+#### Triads
+
+#### Argument Objects
+
+#### Argument Lists
+
+#### Verbs and Keywords
+
 ### Have No Side Effects
+
+#### Output Arguments
 
 ### Command Query Separation
 
 ### Prefer Exceptions to Returning Error Codes
+
+#### Extract Try/Catch Blocks
+
+#### Error Handling is One Thing
 
 ### Don't Repeat Yourself
 
@@ -275,6 +301,16 @@ A team and project should have a consistent set of rules. Once agreed to, stick 
 # Code Smells and Heuristics
 
 ## Smells and Heuristics
+
+### Functions
+
+#### Too many arguments
+
+#### Output arguments
+
+#### Flag arguments
+
+#### Dead function
 
 ### General
 
