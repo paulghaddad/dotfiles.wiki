@@ -396,6 +396,23 @@ Names are easier to understand if they are based on existing convention or usage
 
 #### Unambiguous Names (N4)
 
+Choose names that make the workings of a function or variable unambiguous. For example:
+
+```
+def do_rename():
+  if refactor_references:
+    rename_references()
+  rename_page()
+
+  path_to_rename.remove_name_from_end()
+  path_to_rename.add_name_to_end()
+  return PathParser.render(path_to_rename)
+```
+
+The name of this function does not say what the function does except in broad and vague terms. This is emphasized by the fact that there is a function named `rename_page` inside the function named `do_rename`! The names don't tell you anything about the difference between the two functions.
+
+A better name for that function is `rename_page_and_optionally_all_references`. This may seem long, but it's only called from one place, so it's explanatory value outweighs the length.
+
 #### Use Long Names for Long Scopes (N5)
 
 #### Avoid Encodings (N6)
