@@ -389,5 +389,42 @@ def allmax(iterable, key=None):
     return max_hands
 ```
 
-My solution is above. My approach is to find the max value for the key and then filter the iterable by this key. However, I am not accounting for the key being `None`. I need to establish a default by creating a lambda. Also, I can take the approach of going through the iterable, setting a variable to the max hand if it's not set or if it's greater than the current max. Then if it's equal, just appending to it. This is Norvig's solution:
+My solution is above. My approach is to find the max value for the key and then filter the iterable by this key. However, I am not accounting for the key being `None`. I need to establish a default by creating a lambda. Also, I can take the approach of going through the iterable, setting a variable to the max hand if it's not set or if it's greater than the current max. Then if it's equal, just appending to it. This is my next iteration, forgetting about using `max` and creating variables that store the current max value for later comparisons.
+
+This allows for an optional `key` parameter as well as avoiding `max`:
+
+```
+def allmax(iterable, key=None):
+    "Return a list of all items equal to the max of the iterable."
+    max_hands, current_max_hand = [], iterable[0]
+    key = key or (lambda x: x)
+
+    for hand in iterable:
+        if key(hand) > key(current_max_hand):
+            current_max_hand = hand
+            max_hands.clear()
+            max_hands.append(hand)
+        elif key(hand) == key(current_max_hand):
+            max_hands.append(hand)
+
+    return max_hands
+```
+
+Finally, here's my final result, taking more inspiration for Norvig's solution:
+
+```
+def allmax(iterable, key=None):
+    "Return a list of all items equal to the max of the iterable."
+    max_hands, max_hand_value = [], None
+    key = key or (lambda x: x)
+
+    for hand in iterable:
+        hand_value = key(hand)
+        if not max_hands or hand_value > max_hand_value:
+            max_hands, max_hand_value = [hand], key(hand)
+        elif hand_value == max_hand_value:
+            max_hands.append(hand)
+
+    return max_hands
+```
 
