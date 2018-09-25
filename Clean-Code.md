@@ -392,6 +392,8 @@ class Modem:
 
 #### Use Standard Nomenclature Where Possible (N3)
 
+Names are easier to understand if they are based on existing convention or usage, such as using the word `Decorator` if you're using that pattern. Your programming language may also have conventions, such as `to_string`.  It's better to follow conventions like these than to invent your own. Teams will often invent their own standard system of names for a particular project, called _ubiquitous language_ by Eric Evans. Your code should use the terms from this language extensively. In short, the more you can use names that are overloaded with special meanings that are relevant to your project, the easier it will be for readers to know what your code is talking about.
+
 #### Unambiguous Names (N4)
 
 #### Use Long Names for Long Scopes (N5)
