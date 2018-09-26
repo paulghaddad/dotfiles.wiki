@@ -428,3 +428,22 @@ def allmax(iterable, key=None):
     return max_hands
 ```
 
+## Dealing hands
+
+Now, let's write a function that will deal a number of hands. Here's my initial solution:
+
+```
+def deal(numhands, n=5, deck=DEFAULT_DECK):
+    """Return a list of numhands of hands consisting of n cards"""
+    dealt_hands = []
+    random.shuffle(deck)
+
+    for i in range(numhands):
+        new_hand = []
+        for j in range(n):
+            new_hand.append(deck.pop(0))
+
+        dealt_hands.append(new_hand)
+
+    return dealt_hands
+```
