@@ -460,3 +460,22 @@ def deal(numhands, n=5, deck=DEFAULT_DECK):
 
     return [deck[i*n:i*n+n] for i in range(numhands)]
 ```
+
+## Dimensions of Programming
+
+In the real world, problems tend to solve not one specific puzzle, but rather occupy a point in an environment that evolves over time. We can plot this evolution on a multi-dimensional space that has a number of dimensions/axes:
+
+* Correctness: does the program do the right thing?
+* Efficiency: does it do it fast enough?
+* Features: what does it do?
+* Elegance: this is not optional; it encompasses a number of attributes (usually ending in "ity"), such as clarity, simplicity and generality.
+
+![Dimensions of Programming](https://github.com/paulghaddad/dotfiles/blob/master/images/design_of_computer_programs_course/dimensions_of_programming.png)
+
+So our program occupies a point in this space. We really want it to be on the right side, where the correctness is high. Over time, the program evolves and moves along some of the other dimensions. For example, if the program is too slow, we have to move it up the efficiency dimensions. Over time, we'll add more features to our program (for example, when we added features for handling ties), so it will also move along that dimension. We'll also like to increase it's elegance without changing the other dimensions. While it doesn't help too much right how, it gives you optionality for the future. It is easier to maintain, adjust, etc. You're buying time in the future by increasing its elegance today.
+
+When considering where to move your program, keep the following maxim from Voltaire in mind:
+
+_The best is the enemy of the good_
+
+If you strive for perfection, you may make a bad engineering tradeoff. Getting to 100% correctness will divert your attention from something else, such as adding more features. Learn to be a good engineer and make good tradeoffs. Always consider the benefits as well as the cost to move along the dimensions. Understand which dimensions are most important for your program at a given point in time and understand the tradeoffs involved.
