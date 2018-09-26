@@ -447,3 +447,16 @@ def deal(numhands, n=5, deck=DEFAULT_DECK):
 
     return dealt_hands
 ```
+
+And here's my second implementation using list comprehensions. Much tidier and instead of using a `for` loop to go through the deck, I slice sets of `n` cards of the deck.
+
+This is better, not only because it's more concise, but because I'm not mutating the deck by popping cards off it.
+
+```
+def deal(numhands, n=5, deck=DEFAULT_DECK):
+    """Return a list of numhands of hands consisting of n cards"""
+    dealt_hands = []
+    random.shuffle(deck)
+
+    return [deck[i*n:i*n+n] for i in range(numhands)]
+```
