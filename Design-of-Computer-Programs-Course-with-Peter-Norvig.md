@@ -479,3 +479,14 @@ When considering where to move your program, keep the following maxim from Volta
 _The best is the enemy of the good_
 
 If you strive for perfection, you may make a bad engineering tradeoff. Getting to 100% correctness will divert your attention from something else, such as adding more features. Learn to be a good engineer and make good tradeoffs. Always consider the benefits as well as the cost to move along the dimensions. Understand which dimensions are most important for your program at a given point in time and understand the tradeoffs involved.
+
+## Refactoring
+
+Refactoring moves us along the elegance dimension without changing the other dimensions. The goal is to make the program clearer and easier to maintain.
+
+For example, this line is violating the Don't Repeat Yourself (DRY) principle:
+
+```
+    elif kind(3, ranks) and kind(2, ranks):
+        return (6, kind(3, ranks), kind(2, ranks))
+```
