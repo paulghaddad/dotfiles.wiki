@@ -357,7 +357,7 @@ def card_ranks(cards):
     ranks = ['--23456789TJQKA'.index(r) for r,s in cards]
     sorted_ranks = sorted(ranks, reverse=True) # we could also use ranks.sort() to sort in place
     return [5, 4, 3, 2, 1] if (sorted_ranks == ACE_LOW_STRAIGHT) else sorted_ranks
-``
+```
 
 ## Handling ties
 
@@ -526,7 +526,7 @@ score   counts
 0       (1, 1, 1, 1, 1)  # High card
 ```
 
-Doing it in this fashion allowed us to realize the following abstraction. The different cards ranks (except for combinations that depend on suit, such as flushes, and order, such as straights, are ordered by their count partition:
+Doing it in this fashion allowed us to realize the following abstraction. The different cards ranks (except for combinations that depend on suit, such as flushes, and order, such as straights) are ordered by the possible partitions of 5:
 
 ```
 (5,)
