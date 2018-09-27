@@ -612,3 +612,11 @@ def hand_rank(hand):
 
     return max(COUNT_RANKINGS[counts], 4*straight + 5*flush), ranks
 ```
+
+## Lessons Learned
+
+1. Start by understanding the problem. Look at the specification and see if it makes sense. If it doesn't, talk to people and try to figure it out. Consider different ways of trying to make sense of it.
+2. Define the pieces of the problem: we had cards, ranks, suits, etc. Figure out everything there is to represent the problem.
+3. Reuse the pieces that you have. We used functions from `random`, etc instead of building it ourselves.
+4. Test. You don't know what your program does unless you can specify it both in terms of the pieces (#2) and the tests that tell you what it is that this program does.
+5. Explore the design space: understand the dimensions of programming (correctness; efficiency; elegance; features), decide where in the design space you want to be, keep moving in the right direction and use good taste to know when to stop.
