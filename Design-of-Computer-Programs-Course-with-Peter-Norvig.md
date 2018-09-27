@@ -526,7 +526,7 @@ score   counts
 0       (1, 1, 1, 1, 1)  # High card
 ```
 
-Doing it in this fashion allowed us to realize the following abstraction. The different cards ranks (except for combinations that depend on suit, such as flushes, and order, such as straights) are ordered by the possible partitions of 5:
+Doing it in this fashion allowed us to realize the following abstraction. The different cards ranks (except for combinations that depend on suit, such as flushes, and order, such as straights) are ordered by the possible partitions of 5. Poker indeed has a name for each possible partition and they are in lexicographic order.
 
 ```
 (5,)
@@ -539,3 +539,47 @@ Doing it in this fashion allowed us to realize the following abstraction. The di
 ```
 
 So this will change the return signature of `hand_rank`, but still return the higher score for the higher hand. We are also returning the ranks in all cases (in the previous version of `hand_rank` we only returned the ranks if they were needed for a tie-breaker).
+
+Here's the final refactored function, which allows us to get rid of `flush`, `straight`, `kind` and `two_pair` because we're operating at a higher level of abstraction (the partitions) and asking separate questions to determine if it's a kind or two pair, etc.
+
+```
+def hand_rank(hand):
+    "Return a value indicating the ranking of a hand."
+    # counts is the count of each rank; rank lists corresponding ranks
+    # E.g, '7 T 7 9 7' => counts = (3, 1, 1); ranks = (7, 10, 9)
+    groups = group(['--23456789TJQKA'.index(r) for r,s in hand])
+    counts, ranks = unzip(groups)
+    if ranks == (14, 5, 4, 3, 2):
+        ranks = (5, 4, 3, 2, 1)
+    straight = len(ranks) == 5 and max(ranks)-min(ranks) == 4
+    flush = len(set([s for r,s in hand])) == 1
+    return (9 if (5,) == counts else
+            8 if straight and flush else
+            7 if (4, 1) == counts else
+            6 if (3, 2) == counts else
+            5 if flush else
+            4 if straight else
+            3 if (3, 1, 1) == counts else
+            2 if (2, 2, 1) == counts else
+            1 if (2, 1, 1, 1) == counts else
+            0), ranks
+
+
+def card_ranks(cards):
+    "Return a list of the ranks, sorted with higher first."
+    ranks = ["--23456789TJQKA".index(r) for r, s in cards]
+    sorted_ranks = sorted(ranks, reverse=True)
+    return [5, 4, 3, 2, 1] if (sorted_ranks == ACE_LOW_STRAIGHT) else sorted_ranks
+
+
+def group(items):
+    """
+    Return a list of [(count, x)...], highest count first, then highest x first.
+    """
+    groups = [(items.count(x), x) for x in set(items)]
+    return sorted(groups, reverse=True)
+
+
+def unzip(pairs):
+    return zip(*pairs)
+```
