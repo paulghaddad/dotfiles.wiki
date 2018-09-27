@@ -583,3 +583,32 @@ def group(items):
 def unzip(pairs):
     return zip(*pairs)
 ```
+
+## One more refactoring
+
+One thing to note is that we can refactor the case statement to a lookup table to simplify the function. In addition, we use different scoring values for the top two hands to allow us to dynamically score straight flushes (4 + 5 = 9); straights (4 + 0 = 4) and flushes (0 + 5 = 5). This greatly reduces the length of the function.
+
+```
+COUNT_RANKINGS = {
+    (5,): 10,
+    (4,1): 7,
+    (3,2): 6,
+    (3,1,1): 3,
+    (2,2,1): 2,
+    (2,1,1,1): 1,
+    (1,1,1,1,1): 0
+}
+
+def hand_rank(hand):
+    "Return a value indicating the ranking of a hand."
+    # counts is the count of each rank; rank lists corresponding ranks
+    # E.g, '7 T 7 9 7' => counts = (3, 1, 1); ranks = (7, 10, 9)
+    groups = group(['--23456789TJQKA'.index(r) for r,s in hand])
+    counts, ranks = unzip(groups)
+    if ranks == (14, 5, 4, 3, 2):
+        ranks = (5, 4, 3, 2, 1)
+    straight = len(ranks) == 5 and max(ranks)-min(ranks) == 4
+    flush = len(set([s for r,s in hand])) == 1
+
+    return max(COUNT_RANKINGS[counts], 4*straight + 5*flush), ranks
+```
