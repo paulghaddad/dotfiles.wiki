@@ -490,3 +490,52 @@ For example, this line is violating the Don't Repeat Yourself (DRY) principle:
     elif kind(3, ranks) and kind(2, ranks):
         return (6, kind(3, ranks), kind(2, ranks))
 ```
+
+Ask yourself: is there a way to refactor this so I'm not repeating myself?
+
+
+A new way to represent the hands
+
+Consider the hand `7, 10, 7, 9, 7`
+
+Instead of ordering the cards and asking is it a full house, is it a flush, etc, the only thing that's really necessary are:
+
+1. The counts of the different types of card ranks:
+2. The cards that correspond to the ranks
+
+```
+# group first returns the three different ranks (3 of a kind and two single cards)
+# group also returns the cards corresponding to the ranks: 3 sevens, 1 ten, 1 nine; sorted biggest first
+
+group(7, 10, 7, 9, 7) => (3, 1, 1), (7, 10, 9)
+```
+
+And here's the refactoring:
+
+```
+score   counts
+9       (5,)             # 5 of a kind
+8                        # Straight Flush
+7       (4, 1)           # 4 of a kind
+6       (3, 2)           # Full House
+5                        # Flush
+4                        # Straight
+3       (3, 1, 1)        # 3 of a kind
+2       (2, 2, 1)        # 2 pair
+1       (2, 1, 1, 1)     # 1 pair
+0       (1, 1, 1, 1, 1)  # High card
+```
+
+Doing it in this fashion allowed us to realize the following abstraction. The different cards ranks (except for combinations that depend on suit, such as flushes, and order, such as straights, are ordered by their count partition:
+
+```
+(5,)
+(4, 1)
+(3, 2)
+(3, 1, 1)
+(2, 2, 1)
+(2, 1, 1, 1)
+(1, 1, 1, 1, 1)
+```
+
+So this will change the return signature of `hand_rank`, but still return the higher score for the higher hand. We are also returning the ranks in all cases (in the previous version of `hand_rank` we only returned the ranks if they were needed for a tie-breaker).
