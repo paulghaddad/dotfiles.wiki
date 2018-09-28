@@ -620,3 +620,29 @@ def hand_rank(hand):
 3. Reuse the pieces that you have. We used functions from `random`, etc instead of building it ourselves.
 4. Test. You don't know what your program does unless you can specify it both in terms of the pieces (#2) and the tests that tell you what it is that this program does.
 5. Explore the design space: understand the dimensions of programming (correctness; efficiency; elegance; features), decide where in the design space you want to be, keep moving in the right direction and use good taste to know when to stop.
+
+# Shuffle Bonus Lesson
+
+## Function types
+
+Functions can be broken down into two types:
+
+* Computing: Also known as pure functions. They take in input and compute a result, without modifying the input. Examples are `sorted` and `sin`.
+* Doing: They take in an input and modify it (and the state of the world). In other words, they perform side effects. Examples are `sort` and `shuffle`.
+
+Benefits of pure functions are:
+
+* Easier to test (one line vs. three in the case below):
+
+```
+# Testing a pure function
+assert sorted([2, 3, 1]) == [1, 2, 3]
+
+# Testing a doing function
+input = [3, 2, 1] # set up state
+input.sort() # call the function
+input == [1, 2, 3] # inspect the state
+
+```
+
+In general, the more functions that _do_ rather than _compute_, the more work we'll have to set up our tests and assert against the results.
