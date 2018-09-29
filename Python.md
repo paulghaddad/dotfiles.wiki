@@ -287,7 +287,7 @@ The `break` keyword exits out of the innermost loop.
 
 Mutable sequences of ordered objects.
 
-## List constructor
+List constructor: 
 
 The list constructor allows us to create lists from other data types:
 
