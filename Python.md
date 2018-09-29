@@ -31,9 +31,23 @@
 * `sum`: sum the items in an iterable in a functional style. [Documentation](https://docs.python.org/3/library/functions.html#sum)
 * `max`: return the largest item in an iterable or list of arguments. [Documentation](https://docs.python.org/3/library/functions.html#max)
 
+### 10 tips for leveling up:
+
+1. Consider the Zen of Python
+2. Follow PEP8
+3. Be familiar with the docs
+4. Write as little code as you can: Strive to make your programs as short and as simple as possible (but no shorter and no simpler) and that you should practice this style of coding as much as you can.
+5. Read as much code as you can.
+6. Use the built-in data structures over all else: Turn first to Python's built-in structures before writing your own classes to hold data. Python's various data types can be combined with nearly unlimited flexibility and have the advantage of years of debugging and optimization.
+7. Dwell on generators and comprehensions: These are core to Pythonic coding. Look at examples of their use and practice them.
+8. Use the standard library
+9. Write as few classes as you can: Write your own classes only if you must. Experienced Pythonistas tend to be very economical with classes, knowing that designing good classes isn't trivial and that any classes they create are also classes they have to test and debug.
+10. Be wary of frameworks.
+
 ### Zen of Python
 
-* Can access with `import this`:
+Can view with `import this`.
+
 * Beautiful is better than ugly.
 * Explicit is better than implicit.
 * Simple is better than complex.
