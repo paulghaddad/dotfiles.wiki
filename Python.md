@@ -287,9 +287,7 @@ The `break` keyword exits out of the innermost loop.
 
 Mutable sequences of ordered objects.
 
-List constructor: 
-
-The list constructor allows us to create lists from other data types:
+List constructor: allows us to create lists from other data types:
 
 ```
 list('paul')
@@ -298,9 +296,9 @@ list('paul')
 
 Useful methods:
 * Slicing: extracts parts of a list `seq[start:stop]`
-** `[:stop]` slices from the beginning to the stop position.
-** `[start:]` slices from the start position to the end.
-** `[:]` is an important idiom for copying a list.
+  * `[:stop]` slices from the beginning to the stop position.  
+  * `[start:]` slices from the start position to the end.
+  * `[:]` is an important idiom for copying a list.
 
 ```
 # Slicing techniques
