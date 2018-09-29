@@ -285,7 +285,7 @@ The `break` keyword exits out of the innermost loop.
 
 ## Lists
 
-Mutable sequences of objects.
+Mutable sequences of ordered objects.
 
 ## List constructor
 
@@ -301,13 +301,46 @@ Useful methods:
 ** `[:stop]` slices from the beginning to the stop position.
 ** `[start:]` slices from the start position to the end.
 ** `[:]` is an important idiom for copying a list.
+
+```
+# Slicing techniques
+# Append list to end of list
+x = [1, 2, 3, 4]
+x[len(x):] = [5, 6, 7]
+=> [1, 2, 3, 4, 5, 6, 7]
+
+# Append list to front of list
+x[0:] = [-1, 0]
+=> [-1, 0, 1, 2, 3, 4, 5, 6, 7]
+
+# Remove elements from list
+x[1:-1] = []
+=> [-1, 7]
+```
+
+* `append`: Add a single element to a list. If this element is another list, it's appended as a sublist:
+
+```
+x = [1, 2, 3, 4]
+y = [5, 6, 7]
+x.append(y) => [1, 2, 3, 4, [5, 6, 7]]
+```
+* `extend` is like `append`, except that it appends lists differently:
+
+```
+x = [1, 2, 3, 4]
+y = [5, 6, 7]
+x.extend(y) => [1, 2, 3, 4, 5, 6, 7]
+```
+
 * Shallow copy a list: `seq.copy()` or `list(seq)`.z
 * Repeat lists using `*`: `seq * 3`
 * Find the position of an element: `seq.index(item) => index or ValueError`
 * Count matching elements: `seq.count(item)`
 * The `in` and `not in` operators test for membership.
-* Delete elements by index: `del seq[index]`.
-* Remove elements by value: `seq.remote(item)`.
+* `max` and `min` to find the largest and smallest elements.
+* Delete elements by index or slice: `del seq[index]` / `del seq[:2].
+* Remove the first instance of an element  by value: `seq.remove(item)`.
 * Insert elements: `seq.insert(index, item)`.
 * Concatenate lists: `list_a + list_b` (results in a new list).
 * In-place extension of lists: `list_a += list_b` or `list_a.extend(list_b)`.
@@ -315,6 +348,21 @@ Useful methods:
 * Sort in-place: `list.sort()` (accepts reverse and key arguments).
 * Sort and return a new list: `sorted(list)`.
 * Reverse and return a new list: `reversed(list)`.
+
+To do a custom sort, pass in a function to the `key` parameter:
+
+```
+my_list = ['add', 'bc', 'cbbb']
+my_list.sort(key=lambda x: len(x))
+=> ['bc', 'add', 'cbbb']
+```
+
+To initialize a list ahead of time, use the `*` operator. This operation is common for working with large lists whose size is known ahead of time. Although you can use `append` to add elements and automatically expand the list as needed, you obtain greater efficiency by using `*` to correctly size the list at the start of the program.
+
+```
+z = [None] * 4
+=> [None, None, None, None]
+```
 
 ## Tuples
 
