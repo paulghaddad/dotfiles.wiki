@@ -362,6 +362,10 @@ z = [None] * 4
 => [None, None, None, None]
 ```
 
+### Summary of List Operations
+
+![Summary of List Operations](https://github.com/paulghaddad/dotfiles/blob/master/images/python/list_operations.png)
+
 ## Tuples
 
 Characteristics:
