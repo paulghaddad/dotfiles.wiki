@@ -113,11 +113,27 @@ def render_page_with_setups_and_teardowns(page_data, is_suite):
 
 #### Blocks and Indenting
 
-Short functions implies that blocks within `if`, `else` and other control statements should be one line long. Each line is likely a function call. This will keep the enclosing function small and add documentary value because the function called in the block can have a descriptive name. This also implies that functions should not hold nested structures. Therefore, the level of indent should not be greater than one or two. 
+Short functions implies that blocks within `if`, `else` and other control statements should be one line long. Each line is likely a function call. This will keep the enclosing function small and add documentary value because the function called in the block can have a descriptive name. This also implies that functions should not hold nested structures. Therefore, the level of indentation should not be greater than one or two. 
 
-### Done One Thing
+### Do One Thing
+
+Functions should only do one thing and do it well!  If a function does only those steps that are one level below the stated name of abstraction, then the function is doing one thing. The entire purpose of a function is to decompose a larger concept into smaller ones.
+
+The code below cannot be extracted into another function at a lower level of abstraction; to do so would be to restate the code without changing its level of abstraction. Thus, this function is doing one thing.
+
+```
+def render_page_with_setups_and_teardowns(page_data, is_suite):
+  # extracting the if statement into another function would merely be restating it
+  # without changing its level of abstraction
+  if is_test_page(page_data):
+    include_setup_and_teardown_pages(page_data, is_suite)    
+
+  return page_data.html()
+```
 
 #### Sections within Functions
+
+It follows from doing one thing well that functions shouldn't be separated into various sections, such as declarations, initializations and computing. This is doing more than one thing
 
 ### One Level of Abstraction per Function
 
