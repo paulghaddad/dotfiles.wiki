@@ -87,7 +87,33 @@ The name of a variable, function or class should answer all the big questions: w
 
 ### Small!
 
+Functions should be very small. Kent Beck writes functions that are 2-4 lines long, each transparently obvious and telling a story.
+
+```
+# Strive to go from this
+def render_page_with_setups_and_teardowns(page_data, is_suite):
+  is_test_page = page_data.has_attribute("Test")
+  if is_test_page:
+    test_page = page_data.get_wiki_page()
+    new_page_content = StringBuffer()
+    include_setup_pages(test_page, new_page_content, is_suite)
+    new_page_content.append(page_data.get_content())
+    include_teardown_pages(test_page, new_page_content, is_suite)
+    page_data.set_content(str(new_page_content))
+
+    return page_data.get_html()
+
+# To this
+def render_page_with_setups_and_teardowns(page_data, is_suite):
+  if is_test_page(page_data):
+    include_setup_and_teardown_pages(page_data, is_suite)    
+
+  return page_data.html()
+```
+
 #### Blocks and Indenting
+
+Short functions implies that blocks within `if`, `else` and other control statements should be one line long. Each line is likely a function call. This will keep the enclosing function small and add documentary value because the function called in the block can have a descriptive name. This also implies that functions should not hold nested structures. Therefore, the level of indent should not be greater than one or two. 
 
 ### Done One Thing
 
