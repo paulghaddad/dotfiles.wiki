@@ -646,3 +646,11 @@ input == [1, 2, 3] # inspect the state
 ```
 
 In general, the more functions that _do_ rather than _compute_, the more work we'll have to set up our tests and assert against the results.
+
+## Office Hours
+
+### Top-down vs. bottom-up design
+
+In this poker program, we built it from the top-down, implementing functions along the way that we wish we had, such as "the winner of the poker program is the hand with the highest rank." Don't be afraid of wishing thinking, pretending a function exists before it's implemented.
+
+The top-down approach is often better when we have an idea of the domain, such as poker in this case. We can program top-down, or outside-in. Other times, we are vague on the domain, and it's better to build bottom-up. We'll build the small pieces that comprise the program and explore how they relate to each other as we build up, learning along the way. With everything in programming: it depends.
