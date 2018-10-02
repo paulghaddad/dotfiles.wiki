@@ -514,11 +514,19 @@ Names should describe everything that a function, variable or class is or does. 
 
 # Boundaries
 
+This chapter covers boundaries in our code, such as third-party packages and components built by other teams in our company.
+
 ## Principles
 
 ### Using Third-Party Code
 
+Strive not to use objects from external code around your system. Instead, encapsulate its use in a client or wrapper class. This will enforce only the methods you want your system to call on the external objects (ie we may not want to delete something from the object). In addition, if the interface to the object ever changes, you'll have to change the code in multiple spots, instead of it being isolated to one.
+
 ### Exploring and Learning Boundaries
+
+Learning third-party code and integrating it is always hard. Instead of experimenting and using such code in production, write tests to explore our understanding of the third-party code: _learning tests._
+
+In learning tests we call the third-party API as we expect to use it in our application. We can do controlled experiments that check our understanding of the portion of the API we use.
 
 ### Learning tests are better than free
 
