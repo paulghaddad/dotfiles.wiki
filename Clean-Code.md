@@ -1,6 +1,7 @@
 * [Meaningful Names](#meaningful-names)
 * [Functions](#functions)
 * [Formatting](#formatting)
+* [Boundaries](#boundaries)
 
 
 ***
@@ -510,3 +511,17 @@ Names should not be encoded with type of scope information such as `m_` or `f`.
 #### Names Should Describe Side-Effects (N7)
 
 Names should describe everything that a function, variable or class is or does. Don't hide side effects with a name. Don't use a simple verb to describe a function that does more than just that simple action.
+
+# Boundaries
+
+## Principles
+
+### Using Third-Party Code
+
+### Exploring and Learning Boundaries
+
+### Learning tests are better than free
+
+### Using code that does not yet exist
+
+### Clean boundaries
