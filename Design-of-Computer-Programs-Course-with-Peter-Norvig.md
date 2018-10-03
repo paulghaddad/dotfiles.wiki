@@ -654,3 +654,24 @@ In general, the more functions that _do_ rather than _compute_, the more work we
 In this poker program, we built it from the top-down, implementing functions along the way that we wish we had, such as "the winner of the poker program is the hand with the highest rank." Don't be afraid of wishing thinking, pretending a function exists before it's implemented.
 
 The top-down approach is often better when we have an idea of the domain, such as poker in this case. We can program top-down, or outside-in. Other times, we are vague on the domain, and it's better to build bottom-up. We'll build the small pieces that comprise the program and explore how they relate to each other as we build up, learning along the way. With everything in programming: it depends.
+
+## Problem Set 1
+
+### Seven Card Stud
+
+Write a function best_hand(hand) that takes a seven card hand as input and returns the best possible 5 card hand. The itertools library has some functions that may help you solve this problem.
+
+My initial solution:
+
+```
+import itertools
+from poker import allmax, hand_rank
+
+
+def best_hand(hand, n=5):
+    """From a 7-card hand, return the best 5 card hand."""
+    five_card_combinations = itertools.combinations(hand, n)
+
+    best_hands = [list(hand) for hand in allmax(five_card_combinations, key=hand_rank)]
+    return best_hands[0]
+```
