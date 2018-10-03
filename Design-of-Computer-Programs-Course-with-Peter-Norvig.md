@@ -675,3 +675,21 @@ def best_hand(hand, n=5):
     best_hands = [list(hand) for hand in allmax(five_card_combinations, key=hand_rank)]
     return best_hands[0]
 ```
+
+Refactored solution:
+
+Key points:
+* The specification only asked me to return the _single_ best hand, not _all_ of them. Thus, `hand_rank`, not `allmax`, is the more appropriate function to use.
+* `combinations` is a better name than `five_card_combinations` because `n` allows the hand size to vary.
+
+```
+import itertools
+from poker import hand_rank
+
+
+def best_hand(hand, n=5):
+    """From a 7-card hand, return the best 5 card hand."""
+    combinations = itertools.combinations(hand, n)
+
+    return max(combinations, key=hand_rank)
+```
