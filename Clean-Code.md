@@ -530,6 +530,10 @@ In learning tests we call the third-party API as we expect to use it in our appl
 
 ### Learning tests are better than free
 
+Learning tests are an easy and isolated way to gain understanding on using an API. They are precise experiments to increase our understanding. They also have a positive effect on investment. When there are package updates or API changes, our tests will tell us if our use will break. Thus, our risk of using it is reduced.
+
+A clean boundary should be supported by a set of outbound tests that exercise the interface the same way the production code does. Without these _boundary tests_ to ease the migration, we might be tempted to stay with the old version longer than we should.
+
 ### Using code that does not yet exist
 
 ### Clean boundaries
