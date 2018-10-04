@@ -338,6 +338,43 @@ function(a,b) { return a + b }
 
 A team and project should have a consistent set of rules. Once agreed to, stick with them (even if you disagree), because a project should read consistently from one file to the next.
 
+# Boundaries
+
+This chapter covers boundaries in our code, such as third-party packages and components built by other teams in our company.
+
+## Principles
+
+### Using Third-Party Code
+
+Strive not to use objects from external code around your system. Instead, encapsulate its use in a client or wrapper class. This will enforce only the methods you want your system to call on the external objects (ie we may not want to delete something from the object). In addition, if the interface to the object ever changes, you'll have to change the code in multiple spots, instead of it being isolated to one.
+
+### Exploring and Learning Boundaries
+
+Learning third-party code and integrating it is always hard. Instead of experimenting and using such code in production, write tests to explore our understanding of the third-party code: _learning tests._
+
+In learning tests we call the third-party API as we expect to use it in our application. We can do controlled experiments that check our understanding of the portion of the API we use.
+
+### Learning tests are better than free
+
+Learning tests are an easy and isolated way to gain understanding on using an API. They are precise experiments to increase our understanding. They also have a positive effect on investment. When there are package updates or API changes, our tests will tell us if our use will break. Thus, our risk of using it is reduced.
+
+A clean boundary should be supported by a set of outbound tests that exercise the interface the same way the production code does. Without these _boundary tests_ to ease the migration, we might be tempted to stay with the old version longer than we should.
+
+### Using code that does not yet exist
+
+THere is another kind of boundary, one that separates the known from the unknown. There are often places where are knowledge drops off the end. Sometimes what is on the other side of the boundary is unknowable (at least right now). 
+
+To mitigate this, we can temporarily define our own interface the way we want it to be. This is usually done by putting a class between the unknown and the code that needs to use it: a client or facade. Thus, we are in control of the client code, and are also focused on what we are trying to accomplish. Moreover, only the facade needs to work out the details of interacting with the boundary. This design also give us a very convenient _seam_ in the code for testing.
+
+[See this video for testing boundaries](https://thoughtbot.com/upcase/videos/testing-interaction-with-3rd-party-apis)
+
+### Clean boundaries
+
+Interesting things happen at boundaries, and change is one of those things. Good software designs accommodate change without huge investments and rework. When we use code that is out of our control, special care must be taken to protect our investment and make sure future change is not too costly.
+
+Code at the boundaries needs clear separation and tests that define expectations. We should avoid letting too much of our code know about the third-party particulars. It's better to depend on something you control than on something you don't control, test it and end up controlling you.
+
+We manage these boundaries by having very few places in the code that refer to them. We may wrap them around a wrapper class or may use a class (adapter) to convert from our perfect interface to the provided interface. Either way, our code speaks to us better and promotes internally consistent usage across the boundary, and has fewer maintenance points when the third-party code changes.
 
 ***
 
@@ -357,11 +394,22 @@ A team and project should have a consistent set of rules. Once agreed to, stick 
 
 ### General
 
+#### Incorrect behavior at the boundaries (G3)
+
+Code should behave correctly. The problem is that we seldom realize just how complicated correct behavior is. Developers often write functions that they think will work, and then trust their intuition rather than going to the effort to prove that their code works in all the corner and boundary cases.
+
+There is no replacement for due diligence. Every boundary condition, every corner case, every quirk and exception represents something that can confound an elegant and intuitive algorithm. Don't rely on your intuition. **Look for every boundary condition and write a test for it.**
+
+
 #### Vertical Separation (G10)
 
 Variables and functions should be defined close to where they are used. Local variables should be declared just above their first usage and should have a small vertical scope. Local variables should not be far away from their usage.
 
 Private functions should be defined just below their first usage. Finding a private function should be just a matter of scanning downward from the first usage.
+
+#### Encapsulate boundary conditions (G33)
+
+Boundary conditions are hard to keep track of. Put the processing for them in one place. Don't let them leak all over the code.
 
 ### Names
 
@@ -512,40 +560,3 @@ Names should not be encoded with type of scope information such as `m_` or `f`.
 
 Names should describe everything that a function, variable or class is or does. Don't hide side effects with a name. Don't use a simple verb to describe a function that does more than just that simple action.
 
-# Boundaries
-
-This chapter covers boundaries in our code, such as third-party packages and components built by other teams in our company.
-
-## Principles
-
-### Using Third-Party Code
-
-Strive not to use objects from external code around your system. Instead, encapsulate its use in a client or wrapper class. This will enforce only the methods you want your system to call on the external objects (ie we may not want to delete something from the object). In addition, if the interface to the object ever changes, you'll have to change the code in multiple spots, instead of it being isolated to one.
-
-### Exploring and Learning Boundaries
-
-Learning third-party code and integrating it is always hard. Instead of experimenting and using such code in production, write tests to explore our understanding of the third-party code: _learning tests._
-
-In learning tests we call the third-party API as we expect to use it in our application. We can do controlled experiments that check our understanding of the portion of the API we use.
-
-### Learning tests are better than free
-
-Learning tests are an easy and isolated way to gain understanding on using an API. They are precise experiments to increase our understanding. They also have a positive effect on investment. When there are package updates or API changes, our tests will tell us if our use will break. Thus, our risk of using it is reduced.
-
-A clean boundary should be supported by a set of outbound tests that exercise the interface the same way the production code does. Without these _boundary tests_ to ease the migration, we might be tempted to stay with the old version longer than we should.
-
-### Using code that does not yet exist
-
-THere is another kind of boundary, one that separates the known from the unknown. There are often places where are knowledge drops off the end. Sometimes what is on the other side of the boundary is unknowable (at least right now). 
-
-To mitigate this, we can temporarily define our own interface the way we want it to be. This is usually done by putting a class between the unknown and the code that needs to use it: a client or facade. Thus, we are in control of the client code, and are also focused on what we are trying to accomplish. Moreover, only the facade needs to work out the details of interacting with the boundary. This design also give us a very convenient _seam_ in the code for testing.
-
-[See this video for testing boundaries](https://thoughtbot.com/upcase/videos/testing-interaction-with-3rd-party-apis)
-
-### Clean boundaries
-
-Interesting things happen at boundaries, and change is one of those things. Good software designs accommodate change without huge investments and rework. When we use code that is out of our control, special care must be taken to protect our investment and make sure future change is not too costly.
-
-Code at the boundaries needs clear separation and tests that define expectations. We should avoid letting too much of our code know about the third-party particulars. It's better to depend on something you control than on something you don't control, test it and end up controlling you.
-
-We manage these boundaries by having very few places in the code that refer to them. We may wrap them around a wrapper class or may use a class (adapter) to convert from our perfect interface to the provided interface. Either way, our code speaks to us better and promotes internally consistent usage across the boundary, and has fewer maintenance points when the third-party code changes.
