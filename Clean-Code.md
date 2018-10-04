@@ -536,4 +536,16 @@ A clean boundary should be supported by a set of outbound tests that exercise th
 
 ### Using code that does not yet exist
 
+THere is another kind of boundary, one that separates the known from the unknown. There are often places where are knowledge drops off the end. Sometimes what is on the other side of the boundary is unknowable (at least right now). 
+
+To mitigate this, we can temporarily define our own interface the way we want it to be. This is usually done by putting a class between the unknown and the code that needs to use it: a client or facade. Thus, we are in control of the client code, and are also focused on what we are trying to accomplish. Moreover, only the facade needs to work out the details of interacting with the boundary. This design also give us a very convenient _seam_ in the code for testing.
+
+[See this video for testing boundaries](https://thoughtbot.com/upcase/videos/testing-interaction-with-3rd-party-apis)
+
 ### Clean boundaries
+
+Interesting things happen at boundaries, and change is one of those things. Good software designs accommodate change without huge investments and rework. When we use code that is out of our control, special care must be taken to protect our investment and make sure future change is not too costly.
+
+Code at the boundaries needs clear separation and tests that define expectations. We should avoid letting too much of our code know about the third-party particulars. It's better to depend on something you control than on something you don't control, test it and end up controlling you.
+
+We manage these boundaries by having very few places in the code that refer to them. We may wrap them around a wrapper class or may use a class (adapter) to convert from our perfect interface to the provided interface. Either way, our code speaks to us better and promotes internally consistent usage across the boundary, and has fewer maintenance points when the third-party code changes.
