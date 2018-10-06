@@ -468,6 +468,8 @@ for i, v in t:
 
 Mutable mappings of keys to values.
 
+Starting in Python 3.6, dictionaries preserve the order the keys were created and return them in that order (ie, if you use the `keys` method).
+
 Useful methods:
 * Constructor: `dict()`. Can pass in a list a key-value tuples or keyword arguments.
 * Shallow copy: `dictionary.copy()`or pass an existing dictionary to the `dict()` constructor.
@@ -475,6 +477,10 @@ Useful methods:
 * Iterate by unpacking a tuple: `for k, v in dictionary`.
 * Test for membership: `in` and `not in` operators.
 * Remove an element by key: `del dictionary[key]`.
+* Safely get a key's value and provide an optional default: `get(key, default)`.
+* Safely get a key's value and _set_ the default if it's not in the dictionary: `setdefault(key, default)`.
+
+![Dictionary Operations](https://github.com/paulghaddad/dotfiles/blob/master/images/python/dictionary_operations.png)
 
 ## Sets
 
