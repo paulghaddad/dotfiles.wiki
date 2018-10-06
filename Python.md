@@ -15,6 +15,7 @@
 * [Comprehensions](https://github.com/paulghaddad/dotfiles/wiki/Python#comprehensions)
 * [Sets](https://github.com/paulghaddad/dotfiles/wiki/Python#sets)
 * [Iterables](https://github.com/paulghaddad/dotfiles/wiki/Python#iterables)
+* [Generators](https://github.com/paulghaddad/dotfiles/wiki/Python#generators)
 * [Modules](https://github.com/paulghaddad/dotfiles/wiki/Python#modules)
 * [Command Line](https://github.com/paulghaddad/dotfiles/wiki/Python#command-line)
 * [Exceptions](https://github.com/paulghaddad/dotfiles/wiki/Python#exceptions)
@@ -673,6 +674,22 @@ Useful functions:
 * `count()`
 * `islice()`
 * `chain()`
+
+## Generators
+
+### Generator Expressions
+
+Similar to list comprehensions, except they allow you to later iterate over the generator object to use less memory:
+
+```
+x = [1, 2, 3, 4]
+x_squared = (item * item for item in x)
+
+for square in x_squared:
+  print(square)
+
+=> 1, 4, 9, 16
+```
 
 ## Modules
 
