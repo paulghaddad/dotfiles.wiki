@@ -31,6 +31,11 @@
 * `sum`: sum the items in an iterable in a functional style. [Documentation](https://docs.python.org/3/library/functions.html#sum)
 * `max`: return the largest item in an iterable or list of arguments. [Documentation](https://docs.python.org/3/library/functions.html#max)
 
+### Useful components of the Python Standard library
+
+* The [OrderedDict](https://docs.python.org/3.7/library/collections.html#collections.OrderedDict) class that remembers the order entries were added.
+* The [Counter](https://docs.python.org/3.7/library/collections.html#collections.Counter) class that implements a cache-like interface.
+
 ### 10 tips for leveling up:
 
 1. Consider the Zen of Python
