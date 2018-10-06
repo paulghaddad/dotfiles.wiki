@@ -12,6 +12,7 @@
 * [Tuples](https://github.com/paulghaddad/dotfiles/wiki/Python#tuples)
 * [Range](https://github.com/paulghaddad/dotfiles/wiki/Python#range)
 * [Dictionaries](https://github.com/paulghaddad/dotfiles/wiki/Python#dictionaries)
+* [Comprehensions](https://github.com/paulghaddad/dotfiles/wiki/Python#comprehensions)
 * [Sets](https://github.com/paulghaddad/dotfiles/wiki/Python#sets)
 * [Iterables](https://github.com/paulghaddad/dotfiles/wiki/Python#iterables)
 * [Modules](https://github.com/paulghaddad/dotfiles/wiki/Python#modules)
@@ -486,6 +487,23 @@ Useful methods:
 * Safely get a key's value and _set_ the default if it's not in the dictionary: `setdefault(key, default)`.
 
 ![Dictionary Operations](https://github.com/paulghaddad/dotfiles/blob/master/images/python/dictionary_operations.png)
+
+## Comprehensions
+
+A one line for-loop to create a new list or dictionary from a sequence. 
+
+```
+x_squared = [item * item for item in x if item > 2]
+
+x_squared_dict = {item: item * item for item in x}
+
+# You can use do nested loops in comprehensions
+
+x = ['A', 'B', 'C']
+y = ['1', '2', '3']
+
+comp = [x+y for letter in x for number in y] => ['A1', 'A2', 'A3', 'B1', 'B2', 'B3', 'C1', 'C2', 'C3']
+```
 
 ## Sets
 
