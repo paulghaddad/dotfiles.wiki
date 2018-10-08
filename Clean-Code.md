@@ -185,9 +185,23 @@ Choosing descriptive names will clarify the design of the module in your mind an
 
 ### Function Arguments
 
+Ideally, a function has zero arguments (say achieved through the use of instance variables so you don't have to pass arguments into functions). Next best is one. Try to avoid three or more when possible.
+
+Arguments are even harder from a testing perspective. You have to write tests for every possible combination of arguments.
+
 #### Common monadic forms
 
+There are three common 1-argument forms:
+
+1. Asking a question about the argument: `file_exist(file.txt)`.
+2. Operating on the argument, transforming it and _returning_ it.
+3. It's an event, where there's no output. The overall program is meant to interpret the function call as an event and use the argument to alter the state of the system.
+
+Regardless of which case it is, choose function names that make the distinction clear.
+
 #### Flag Arguments
+
+Flag arguments are a terrible practice because it complicates the signature of the method and by definition has the function do more than one thing. Avoid if possible and just use two functions instead (say if the flag is a Boolean.
 
 #### Dyadic Functions
 
