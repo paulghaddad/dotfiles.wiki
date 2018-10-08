@@ -746,6 +746,6 @@ With ~20 billion, we aren't sure if the brute force approach is possible, we nee
 
 When analyzing approaches, we need to think in terms of these contour maps. We need to know where we are and if we need to travel down into a lower space. But we also need to know when to stop, where the approach is in a space where we can arrive at a solution in a timely fashion. We don't want to waste time trying to go any lower than we need to.
 
-![Contour Map of Possibilities](https://github.com/paulghaddad/dotfiles/commit/8c399fedbba28cc64a7ebcb138369f3f00ee6d86#diff-564ebe35b0b6af2b4baa4056aeb126b4)
+![Contour Map of Possibilities](https://github.com/paulghaddad/dotfiles/blob/master/images/design_of_computer_programs_course/contour-map.png)
 
 
