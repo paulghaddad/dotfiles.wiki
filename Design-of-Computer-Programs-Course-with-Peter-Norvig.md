@@ -726,11 +726,14 @@ Doing this deductively will require us to be very clever and it's more challengi
 
 We will start with trying the Englishman in House 1:
 
-Englishman <=> House 1
+`Englishman <=> House 1`
 
 What this means is that the Spaniard can _only_ be in Houses 2-5.
 
 Now, how many different permutations are there for this first assignment? (Englishman <=> House 1)
 
-_Answer_: `5! = 5 * 4 * 3 * 2 * 1 = 120` possibilities. If we assign the Englishman to House 1, then that leaves four possibilities for the second house, then if we fix another nationality in the second house, that leaves three possibilities for the third house, etc.
+_Answer:_ `5! = 5 * 4 * 3 * 2 * 1 = 120` possibilities. If we assign the Englishman to House 1, then that leaves four possibilities for the second house, then if we fix another nationality in the second house, that leaves three possibilities for the third house, etc.
 
+Now, let's extend this further and determine the number of possibilities if we consider all give property groups (nationality; color; pet; drink; smoke):
+
+_Answer:_ `5! ** 5` because each property has `5!` possibilities and we need to multiply the number of possibilities for each property times the number of possibilities for each other property. This is approximately 20 billion possibilities!
