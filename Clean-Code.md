@@ -205,13 +205,52 @@ Flag arguments are a terrible practice because it complicates the signature of t
 
 #### Dyadic Functions
 
+While not evil, functions with two arguments are more challenging to use than ones with a single argument. We first need to understand what both arguments are, and often there is no natural ordering.
+
+For example, two arguments to create a point object makes sense because it is natural to have two Cartesian coordinates, ordered `x, y`:
+
+```
+point = Point(1, 2)
+```
+
+But consider asserts; it is difficult to understand which argument comes first:
+
+```
+assert(expected, actual)
+```
+
 #### Triads
+
+Three-argument functions should almost always be avoided.
 
 #### Argument Objects
 
+When a function needs more than 2 or 3 arguments, it is likely that some of those arguments can be wrapped into a class of their own:
+
+```
+def make_circle(x, y, radius):
+  // 
+
+point = Point(center)
+def make_circle(point, radius):
+ //
+```
+
+The concept of `point` above is a concept all its own and it make sense to pass it in as a single object. When groups of variables are passed together, they are likely part of a concept that deserves a name of its own.
+
 #### Argument Lists
 
+If variable arguments are all treated identically, they are actually considered a single unit. So the following functions have 1, 2 and 3 arguments:
+
+```
+monad(*args)
+dyad(name, *args)
+triad(name, count, *args)
+```
+
 #### Verbs and Keywords
+
+Choosing good names for a function can go a long way toward explaining the intent of the function and the order and intent of the arguments. In the case of a monad, the function and argument should form a nice verb/noun pair: `write_field(name)`. This tells us the "name" thing is being "written" with this function; it also hints that `name` is a field.
 
 ### Have No Side Effects
 
