@@ -785,7 +785,9 @@ So `[1, 2, 3, 4, 5]` above is only one of the possible combinations. We can crea
 
 ```
 houses = [1, 2, 3, 4, 5]
-orderings = itertools.permutations(houses, 5) # all possible permutations of house orderings
+
+# all possible permutations of house orderings
+orderings = itertools.permutations(houses, 5)
 
 for ('red', 'green', 'ivory', 'yellow', 'blue') in orderings:
   ///
