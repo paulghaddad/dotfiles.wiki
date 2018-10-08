@@ -748,4 +748,45 @@ When analyzing approaches, we need to think in terms of these contour maps. We n
 
 ![Contour Map of Possibilities](https://github.com/paulghaddad/dotfiles/blob/master/images/design_of_computer_programs_course/contour-map.png)
 
+### How to design our assignments
 
+There are three possibilities that come to mind for designing how properties are assigned to houses:
+
+```
+# Approach 1
+
+# The five houses are stored in an array:
+houses = [house1, house2, ...]
+
+# We assign a property to each house, which in turn is a set
+houses[1].add('red')  # house_1 = set('red',...)
+
+# Approach 2
+
+# Instead of a set, each house is a class with attributes mapped to each of the five properties
+houses[1].color = 'red'
+
+# Approach 3
+
+# We simply assign red to the value 1
+
+red = 1
+```
+
+Although all three approaches can work, the third approach is the simplest, so we'll try to run with this to start.
+
+The third approach will require us to manage the groupings, whereas the first two approaches do it for us. Here's one way we can manage the groupings for the third approach:
+
+```
+('red', 'green', 'ivory', 'yellow', 'blue') = [1, 2, 3, 4, 5]
+```
+
+So `[1, 2, 3, 4, 5]` above is only one of the possible combinations. We can create a skeleton program that will assign the color properties to all possibilities of house orderings:
+
+```
+houses = [1, 2, 3, 4, 5]
+orderings = itertools.permutations(houses, 5) # all possible permutations of house orderings
+
+for ('red', 'green', 'ivory', 'yellow', 'blue') in orderings:
+  ///
+```
