@@ -138,9 +138,40 @@ It follows from doing one thing well that functions shouldn't be separated into 
 
 ### One Level of Abstraction per Function
 
+Statements within functions should be at the same level of abstractions to ensure they are doing one thing. Mixing levels of abstraction within a function is always confusing and readers may be unable to tell whether a particular expression is an essential concept or a detail. Worse, it leads to more details accruing to the function over time.
+
 #### Reading code from top to bottom: The Stepdown Rule
 
+Code should read like a top-down narrative. Every function should be followed by those at the next level of abstraction so that we can read the program, descending one level of abstraction at a time as we read the list of functions. Following this rule also keeps code at a single level of abstraction, and also keeping functions short and making sure they do one thing.
+
+Check out Example 3-7 on page 50-51; each function introduces the next, and each function remains at a consistent level of abstraction.
+
 ### Switch Statements
+
+It's hard to make small switch statements because they always do `N` things. Sometimes they are necessary, and when they are, we can make sure each switch statement is buried in a low-level class and is never repeated, through polymorphism.
+
+```
+# Problems with this function:
+# 1. It's large, and when new employee types are added, it
+# will grow.
+# 2. It does more than one thing
+# 3. It violates the single responsibility principle because
+# there is more than one reason for it to change.
+# 4. It violates the Open-Closed principle because
+# it must change whenever new types are added
+# 5. Other functions will have to take on the switch structure,
+# such as `is_payday` or `deliver_pay`, because they are dependent on the class
+
+def calculate_pay(employee):
+  if e.type == 'COMMISSIONED':
+    return calculate_commissioned_pay(employee)
+  elif e.type == 'HOURLY':
+    return calculate_hourly_pay(employee)
+  elif e.type == 'SALARIED':
+    return calculate_salaried_pay(employee)
+```
+
+The solution is to use polymorphism to send messages to the different subclass types, which can handle the message.
 
 ### Use Descriptive Names
 
