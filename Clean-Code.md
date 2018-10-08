@@ -175,6 +175,14 @@ The solution is to use polymorphism to send messages to the different subclass t
 
 ### Use Descriptive Names
 
+Choose good names for small functions that do one thing. The smaller and more focused a function is, the easier it is to choose a descriptive name. This will also allow you to follow Ward's principle:
+
+> You know you are working on clean code when each routine turns out to be pretty much what you expected.
+
+Don't be afraid to make a long name. A long descriptive name is better than a short enigmatic name, and it is also better than a comment.
+
+Choosing descriptive names will clarify the design of the module in your mind and help you to improve it. It is not uncommon that hunding for a good name results in a favorable restructuring of your code. Also be consistent in your names, using similar phrases, such as `include_...`, for similar functions.
+
 ### Function Arguments
 
 #### Common monadic forms
