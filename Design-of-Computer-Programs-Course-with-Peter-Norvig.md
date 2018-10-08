@@ -736,4 +736,16 @@ _Answer:_ `5! = 5 * 4 * 3 * 2 * 1 = 120` possibilities. If we assign the English
 
 Now, let's extend this further and determine the number of possibilities if we consider all give property groups (nationality; color; pet; drink; smoke):
 
-_Answer:_ `5! ** 5` because each property has `5!` possibilities and we need to multiply the number of possibilities for each property times the number of possibilities for each other property. This is approximately 20 billion possibilities!
+_Answer:_ `5! ** 5` because each property has `5!` possibilities and we need to multiply the number of possibilities for each property times the number of possibilities for each other property. This is approximately 24.9 billion possibilities!
+
+### Analyzing this Brute Force Approach
+
+So is it possible for us to reach a solution in a timely fashion with our computing resources? Our computers can perform ~1 billion calculations per second, assuming we aren't wasting resources. So we're in this middle ground. If there were only 1 million possibilities, we could definitely do the brute force approach; if there were 5 trillion possibilities, we definitely could not. 
+
+With ~20 billion, we aren't sure if the brute force approach is possible, we need to refine the result to determine is it's possible. Consider the space of solutions in terms of execution time as a contour map. We are happy in the millions space and unhappy in the trillions. In the trillions, we'd need to find a path back into the other spaces. We're unsure in the billions space; we may be okay, but we also might need to find a path back into the millions space.
+
+When analyzing approaches, we need to think in terms of these contour maps. We need to know where we are and if we need to travel down into a lower space. But we also need to know when to stop, where the approach is in a space where we can arrive at a solution in a timely fashion. We don't want to waste time trying to go any lower than we need to.
+
+![Contour Map of Possibilities](https://github.com/paulghaddad/dotfiles/commit/8c399fedbba28cc64a7ebcb138369f3f00ee6d86#diff-564ebe35b0b6af2b4baa4056aeb126b4)
+
+
