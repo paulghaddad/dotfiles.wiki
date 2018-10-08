@@ -707,6 +707,30 @@ One of the goals of this course is to manage complexity, and one of the best way
 
 [Overview of the problem](https://en.wikipedia.org/wiki/Zebra_Puzzle)
 
+### Zebra Problem: Concept Inventory
+
 We will first start off with a concept inventory, where we'll go through the problem statement and identify important concepts and groupings.
 
 ![Concept Inventory](https://github.com/paulghaddad/dotfiles/blob/master/images/design_of_computer_programs_course/zebra-puzzle-concept-inventory.png)
+
+The other thing to consider is whether the different property groups are important. The answer is yes: we need to keep track of these properties and which group they belong to because only one house can be the red one, for example. The specific property groups matter.
+
+### Zebra Problem: Making the Assignments
+
+There are two ways we can assign properties to each of the five houses:
+
+* Deduce which properties are assigned to which houses
+* Try different possibilities and see if an assignment works (ie put the Englishman in House 1, then House 2, etc, and see what works)
+
+Doing this deductively will require us to be very clever and it's more challenging. Let's just try things and see if we can get by with the easier approach; furthermore, let's see if we can get the computer to do the work for us.
+
+We will start with trying the Englishman in House 1:
+
+Englishman <=> House 1
+
+What this means is that the Spaniard can _only_ be in Houses 2-5.
+
+Now, how many different permutations are there for this first assignment? (Englishman <=> House 1)
+
+_Answer_: `5! = 5 * 4 * 3 * 2 * 1 = 120` possibilities. If we assign the Englishman to House 1, then that leaves four possibilities for the second house, then if we fix another nationality in the second house, that leaves three possibilities for the third house, etc.
+
