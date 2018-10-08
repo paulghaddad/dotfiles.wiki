@@ -1,6 +1,7 @@
 # Design of Computer Programs Course with Peter Norvig
 
 * [Lesson 1](https://github.com/paulghaddad/dotfiles/wiki/Design-of-Computer-Programs-Course-with-Peter-Norvig#lesson-1)
+* [Lesson 2](https://github.com/paulghaddad/dotfiles/wiki/Design-of-Computer-Programs-Course-with-Peter-Norvig#lesson-2)
 
 ***
 
@@ -693,3 +694,19 @@ def best_hand(hand, n=5):
 
     return max(combinations, key=hand_rank)
 ```
+
+# Lesson 2
+
+## Back of the Envelope Calculations
+
+Using the "Back of the Envelope" is a valuable skill for a programmer. It will give you the virtue of laziness, which is good. It allows us to say we're going to come up with the simplest design we can, validate that this design is efficient enough for what we're trying to do and then we can stop, not having to make it more complex.
+
+One of the goals of this course is to manage complexity, and one of the best ways to do so is to get rid of complexity altogether, instead going for the simple solution. This will keep our designs simple.
+
+## Zebra Puzzle
+
+[Overview of the problem](https://en.wikipedia.org/wiki/Zebra_Puzzle)
+
+We will first start off with a concept inventory, where we'll go through the problem statement and identify important concepts and groupings.
+
+![Concept Inventory](https://github.com/paulghaddad/dotfiles/blob/master/images/design_of_computer_programs_course/zebra-puzzle-concept-inventory.png)
