@@ -254,7 +254,38 @@ Choosing good names for a function can go a long way toward explaining the inten
 
 ### Have No Side Effects
 
+Functions with side effects should be avoided. They promise to do one thing, but they also do _hidden_ things. It could be unexpectedly changing variables in its class, the parameters passed in or even system globals. They cause confusion and often result in strange temporal couplings and order dependencies.
+
+```
+def check_password(user_name, password):
+  user = User.find(user_name)
+  if user:
+    coded_phrase = user.get_phrase_encoded_by_password()
+    phrase = Cryptographer.decrypt(coded_phrase, password)
+    if phrase.valid():
+      Session.initialize() # Side effect!
+      return True
+
+  return False
+```
+
+In addition to checking the password, the function above about initializes a session (and destroys an existing one). This creates a temporal coupling because the function can only be called at certain times: when the session can be initialized. If called out of order, session data may be inadvertently lost. If you must have a temporal coupling, you should make it clear in the name of the function, such as `check_password_and_initialize_function`.
+
 #### Output Arguments
+
+Output arguments occur when the input to a function, say a file, is changed inside a function and later returned. 
+
+```
+append_footer(report)
+```
+
+Unless you read the function signature, it is difficult to see this happen. In OO programming, it is better to call a method on the object:
+
+```
+report.append_footer()
+```
+
+In general, output arguments should be avoided. If your function must change the state of something, have it change the state of its owning object.
 
 ### Command Query Separation
 
