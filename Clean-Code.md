@@ -313,7 +313,53 @@ if (attribute_exists("username"):
 
 ### Prefer Exceptions to Returning Error Codes
 
-#### Extract Try/Catch Blocks
+Returning error codes from command functions is a subtle violation of common query separation because it promotes consumers using error code return values in `if` statements.
+
+```
+if delete_page == E_OK:
+
+This does not suffer from verb/adjective confusion but does lead to deeply nested structures. When you return an error code, you create the problem that the caller must deal with the error immediately.
+
+```
+if delete_page == E_OK:
+  if registry.delete_reference(page.name) == E_OK:
+    ///
+else:
+  logger('delete failed')
+  return E_ERR
+```
+
+Instead, you exceptions instead of returned error codes, then the error processing code can be separated from the happy path code and can be simplified:
+
+```
+try:
+  delete_page(page)
+  registry.delete_reference(page.name)
+except Exception as e:
+  logger(e.message)
+```
+
+#### Extract Try/Except Blocks
+
+`try/except` blocks are ugly in their own right. They confuse the structure of the code and mix error processing with normal processing. So it is better to extract the bodies of the `try` and `except` blocks out into functions of their own.
+
+```
+def delete(page):
+ try:
+  delete_page_and_all_references(page)
+except Exception as e:
+  log_error(e)
+
+def delete_page_and_all_references(page):
+  delete_page(page) 
+  registry.delete_reference(page.name)
+
+def log_error(error):
+  logger(e.message)
+```
+
+In the above, the `delete` function is all about error processing. It is easy to understand and then ignore. The 
+`delete_page_and_all_references` function is all about the processes of fully deleting a page. Error handling can be ignored. This provides a nice separation that makes the code easier to understand and modify.
 
 #### Error Handling is One Thing
 
