@@ -289,6 +289,28 @@ In general, output arguments should be avoided. If your function must change the
 
 ### Command Query Separation
 
+Functions should either do something or answer something, but not both. Either your function should change the state of an object, or it should return some information about that object. Doing both often leads to confusion.
+
+In the function below, the function sets the value of a named attribute and returns `True` if successful and `false` otherwise. 
+
+```
+def set(attribute, value):
+ ///
+ return True
+
+# This often leads to odd statements:
+if (set("username", "pw"))...
+```
+
+From the reader's view, it is difficult to determine what is occurring. Is it asking whether the `username` attribute was previously set to `pw`? Or is it asking whether the `username` attribute was successfully set to `pw`? It's not clear because `set` can be a verb or adjective.
+
+The solution is to separate the **command** from the **query** so it's not ambiguous:
+
+```
+if (attribute_exists("username"):
+  set_attribute("username", "pw")
+```
+
 ### Prefer Exceptions to Returning Error Codes
 
 #### Extract Try/Catch Blocks
