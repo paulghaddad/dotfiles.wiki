@@ -15,6 +15,7 @@
 * [Comprehensions](https://github.com/paulghaddad/dotfiles/wiki/Python#comprehensions)
 * [Sets](https://github.com/paulghaddad/dotfiles/wiki/Python#sets)
 * [Iterables](https://github.com/paulghaddad/dotfiles/wiki/Python#iterables)
+* [Lambdas](https://github.com/paulghaddad/dotfiles/wiki/Python#lamdas)
 * [Generators](https://github.com/paulghaddad/dotfiles/wiki/Python#generators)
 * [Modules](https://github.com/paulghaddad/dotfiles/wiki/Python#modules)
 * [Command Line](https://github.com/paulghaddad/dotfiles/wiki/Python#command-line)
@@ -617,6 +618,26 @@ def first(iterable):
         return next(iterator)
     except StopIteration:
         raise ValueError('iterable is empty')
+```
+
+### Lambdas
+
+Short functions can be written as lambdas with the form:
+
+```
+lamda parameter1, parameter2, ...: expression
+```
+
+They are anonymous functions that are defined inline, saving you from defining a function elsewhere, particularly if it won't be reused. Here's another example:
+
+```
+t2 = {
+  'FtoK': lamda deg_f: 273.15 + (deg_f - 32) * 5 /9,
+  'CtoK': lamda deg_c: 273.15 + deg_c
+}
+
+t2['FtoK'](32)
+=> 273.15
 ```
 
 ### Generators
