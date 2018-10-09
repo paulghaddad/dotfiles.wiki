@@ -850,3 +850,38 @@ Each house is painted a different color, and their inhabitants are of different 
 ```
 
 Note that the first constraint, is complete: we have defined 5 total houses.
+
+### Constraint #2: Englishman lives in the red house
+
+We can use a simple `if` condition to check if `red` is assigned the same house number as `Englishman`. This will satisfy constraint #2.
+
+```
+import itertools
+
+houses = [1, 2, 3, 4, 5]
+orderings = itertools.permutations(houses)
+
+for (red, green, ivory, yellow, blue) in orderings:
+    for (Englishman, Spaniard, Ukranian, Japanese, Norweigian) in orderings:
+        for (dog, snails, fox, horse, ZEBRA) in orderings:
+            for (coffee, tea, milk, oj, WATER) in orderings:
+                for (OldGold, Kools, Chesterfields, LuckyStrike, Parliaments) in orderings:
+                    # Constraint #2: The Englishman lives in the red house
+                    if (red == Englishman): 
+
+```
+
+### Add helper functions to determine house locations relative to each other
+
+The problem specification has the concept of a house located to the immediate right of another house, as well as two houses located next to each other. Let's add two helper functions to determine if this is the case.
+
+```
+def imright(h1, h2):
+    "House h1 is immediately right of h2 if h1-h2 = 1"
+    return h1 - h2 == 1
+
+
+def nextto(h1, h2):
+    "Two houses are next to each other if they differ by 1"
+    return abs(h1 - h2) == 1
+```
