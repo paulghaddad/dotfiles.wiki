@@ -492,12 +492,25 @@ Useful methods:
 
 ## Comprehensions
 
-A one line for-loop to create a new list or dictionary from a sequence. 
+A one line for-loop to create a new list, dictionary or set from a sequence. 
 
 ```
 x_squared = [item * item for item in x if item > 2]
 
 x_squared_dict = {item: item * item for item in x}
+
+#Doing the same with `map` would require a lambda:
+
+
+a = [1, 2, 3, 4, 5]
+squares = map(lambda x: x ** 2, a)
+squares = [x**2 for x in a] # simpler and no lambda
+
+# Furthermore, to achieve the conditional expression with
+# map would require filter as well:
+
+even_squares = [x**2 for x in a if x % 2 == 0]
+alt = map(lambda x: x**2, filter(lambda x: x % 2 == 0, a))
 
 # You can use do nested loops in comprehensions
 
@@ -507,6 +520,11 @@ y = ['1', '2', '3']
 comp = [x+y for letter in x for number in y]
   => ['A1', 'A2', 'A3', 'B1', 'B2', 'B3', 'C1', 'C2', 'C3']
 ```
+
+Summary points:
+* List comprehensions are clearer than the `map` and `filter` build-in functions because they don't require extra lambda expressions.
+* List comprehensions allow you to easily skip items from the input list, a behavior `map` doesn't support without help from `filter`.
+* Dictionaries and sets also support comprehension expressions.
 
 ## Sets
 
