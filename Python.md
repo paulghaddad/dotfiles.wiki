@@ -706,6 +706,75 @@ list(million_squares)
 sum(million_squares)
 ```
 
+```
+def sq(x):
+  print(f"square called {x}")
+  return x * x
+
+g = (sq(x) for x in range(10) if x%2 == 0)
+
+# no computation has been done yet
+type(g)
+  => <class 'generator'>
+
+# find the first value for this generator expression
+next(g)
+  => square called 0
+  => 0
+
+next(g)
+  => square called 2
+  => 4
+
+next(g)
+  => square called 4
+  => 16
+
+next(g)
+  => square called 6
+  => 36
+
+next(g)
+  => square called 8
+  => 64
+
+# there's no more values so we'll get an exception
+next(g)
+  => Traceback (most recent call last):
+     File "<stdin>", line 1, in <module>
+     StopIteration
+
+# The StopIteration exception is inconvenient because we'll
+# have to deal with it in our code. However, you'll almost
+# never call #next directly. Instead, you'll use the generator
+# in a for-loop.
+
+for x2 in (sq(x) for x in range(10) if x%2 == 0):
+   pass
+
+square called 0
+square called 2
+square called 4
+square called 6
+square called 8
+
+# The for-loop calls next as many times as necessary to iterate
+# through the generator, while also handling the StopIteration
+# exception
+
+# You can almost pass the generator into `list`, where it
+# will call the generator and generate all values, putting
+# them in the list
+
+list(sq(x) for x in range(10) if x%2 == 0)
+square called 0
+square called 2
+square called 4
+square called 6
+square called 8
+[0, 4, 16, 36, 64]
+```
+
 **Similarities/Differences with List Comprehensions:**
 
 Generators and list comprehensions share many similarities:
