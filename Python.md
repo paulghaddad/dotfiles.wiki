@@ -694,6 +694,18 @@ Each time you create a generator object, it is independent of any other generato
 
 ## Generator Expressions
 
+Similar to list comprehensions, except they allow you to later iterate over the generator object to use less memory:
+
+```
+x = [1, 2, 3, 4]
+x_squared = (item * item for item in x)
+
+for square in x_squared:
+  print(square)
+
+=> 1, 4, 9, 16
+```
+
 Take the form: `(expr(item) for item in iterable optional-for-ifs)`.
 
 ```
@@ -802,22 +814,6 @@ Useful functions:
 * `count()`
 * `islice()`
 * `chain()`
-
-## Generators
-
-### Generator Expressions
-
-Similar to list comprehensions, except they allow you to later iterate over the generator object to use less memory:
-
-```
-x = [1, 2, 3, 4]
-x_squared = (item * item for item in x)
-
-for square in x_squared:
-  print(square)
-
-=> 1, 4, 9, 16
-```
 
 ## Modules
 
