@@ -1074,3 +1074,18 @@ def timedcall(fn, *args):
 print(timedcall(zebra_puzzle))
   => (0.0005047809999999993, (1, 5)) 
 ```
+
+The above function is taking advantage of two things:
+* Passing in a variable number of arguments with the `*` operator. When passing in the arguments, they get assigned to a tuple that is later unpacked when passing it into the function call: `fn(*args)`.
+* Passing in `fn` as a argument. This is taking advantage of functions as first-class objects. This allows us to:
+  * 1. Control _what_ happens by passing the function name in (which can be any function)
+  * 2. And control _when_ it happens, by calling it later on, in the body of the function.
+
+This allows us to perform the timing calculation by executing `zebra_puzzle` from within the timing function. In contrast, passing in `zebra_puzzle()` won't work, because it will pass the _result` of the function call and hence the timing won't work:
+
+```
+# won't work because the function has already been executed
+# by the time it's passed into timedcall. We need to delay
+# the function call
+timedcall(zebra_puzzle()) 
+```
