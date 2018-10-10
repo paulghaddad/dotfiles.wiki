@@ -596,11 +596,15 @@ Functions should have a small number of arguments. No argument is best, followed
 
 ### Output arguments
 
-
+Output arguments are counter-intuitive. Readers expect arguments to be inputs, not outputs. If your function must change the state of something, have it change the state of the object that it is called on.
 
 ### Flag arguments
 
+Boolean arguments loudly declare that the function does more than one thing. They are confusing and should be eliminated.
+
 ### Dead function
+
+Methods that are never called should be discarded. Keeping dead code around is wasteful. Don't be afraid to delete the function.
 
 ## General
 
