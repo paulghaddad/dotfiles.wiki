@@ -694,7 +694,7 @@ Each time you create a generator object, it is independent of any other generato
 
 ## Generator Expressions
 
-Take the form: `(expr(item) for item in iterable)`.
+Take the form: `(expr(item) for item in iterable optional-for-ifs)`.
 
 ```
 million_squares = (x * x for x in range(1, 1000001)) # this yields a generator object
@@ -705,6 +705,25 @@ list(million_squares)
 # You can supply a generator object to a function like sum
 sum(million_squares)
 ```
+
+**Similarities/Differences with List Comprehensions:**
+
+Generators and list comprehensions share many similarities:
+
+Syntax is similar:
+
+```
+# List Comprehensions
+[term for-clause optional-for-ifs]
+
+# Generator
+(term for-clause optional-for-ifs)
+```
+
+Key differences:
+
+* List comprehensions are denoted with `[ ]` while generators use `( )`.
+* The computation for a generator doesn't get done all at once. A generator returns a value that is a **promise** to do the computation later.
 
 ### itertools
 
