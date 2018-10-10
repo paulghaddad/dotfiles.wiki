@@ -363,11 +363,19 @@ In the above, the `delete` function is all about error processing. It is easy to
 
 #### Error Handling is One Thing
 
+Since functions should do one thing, and since error handling is one thing, it should live in a separate function. 
+
 ### Don't Repeat Yourself
+
+Duplication may be the root of all evil in software. Many principles and practices have been created for the purpose of controlling or eliminating it: database normalization; object-oriented programming to concentrate code into base classes; structured programming; aspect-oriented programming; and component-oriented programming. All are strategies for eliminating duplication.
 
 ### Structured Programming
 
+The goals of structure programming (every function and every block within a function should have one entry and one exit, so only one `return`, no `break` or `continue` statements), those rules serve little benefit when functions are very small. Only larger functions benefit from these rules. So if you keep your functions small, then the occasional `return`, `break` or `continue` statement does not harm and can sometimes be more expressive than the single-entry, single-exit rule.
+
 ### How Do You Write Functions Like This?
+
+The way to achieve small, focused functions is not to start out with them. First, get everything down, no matter how long or ugly the function is. Make sure you have a suite of tests around every case, and then start refining the code. Shrink the methods and reorder them, extract classes, all the while keeping the tests passing. 
 
 # Formatting
 
