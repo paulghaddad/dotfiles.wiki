@@ -957,9 +957,9 @@ def zebra_puzzle():
     return next((WATER, ZEBRA) 
             for (red, green, ivory, yellow, blue) in orderings
             for (Englishman, Spaniard, Ukranian, Japanese, Norweigian) in orderings
-            for (dog, snails, fox, horse, ZEBRA) in orderings
             for (coffee, tea, milk, oj, WATER) in orderings
             for (OldGold, Kools, Chesterfields, LuckyStrike, Parliaments) in orderings
+            for (dog, snails, fox, horse, ZEBRA) in orderings
             if Englishman is red  # Constraint 2
             if Spaniard is dog #3
             if coffee is green #4
@@ -978,4 +978,55 @@ def zebra_puzzle():
 
 zebra_puzzle()
 ```
+
+### Eliminating unnecessary work
+
+As it's written now, a lot of unnecessary work is being performed. For example, the `if Englishman is red` clause occurs after the five `for` loops, but we already know the answer after the second `for` loop. Thus, we can move this `if` statement up and eliminate a lot of possible combinations because subsequent `for` loops will only iterate over combinations when the Englishman is assigned to the Red house. Doing this for the rest of the conditional statements produces the following:
+
+```
+import itertools
+
+
+def imright(h1, h2):
+    "House h1 is immediately right of h2 if h1-h2 = 1"
+    return h1 - h2 == 1
+
+
+def nextto(h1, h2):
+    "Two houses are next to each other if they differ by 1"
+    return abs(h1 - h2) == 1
+
+
+def zebra_puzzle():
+    "Return a tuple (WATER, ZEBRA) indicating their house numbers."
+    houses = first, _, middle, _, _ = [1, 2, 3, 4, 5]
+    orderings = list(itertools.permutations(houses)) # Constraint 1
+
+    return next((WATER, ZEBRA) 
+            for (red, green, ivory, yellow, blue) in orderings
+            if imright(green, ivory) #6
+            for (Englishman, Spaniard, Ukranian, Japanese, Norweigian) in orderings
+            if Englishman is red  # 2
+            if Norweigian is first #10
+            if nextto(Norweigian, blue) #15
+            for (coffee, tea, milk, oj, WATER) in orderings
+            if coffee is green #4
+            if Ukranian is tea #5
+            if milk is middle #9
+            for (OldGold, Kools, Chesterfields, LuckyStrike, Parliaments) in orderings
+            if Kools is yellow #8
+            if LuckyStrike is oj #13
+            if Japanese is Parliaments #14
+            for (dog, snails, fox, horse, ZEBRA) in orderings
+            if Spaniard is dog #3
+            if OldGold is snails #7
+            if nextto(Chesterfields, fox) #11
+            if nextto(Kools, horse) #12
+            )
+
+zebra_puzzle()
+  => (1 , 5) # we get a result in less than a second, as
+             # opposed to hours!
+```
+
 
