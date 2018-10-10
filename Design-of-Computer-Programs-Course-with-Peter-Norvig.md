@@ -1029,4 +1029,48 @@ zebra_puzzle()
              # opposed to hours!
 ```
 
+By thinking of a better design, we were able to create a refined version of the function that was _much_ faster!
 
+### Timing the refined function call
+
+If we're analytical, we can determine the exact timing of this function, using the `time` module:
+
+```
+import time
+
+def timer():
+    t0 = time.perf_counter()
+    zebra_puzzle()
+    t1 = time.perf_counter()
+    return t1-t0
+
+print(timer())
+  => 0.0005532450000000008
+```
+
+But we can do better by generalizing this function to handle any function:
+
+```
+import time
+
+def timedcall(fn):
+    t0 = time.perf_counter()
+    fn()
+    t1 = time.perf_counter()
+    return t1-t0
+
+print(timedcall(zebra_puzzle))
+```
+
+We can make it even more useful by allowing arguments to be passed into the function, along with returning the result of the function call with the time.
+
+```
+def timedcall(fn, *args):
+    t0 = time.perf_counter()
+    result = fn(*args)
+    t1 = time.perf_counter()
+    return t1-t0, result
+
+print(timedcall(zebra_puzzle))
+  => (0.0005047809999999993, (1, 5)) 
+```
