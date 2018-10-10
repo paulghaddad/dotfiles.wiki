@@ -378,6 +378,14 @@ The goals of structure programming (every function and every block within a func
 
 The way to achieve small, focused functions is not to start out with them. First, get everything down, no matter how long or ugly the function is. Make sure you have a suite of tests around every case, and then start refining the code. Shrink the methods and reorder them, extract classes, all the while keeping the tests passing. 
 
+### Summary
+
+Every system is build from a domain-specific language designed by the programmers to describe the system. Functions are the verbs of that language, and classes are the nouns. The art of programming is the art of language design.
+
+Master programmers think of systems as stories to be told rather than programs to be written. They use the facilities of their chosen programming language to construct a much richer and more expressive language that can be used to tell that story. Part of that domain-specific language is the hierarchy of functions that describe all the actions that take place within that system. In an artful act of recursion, those actions are written to use the very domain-specific language they define to tell their own small part of the story.
+
+This chapter has been about the mechanics of writing functions well. If you follow the rules herein, your functions will be short, well named and nicely organized. But never forget that your real goal is to tell the story of the system, and that the functions you write need to fit cleanly into a clear and precise language to help you with that telling
+
 # Formatting
 
 ## Principles
