@@ -2,7 +2,7 @@
 * [Functions](#functions)
 * [Formatting](#formatting)
 * [Boundaries](#boundaries)
-
+* [Smells and Heuristics](https://github.com/paulghaddad/dotfiles/wiki/Clean-Code#code-smells-and-heuristics)
 
 ***
 
@@ -588,40 +588,42 @@ We manage these boundaries by having very few places in the code that refer to t
 
 # Code Smells and Heuristics
 
-## Smells and Heuristics
+## Functions
 
-### Functions
+### Too many arguments
 
-#### Too many arguments
+Functions should have a small number of arguments. No argument is best, followed by one, two and three. More than three is very questionable and should be avoided with prejudice.
 
-#### Output arguments
+### Output arguments
 
-#### Flag arguments
 
-#### Dead function
 
-### General
+### Flag arguments
 
-#### Incorrect behavior at the boundaries (G3)
+### Dead function
+
+## General
+
+### Incorrect behavior at the boundaries (G3)
 
 Code should behave correctly. The problem is that we seldom realize just how complicated correct behavior is. Developers often write functions that they think will work, and then trust their intuition rather than going to the effort to prove that their code works in all the corner and boundary cases.
 
 There is no replacement for due diligence. Every boundary condition, every corner case, every quirk and exception represents something that can confound an elegant and intuitive algorithm. Don't rely on your intuition. **Look for every boundary condition and write a test for it.**
 
 
-#### Vertical Separation (G10)
+### Vertical Separation (G10)
 
 Variables and functions should be defined close to where they are used. Local variables should be declared just above their first usage and should have a small vertical scope. Local variables should not be far away from their usage.
 
 Private functions should be defined just below their first usage. Finding a private function should be just a matter of scanning downward from the first usage.
 
-#### Encapsulate boundary conditions (G33)
+### Encapsulate boundary conditions (G33)
 
 Boundary conditions are hard to keep track of. Put the processing for them in one place. Don't let them leak all over the code.
 
-### Names
+## Names
 
-#### Choose Descriptive Names (N1)
+### Choose Descriptive Names (N1)
 
 Don't be too quick to choose a name. Make sure the name is descriptive. Meanings tend to drift as software evolves, so frequently reevaluate the appropriateness of the names you choose.
 
@@ -678,7 +680,7 @@ def _is_strike(frame):
 
 The power of carefully chosen names is that they overload the structure of the code with description. The code is exactly what you expect.
 
-#### Choose Names at the Appropriate Level of Abstraction (N2)
+### Choose Names at the Appropriate Level of Abstraction (N2)
 
 Don't pick names that communicate implementation; choose names that reflect the level of abstraction of the class or function you are working in. Each time you make a pass over your code, look for some variable or function that is named at too low a level. Take the opportunity to change those names when you find them.
 
@@ -725,11 +727,11 @@ class Modem:
     ##
 ```
 
-#### Use Standard Nomenclature Where Possible (N3)
+### Use Standard Nomenclature Where Possible (N3)
 
 Names are easier to understand if they are based on existing convention or usage, such as using the word `Decorator` if you're using that pattern. Your programming language may also have conventions, such as `to_string`.  It's better to follow conventions like these than to invent your own. Teams will often invent their own standard system of names for a particular project, called _ubiquitous language_ by Eric Evans. Your code should use the terms from this language extensively. In short, the more you can use names that are overloaded with special meanings that are relevant to your project, the easier it will be for readers to know what your code is talking about.
 
-#### Unambiguous Names (N4)
+### Unambiguous Names (N4)
 
 Choose names that make the workings of a function or variable unambiguous. For example:
 
@@ -748,7 +750,7 @@ The name of this function does not say what the function does except in broad an
 
 A better name for that function is `rename_page_and_optionally_all_references`. This may seem long, but it's only called from one place, so it's explanatory value outweighs the length.
 
-#### Use Long Names for Long Scopes (N5)
+### Use Long Names for Long Scopes (N5)
 
 The length of a name should be related to the length of the scope. YOu can use very short variable names for tiny scopes, but use longer names for bigger scopes. Variable names like `i` and `j` and find if their scope is short:
 
@@ -760,11 +762,11 @@ def rollmany(n, pins):
 
 This is perfectly clear and would be obfuscated if the variable `i` were replaced with `roll_count`. On the other hand, variables and functions with short names lose their meaning over long distances. So the longer the scope of the name, the longer and more precise the name should be.
 
-#### Avoid Encodings (N6)
+### Avoid Encodings (N6)
 
 Names should not be encoded with type of scope information such as `m_` or `f`.
 
-#### Names Should Describe Side-Effects (N7)
+### Names Should Describe Side-Effects (N7)
 
 Names should describe everything that a function, variable or class is or does. Don't hide side effects with a name. Don't use a simple verb to describe a function that does more than just that simple action.
 
