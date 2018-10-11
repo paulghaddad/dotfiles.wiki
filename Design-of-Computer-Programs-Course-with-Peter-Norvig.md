@@ -1089,3 +1089,36 @@ This allows us to perform the timing calculation by executing `zebra_puzzle` fro
 # the function call
 timedcall(zebra_puzzle()) 
 ```
+
+### Programming as an experimental enterprise
+
+Us moving into performing timings on functions has shifted us from programming as a mathematical pursuit to an experimental, empirical one. The problem with us performing one measurement above is that all measurements have _errors_. We can counter this by performing repeated experiments or measurements. Repeated measurements provide the following benefits:
+
+* Reduce the chance an external events affects the measurement (unless all measurements would be affected by a systematic error).
+* Reduce randomness
+* Reduce errors
+
+So now we can add functionality to our program to generate `n` repeated measurements and some basic analytics of the results:
+
+```
+def timedcall(fn, *args):
+    "Call function with args; return the time in seconds and result."
+    t0 = time.perf_counter()
+    result = fn(*args)
+    t1 = time.perf_counter()
+    return t1-t0, result
+
+
+def timedcalls(n, fn, *args):
+    "Call function n times with args; return the min, avg and max time."
+    times = [timedcall(fn, *args)[0] for _ in range(n)]
+    return min(times), average(times), max(times)
+
+
+def average(numbers):
+    "Return the average (arithmetic mean) of a sequence of numbers."
+    return sum(numbers) / float(len(numbers))
+
+
+print(timedcalls(1000, zebra_puzzle))
+```
