@@ -1161,3 +1161,15 @@ def timedcalls(n, fn, *args):
     return min(times), average(times), max(times)
 
 ```
+
+### Aspects of a Program
+
+When we're designing a program, we're thinking at multiple levels, or aspects, of the program:
+
+* Correct: Is the program correct? Does it implement what we want it to do?
+* Efficient: Does it run in a reasonable amount of time. It may be correct, but we don't want it to run for hours like our initial zebra solution.
+* Debugging: As we're building a program, we're building all sorts of scaffolding to make it run, that we may not need later.
+
+The resulting program has all three aspects interleaved throughout. Wouldn't it be nice if we could separate out each of these components so they stay distinct?
+
+![Aspects of Programming](https://github.com/paulghaddad/dotfiles/blob/master/images/design_of_computer_programs_course/aspects.png)
