@@ -1122,3 +1122,42 @@ def average(numbers):
 
 print(timedcalls(1000, zebra_puzzle))
 ```
+
+The only problem with this approach is how do we determine the number of times we should repeat the function call. If the function runs fast, we may want `n` to be a large number; if it takes a long time, then `n` will be smaller. Another approach we can take it to have `timedcalls` work with a set number of runs, `n`, or up to a total time of `n` seconds, depending on if we pass an `int` or `float` to the function.
+
+Here's my solution:
+
+```
+def timedcalls(n, fn, *args):
+    """Call fn(*args) repeatedly: n times if n is an int, or up to n seconds if n
+    is a float; return the min, average and max time."""
+    if isinstance(n, int):
+        times = [timedcall(fn, *args)[0] for _ in range(n)]
+    else:
+        times = []
+        total_time = 0.0
+        while total_time < n:
+            function_runtime = timedcall(fn, *args)[0]
+            times.append(function_runtime)
+            total_time += function_runtime
+
+    return min(times), average(times), max(times)
+```
+
+And here's a refactored version based on Norvig's solution. Using `sum` allows us to get rid of the counter variable.
+
+```
+def timedcalls(n, fn, *args):
+    """Call fn(*args) repeatedly: n times if n is an int, or up to n seconds if n
+    is a float; return the min, average and max time."""
+    if isinstance(n, int):
+        times = [timedcall(fn, *args)[0] for _ in range(n)]
+    else:
+        times = []
+        while sum(times) < n:
+            function_runtime = timedcall(fn, *args)[0]
+            times.append(function_runtime)
+
+    return min(times), average(times), max(times)
+
+```
