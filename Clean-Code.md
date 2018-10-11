@@ -654,6 +654,40 @@ Variables and functions should be defined close to where they are used. Local va
 
 Private functions should be defined just below their first usage. Finding a private function should be just a matter of scanning downward from the first usage.
 
+### Function names should say what they do (G7)
+
+Consider `new_date = date.add(5)`. What does it do? Add 5 days, months, etc? You can't tell from the call what it does.
+
+If the function adds five days to the date, then it should be called `add_days_to`. If you have to look at the implementation of the function to know what it does, then you should work to find a better name or rearrange the functionality so that it can be placed in functions with better names.
+
+### Functions should do one thing (G30)
+
+It is often tempting to create functions that have multiple sections that perform a series of operations. Functions of this kind do more than _one_ thing, and should be converted into many smaller functions, each of which does _one thing_.
+
+```
+def pay():
+  for employee in employees:
+    if employee.is_payday():
+      pay = employee.calculate_pay()
+      employee.deliver_pay(pay)
+```
+
+This function does three things: loops over employees; check to see if it's the payday for each employee; and then pays the employee. Instead, split out this function so each function does _one_ thing.
+
+```
+def pay():
+  for employee in employees:
+    pay_if_necessary(employee)
+
+def pay_if_necessary(employee):
+  if employee.is_payday():
+      calculate_and_deliver_pay(employee)
+
+def calculate_and_deliver_pay(employee):
+      pay = employee.calculate_pay()
+      employee.deliver_pay(pay)
+```
+
 ### Encapsulate boundary conditions (G33)
 
 Boundary conditions are hard to keep track of. Put the processing for them in one place. Don't let them leak all over the code.
