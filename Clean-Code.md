@@ -590,19 +590,19 @@ We manage these boundaries by having very few places in the code that refer to t
 
 ## Functions
 
-### Too many arguments
+### Too many arguments (F1)
 
 Functions should have a small number of arguments. No argument is best, followed by one, two and three. More than three is very questionable and should be avoided with prejudice.
 
-### Output arguments
+### Output arguments (F2)
 
 Output arguments are counter-intuitive. Readers expect arguments to be inputs, not outputs. If your function must change the state of something, have it change the state of the object that it is called on.
 
-### Flag arguments
+### Flag arguments (F3)
 
 Boolean arguments loudly declare that the function does more than one thing. They are confusing and should be eliminated.
 
-### Dead function
+### Dead function (F4)
 
 Methods that are never called should be discarded. Keeping dead code around is wasteful. Don't be afraid to delete the function.
 
@@ -614,6 +614,15 @@ Code should behave correctly. The problem is that we seldom realize just how com
 
 There is no replacement for due diligence. Every boundary condition, every corner case, every quirk and exception represents something that can confound an elegant and intuitive algorithm. Don't rely on your intuition. **Look for every boundary condition and write a test for it.**
 
+### Duplication (G5)
+
+Also known as DRY or "Once, and only once." Every time you see duplication in the code, it represents a missed opportunity for abstraction. That duplication could probably become a function or another class. By folding the duplication into such an abstraction, you increase the vocabulary of the language of your design. Other programmers can use the abstract facilities you create. Coding becomes faster and less error prone because you have raised the abstraction level.
+
+The most obvious form of duplication is repeated code. These should be replaced with simple methods.
+
+A more subtle form in the `case` or `if/else` chain that appears repeatedly in various modules, always testing for the same set of conditions. These should be replaced with `polymorphism`.
+
+Even more subtle are the modules that have similar algorithms, but that don't share similar lines of code. This is still duplication and should be addressed by using the `template method` or `strategy` pattern.
 
 ### Vertical Separation (G10)
 
