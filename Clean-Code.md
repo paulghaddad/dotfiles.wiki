@@ -624,6 +624,30 @@ A more subtle form in the `case` or `if/else` chain that appears repeatedly in v
 
 Even more subtle are the modules that have similar algorithms, but that don't share similar lines of code. This is still duplication and should be addressed by using the `template method` or `strategy` pattern.
 
+### Code at wrong level of abstraction (G6)
+
+It is important to create abstractions that separate higher level general concepts from lower level detailed concepts. Sometimes we do this with base classes to hold the higher level concepts and subclasses to hold the lower level concepts. When we do this, the abstraction must be complete. We want _all_ the lower level concepts to be in the subclasses and _all_ the higher level concepts to be in the base class.
+
+For example, constants, variables or utility functions that pertain only to the detailed implementation should not be placed in the base class.
+
+This rule also pertains to source files, components and modules. Good software design requires that we separate concepts at different levels and place them in different containers. Sometimes these containers are base classes or subclasses and sometimes they are source files, modules or components. Regardless, the separation need to be complete. We don't want lower-level concepts mixed together.
+
+```
+class Stack:
+  def pop(self):
+    //
+
+  def push(self):
+    //
+
+  def percent_full(self):
+    //
+```
+
+The `percent_full` method is at the wrong level of abstraction. Not all stacks need the concept of _fullness_; there are some stacks that could never know they are full. This method should be placed in a subclass, such as `BoundedStack`.
+
+In summary, you cannot lie or fake your way out of a misplaced abstraction. Isolating abstractions is one of the hardest things that developers do, and there is no quick fix when you get it wrong.
+
 ### Vertical Separation (G10)
 
 Variables and functions should be defined close to where they are used. Local variables should be declared just above their first usage and should have a small vertical scope. Local variables should not be far away from their usage.
