@@ -688,6 +688,26 @@ def calculate_and_deliver_pay(employee):
       employee.deliver_pay(pay)
 ```
 
+### Hidden Temporal Couplings
+
+Temporal couplings are often necessary, but you should not hide the coupling. Structure the arguments of your functions such that the order in which they are called is obvious. Consider:
+
+```
+def dive(reason):
+  saturate_gradient()
+  reticulate_splines()
+  dive_for_moog()
+```
+
+The order of the three functions is important. You must saturate the gradient before reticulating the splines, and then dive for the moog. The code does not enforce this temporal coupling. The functions could be called out of order. Instead, enforce the coupling by creating a bucket brigade. Each function produces a result the next function needs, so you can't call them out of order. Although the complexity of the code increases, the extra syntactic complexity exposes the true temporal complexity of the situation.
+
+```
+def dive(reason):
+  gradient = saturate_gradient()
+  splines = reticulate_splines(gradient)
+  dive_for_moog(splines)
+```
+
 ### Encapsulate boundary conditions (G33)
 
 Boundary conditions are hard to keep track of. Put the processing for them in one place. Don't let them leak all over the code.
