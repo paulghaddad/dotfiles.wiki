@@ -691,6 +691,29 @@ for v in gen123():
 => 3
 ```
 
+Another example:
+
+```
+# One benefit of generator functions is that we can have
+# complex logic determining the next item to yield
+
+def ints(start, end):
+  i = start
+  while i <= end:
+    yield i
+    i += 1
+```
+
+Another benefit of generator functions is that we can use it to create infinite sequences:
+
+```
+def ints(start, end=None):
+  i = start
+  while i <= end or end is None:
+    yield i
+    i += 1
+```
+
 Each time you create a generator object, it is independent of any other generator object created from the same generator function.
 
 ## Generator Expressions
