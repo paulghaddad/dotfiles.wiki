@@ -16,7 +16,8 @@
 * [Sets](https://github.com/paulghaddad/dotfiles/wiki/Python#sets)
 * [Iterables](https://github.com/paulghaddad/dotfiles/wiki/Python#iterables)
 * [Lambdas](https://github.com/paulghaddad/dotfiles/wiki/Python#lamdas)
-* [Generators](https://github.com/paulghaddad/dotfiles/wiki/Python#generators)
+* [Generator Functions](https://github.com/paulghaddad/dotfiles/wiki/Python#generator-functions)
+* [Generator Expressions](https://github.com/paulghaddad/dotfiles/wiki/Python#generator-expressions)
 * [Modules](https://github.com/paulghaddad/dotfiles/wiki/Python#modules)
 * [Command Line](https://github.com/paulghaddad/dotfiles/wiki/Python#command-line)
 * [Exceptions](https://github.com/paulghaddad/dotfiles/wiki/Python#exceptions)
@@ -658,7 +659,7 @@ t2['FtoK'](32)
 => 273.15
 ```
 
-### Generators
+## Generator Functions
 
 * Specify iterable sequences: all generators are iterators.
 * Generators are lazily evaluated; the next value in the sequence is computed on demand.
