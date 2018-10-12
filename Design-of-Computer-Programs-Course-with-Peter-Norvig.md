@@ -1216,3 +1216,33 @@ def instrument_fn(fn, *args):
 ```
 
 We're also defining a new function, `instrument_fn` to track the starts of an iteration as well as the number of items we got through.
+
+### Practice with Generator Functions
+
+```
+# yield the sequence 0 -> 1 -> -1 -> 2 -> -2...
+
+# My solution
+def all_ints():
+    i = 0
+    while True:
+        if i == 0:
+            yield i
+            i += 1
+        elif i > 0:
+            yield i
+            i = -i
+        elif i < 0:
+            yield i
+            i = -i + 1
+
+# Refactored solution
+def all_ints_refactored():
+    i = 0
+    yield i
+
+    while True:
+        i += 1
+        yield i
+        yield -i
+```
