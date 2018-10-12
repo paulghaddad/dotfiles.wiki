@@ -1170,6 +1170,49 @@ When we're designing a program, we're thinking at multiple levels, or aspects, o
 * Efficient: Does it run in a reasonable amount of time. It may be correct, but we don't want it to run for hours like our initial zebra solution.
 * Debugging: As we're building a program, we're building all sorts of scaffolding to make it run, that we may not need later.
 
-The resulting program has all three aspects interleaved throughout. Wouldn't it be nice if we could separate out each of these components so they stay distinct?
+The resulting program has all three aspects interleaved throughout. Wouldn't it be nice if we could separate out each of these components so they stay distinct? **This idea is called Aspect-Oriented Programming.**
 
 ![Aspects of Programming](https://github.com/paulghaddad/dotfiles/blob/master/images/design_of_computer_programs_course/aspects.png)
+
+It is more of an ideal as we'll never reach complete separateness. But we should always be thinking of how we can separate out each of the aspects from the others.
+
+What we currently need to do to our program is insert `count +=1` statements inside the `for` and `if` statements to generate a statistic for the _debugging_ aspect. Not that this involves two different aspects and we want to avoid interleaving the  `count` statements in the code that implements the _correctness_ aspect of the program.
+
+While can can't avoid the interleaving for now and keep the concise generator expression, we can't make the `count` statements as unobtrusive as possible by adding one-letter function names each time we invoke `orderings`:
+
+```
+def zebra_puzzle():
+    "Return a tuple (WATER, ZEBRA) indicating their house numbers."
+    houses = first, _, middle, _, _ = [1, 2, 3, 4, 5]
+    orderings = list(itertools.permutations(houses)) # Constraint 1
+
+    return next((WATER, ZEBRA) 
+            for (red, green, ivory, yellow, blue) in c(orderings)
+            if imright(green, ivory) #6
+            for (Englishman, Spaniard, Ukranian, Japanese, Norweigian) in c(orderings)
+            if Englishman is red  # 2
+            if Norweigian is first #10
+            if nextto(Norweigian, blue) #15
+            for (coffee, tea, milk, oj, WATER) in c(orderings)
+            if coffee is green #4
+            if Ukranian is tea #5
+            if milk is middle #9
+            for (OldGold, Kools, Chesterfields, LuckyStrike, Parliaments) in c(orderings)
+            if Kools is yellow #8
+            if LuckyStrike is oj #13
+            if Japanese is Parliaments #14
+            for (dog, snails, fox, horse, ZEBRA) in c(orderings)
+            if Spaniard is dog #3
+            if OldGold is snails #7
+            if nextto(Chesterfields, fox) #11
+            if nextto(Kools, horse) #12
+            )
+
+
+def instrument_fn(fn, *args):
+    c.starts, c.items = 0, 0
+    result = fn(*args)
+    print(f"{fn.__name__} got {result} with {c.starts} iters over {c.items} items")
+```
+
+We're also defining a new function, `instrument_fn` to track the starts of an iteration as well as the number of items we got through.
