@@ -1246,3 +1246,49 @@ def all_ints_refactored():
         yield i
         yield -i
 ```
+
+### For Loops - the inner details
+
+In general, Python calls the "thing" that you can iterate over in a for-loop an iterable:
+
+```
+# items is an iterable
+for x in items:
+  print(x)
+```
+
+This is what Python does under the hood on every for loop:
+
+```
+for x in items:
+  print(x)
+
+# convert items to an iterable
+it = iter(items)
+
+# call next on the iterable until the StopIteration exception is raised
+try:
+  while True:
+    x = next(it)
+    print(x) # perform the operation inside your for-loop
+except StopIteration:
+  pass
+```
+
+### Finishing up the zebra puzzle by implementing the counting function
+
+```
+def instrument_fn(fn, *args):
+    c.starts, c.items = 0, 0
+    result = fn(*args)
+    print(f"{fn.__name__} got {result} with {c.starts} iters over {c.items} items")
+
+
+def c(sequence):
+    """Generate items in sequence; keeping counts as we go. c.starts is the
+    number of sequences started; c.items is the number of items generated."""
+    c.starts += 1
+    for item in sequence:
+        c.items += 1
+        yield item
+```
