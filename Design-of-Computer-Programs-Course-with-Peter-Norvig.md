@@ -1292,3 +1292,13 @@ def c(sequence):
         c.items += 1
         yield item
 ```
+
+### Summary of the lessons from the Zebra Puzzle
+
+* Created a concept inventory
+* Refined the ideas
+* Choose the simplest implementation
+* Do a back of the envelope calculation to estimate how long it will take
+* Refining the code as necessary to make it faster
+* Building tools: timing and counts
+* Separation of aspects to keep the code as **clean** as possible
