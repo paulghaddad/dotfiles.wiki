@@ -1307,7 +1307,7 @@ def c(sequence):
 
 ## Cryptoarithmetic
 
-### Problem Definition
+### Problem Definition and how humans solve these problems
 
 Cryptoarithmetic is a type of puzzle where you have letters that stand for even or odd numbers, and your goal is to determine the numbers that stand for each letter. For example:
 
@@ -1315,4 +1315,54 @@ Cryptoarithmetic is a type of puzzle where you have letters that stand for even 
 ODD + ODD = EVEN
 ```
 
-In this case, `EVEN` _must_ start with `1` because the highest numbers `ODD` and `ODD` can be are 999.
+In this case, `EVEN` _must_ start with `1` because the highest numbers `ODD` and `ODD` can be are 999. In addition, we know that the `N` of the last number _must_ be even, because by definition, two odd numbers added together are even. 
+
+So this is how humans would solve cryptoarithmetic problems: they will continue to make inferences based on the rules of arithmetic.
+
+### Developing a solution
+
+**1. Back of the envelope**
+
+One possible way we could design a solution to this problem is to first define all the rules of arithmetic, such as carry digits, etc. However, this is a complex solution. Not only would figuring out and coding all the rules of arithmetic be complex, but we also have other operators such as subtraction and division to contend with.
+
+Instead, what we want is a shortcut to will allow us to get rid of the complexity.
+
+One possible solution that we can analyze on the back of an envelope is a brute-force solution: we will try all possibilities. There are 10 digits and all permutations of the digits are `10! ~ 3 million`. This isn't too much! Thus, it is feasible for us to continue with this approach. Ideally, a solution space in the thousands would be better, but we'll get to a solution in the realm of minutes, which is okay.
+
+**2. Design**
+
+So our design looks like this:
+
+```
+Design:
+
+  - Represent the calculation as a string: "ODD + ODD == EVEN"
+  - Fill in the string with all permutations of digits: such as "122 + 122 == 3435"
+  - Evaluate if equation is true; if so, that is one solution to the problem
+```
+
+**3. Concept Inventory**
+
+Concepts and how we'll represent them in code:
+
+First Header | Second Header
+------------ | -------------
+Equations: Original form with letters | String
+Equations: Filled-in form with digits | String
+Letters | Single-character strings ('D')
+Digits | Single-character strings ('3')
+Assignment: Letter -> Digit | Mapping or table 'D' -> '3' (we can use `str.translate()`
+Evaluation | `eval` `eval('2 + 2 == 3') # False
+```
+
+
+
+
+
+
+
+
+
+
+
+
