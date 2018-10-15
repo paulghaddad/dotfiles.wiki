@@ -1354,7 +1354,9 @@ Digits | Single-character strings ('3')
 Assignment: Letter -> Digit | Mapping or table 'D' -> '3' (we can use `str.translate()`)
 Evaluation | `eval` `eval('2 + 2 == 3') # False`
 
+### Translation Tables
 
+We're going to use the [`str.maketrans()`](https://docs.python.org/3/library/stdtypes.html?highlight=maketrans#str.maketrans) function.
 
 
 
