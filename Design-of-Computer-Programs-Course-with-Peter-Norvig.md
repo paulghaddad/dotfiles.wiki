@@ -1303,3 +1303,6 @@ def c(sequence):
 * Refining the code as necessary to make it faster
 * Building tools: timing and counts
 * Separation of aspects to keep the code as **clean** as possible
+
+## Cryptoarithmetic
+
