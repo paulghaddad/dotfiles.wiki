@@ -2,6 +2,7 @@
 
 * [Lesson 1](https://github.com/paulghaddad/dotfiles/wiki/Design-of-Computer-Programs-Course-with-Peter-Norvig#lesson-1)
 * [Lesson 2](https://github.com/paulghaddad/dotfiles/wiki/Design-of-Computer-Programs-Course-with-Peter-Norvig#lesson-2)
+  * [Zebra Puzzle]()
 
 ***
 
