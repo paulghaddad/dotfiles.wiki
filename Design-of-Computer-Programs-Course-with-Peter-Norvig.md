@@ -1307,3 +1307,12 @@ def c(sequence):
 
 ## Cryptoarithmetic
 
+### Problem Definition
+
+Cryptoarithmetic is a type of puzzle where you have letters that stand for even or odd numbers, and your goal is to determine the numbers that stand for each letter. For example:
+
+```
+ODD + ODD = EVEN
+```
+
+In this case, `EVEN` _must_ start with `1` because the highest numbers `ODD` and `ODD` can be are 999.
