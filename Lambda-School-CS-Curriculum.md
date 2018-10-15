@@ -1,6 +1,115 @@
-[Syllabus](https://github.com/paulghaddad/LambdaCSA-Syllabus)
+[Full Stack Web Development Curriculum](https://learn.lambdaschool.com/syllabus/cs-fsw)
 
-# WayPoint 1
+# Precourse
+
+## Intro to Web Development
+
+### Introduction to Web Development Fundamentals
+
+* start thinking like a software engineer
+* explain what web development is and the roles of HTML, CSS, and JavaScript in creating web content
+* use HTML code to create a basic webpage
+
+Project: [Intro to Web Development and HTML](https://codepen.io/lambdaschool/pen/RyVowM?editors=0010)
+
+### HTML and CSS Fundamentals
+
+* understand the concepts of HTML and be able to build a small HTML page.
+* understand the main concepts of CSS (selectors and style rules), and be able to apply them to an HTML page.
+
+Projects:
+* [Lesson 2: HTML and CSS (1/3)](https://codepen.io/lambdaschool/pen/wjeMjy)
+* [Lesson 2: HTML and CSS (2/3)](https://codepen.io/lambdaschool/pen/ELXPpY)
+* [Lesson 2: HTML and CSS (3/3)](https://codepen.io/lambdaschool/pen/QrgyBB)
+
+### Introduction to JS
+
+* understand what Javascript is and explain its use in web development.
+* explain and use Javascript primitive data types and variables.
+* explain and use Javascript functions as properties and methods on primitive data types.
+* explain global object in javascript and be able to use the Math object.
+* explain basic control flow and if/else statements.
+
+### JS II: Control Flow
+
+* understand and be able to use different operators.
+* write control flow using if/else if/else statements.
+* write a basic for loop.
+
+### JS III: Functions
+
+* understand Javascript functions, why we use them, and be able to write correct function syntax.
+* write and call functions using arguments and parameters.
+* explain function scope and the return statement.
+
+### JS IV: Data Structures
+
+* use arrays to store and access data.
+* use objects to store and access data
+
+### JS V: Classes
+
+* understand when to use classes, as well as write and use ES5 class syntax.
+* explain the prototype, how and why we use it.
+
+### JS VI: Callbacks
+
+* understand and implement callbacks.
+* use two basic array methods using callbacks.
+
+# Core
+
+## Introduction to User Interface and Git
+
+### User Interface I
+
+* describe and use semantic HTML tags to markup content
+* demonstrate the use of CSS selectors to style markup
+* demonstrate CSS specificity and inheritance to create and update styles
+
+Projects:
+
+* [UI I: Project I - Sweet Eats Bakery Markup](https://codepen.io/lambdaschool/pen/vaKejB)
+* [UI I: Project 2 - Sweet Eats Bakery Style](https://codepen.io/lambdaschool/pen/vaXWWG/?editors=0100)
+
+### User Interface II
+
+* identify and use all properties in the box model
+* use CSS display properties to build user interface
+* implement a CSS reset and understand why it’s important for cross browser development
+
+Projects:
+
+* [User Interface Project: Great Idea Web Page](https://github.com/LambdaSchool/User-Interface)
+
+### User Interface III
+
+* describe and understand that flexbox is a module
+* demonstrate understanding of flex container properties in flex box
+* demonstrate understanding of flex item properties in flexbox
+
+Project:
+
+* [User Interface Project: Services Page](https://github.com/LambdaSchool/UI-II-Flexbox)
+
+### Git for Web Development
+
+* explain why we use the command line interface (CLI), and demonstrate use of basic CLI commands.
+* sufficiently explain what version control and Git are, and why as software engineers we use them.
+* demonstrate an ability to fork and clone a repo.
+* understand branching, and be able to create a branch locally.
+* explain and properly utilize the git commands: status, add, commit, and push
+* submit a Pull Request.
+
+Project:
+* [Lambda Hello](https://github.com/LambdaSchool/Lambda-Hello)
+
+### Sprint Challenge: User Interface and Responsive Web Sprint Challenge
+
+This challenge will cover all of the objectives from the sprint. You will be creating a fully responsive website from several design files. Each design file comes with a set width. Those widths will be used by you to compare your work against the design.
+
+[Sprint Challenge: User-Interface](https://github.com/paulghaddad/Sprint-Challenge--User-Interface)
+
 
 ## Basic JavaScript
 
