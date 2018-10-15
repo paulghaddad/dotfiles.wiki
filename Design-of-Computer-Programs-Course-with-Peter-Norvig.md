@@ -1351,8 +1351,8 @@ Equations: Original form with letters | String
 Equations: Filled-in form with digits | String
 Letters | Single-character strings ('D')
 Digits | Single-character strings ('3')
-Assignment: Letter -> Digit | Mapping or table 'D' -> '3' (we can use `str.translate()`
-Evaluation | `eval` `eval('2 + 2 == 3') # False
+Assignment: Letter -> Digit | Mapping or table 'D' -> '3' (we can use `str.translate()`)
+Evaluation | `eval` `eval('2 + 2 == 3') # False`
 
 
 
