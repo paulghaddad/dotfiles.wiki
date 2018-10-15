@@ -1356,7 +1356,69 @@ Evaluation | `eval` `eval('2 + 2 == 3') # False`
 
 ### Translation Tables
 
-We're going to use the [`str.maketrans()`](https://docs.python.org/3/library/stdtypes.html?highlight=maketrans#str.maketrans) function.
+We're going to use the [`str.maketrans()`](https://docs.python.org/3/library/stdtypes.html?highlight=maketrans#string.maketrans) function.
+
+```
+# static method on the str class
+table = str.maketrans('ABC', '123')
+
+table
+  => {65: 49, 66: 50, 67: 51}
+
+f = 'A + B == C'
+translation = f.translate(table)
+  => '1 + 2 == 3'
+
+eval(translation)
+  => True
+```
+
+### Implementing valid()
+
+Here's the first pass at implementing `valid`:
+
+```
+def valid(formula):
+    """
+    Formula f is valid if it has no numbers with leading zero and evals true.
+    """
+    try: 
+        return eval(formula) is True
+    except ArithmeticError:
+        return False
+```
+
+Note we want it to return `True` only if `eval(formula)` **is** `True`, not just truthy. Also, `ArithmeticError` is the parent class of `ZeroDivisionError` and allows us to catch a few other errors.
+
+### Regular Expressions
+
+Another thing we need to check for is invalid number syntax. While `3435` is valid, `0435` is not. We can add a check using regular expressions:
+
+```
+import re
+
+
+def valid(formula):
+    """
+    Formula f is valid if it has no numbers with leading zero and evals true.
+    """
+    try: 
+        return not re.search(r"\b0[0-9]", formula) and eval(formula) is True
+    except ArithmeticError:
+        return False
+```
+
+This returns `False` if the formula matches the regex starting with a word boundary, followed by a `0`, followed by any digit.
+
+We want to check for this because the `eval` function will proceed with a number starting with a `0`:
+
+```
+# Only applies to Python 2
+
+012 => refers to 10!
+```
+
+In Python 2, numbers with a preceding `0` are octal numbers (based ultimately on C). However, this will also raise an error in Python3, so this allows us to return `False` on cases like this instead. Now, if we see a leading zero, we just rule it out as a solution.
 
 
 
