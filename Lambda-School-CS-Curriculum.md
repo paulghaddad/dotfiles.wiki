@@ -110,6 +110,39 @@ This challenge will cover all of the objectives from the sprint. You will be cre
 
 [Sprint Challenge: User-Interface](https://github.com/paulghaddad/Sprint-Challenge--User-Interface)
 
+## Advanced CSS
+
+### Responsive Design I
+
+* describe the differences in fixed, fluid, adaptive, and responsive layouts.
+* demonstrate knowledge of media queries by correctly implementing them in a project.
+* craft pixel perfect designs that are also fully responsive
+
+Project: [Responsive Web Design Project 1](https://github.com/paulghaddad/responsive-web-design-I)
+
+### Responsive Design II
+
+* describe why responsive design impacts accessibility
+* describe and use responsive units to create a fully responsive website
+* build a percent based layout
+
+Project: [Responsive Web Design Project 2](https://github.com/paulghaddad/Responsive-Web-Design-II)
+
+### Preprocessing I
+
+* install Node, Yarn, LESS, and less-watch-compiler
+* implement variables, mixins, nesting, nested at-rules, and operations in LESS.
+
+Project: [Preprocessing I: Digital Resume](https://github.com/paulghaddad/Preprocessing-I)
+
+### Preprocessing II
+
+* create mixins, functions, escaping, namespaces as well as understand scope.
+* create a master LESS file and use importing to create a project.
+
+### Sprint Challenge
+
+Advanced CSS Sprint Challenge
 
 ## Basic JavaScript
 
