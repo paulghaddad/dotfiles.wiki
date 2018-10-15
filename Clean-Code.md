@@ -688,7 +688,7 @@ def calculate_and_deliver_pay(employee):
       employee.deliver_pay(pay)
 ```
 
-### Hidden Temporal Couplings
+### Hidden Temporal Couplings (G31)
 
 Temporal couplings are often necessary, but you should not hide the coupling. Structure the arguments of your functions such that the order in which they are called is obvious. Consider:
 
@@ -711,6 +711,12 @@ def dive(reason):
 ### Encapsulate boundary conditions (G33)
 
 Boundary conditions are hard to keep track of. Put the processing for them in one place. Don't let them leak all over the code.
+
+### Functions should descend only one level of abstraction (G34)
+
+The statements within a function should all be written at the same level of abstraction, which should be one level below the operation described by the name of the function. This may be the hardest of these heuristics to interpret and follow. It is just too easy to mix levels of abstraction.
+
+Finally, another benefit of breaking a function along lines of abstraction, you uncover new lines of abstraction that we obscured by the previous structure.
 
 ## Names
 
