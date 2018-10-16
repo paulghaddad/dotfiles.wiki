@@ -589,7 +589,17 @@ We manage these boundaries by having very few places in the code that refer to t
 
 ## The Three Laws of TDD
 
+1. First Law: You may not write production code until you have written a failing unit test.
+
+2. Second Law: You may not write more of a unit test than is sufficient to fail, and not compiling is failing.
+
+3. Third Law: You may not write more production code than is sufficient to pass the currently failing test.
+
+These three laws lock you into a cycle that is perhaps 30 seconds long. The tests and the production code are _written together_, with the tests just a few seconds ahead of the production code.
+
 ## Keeping Tests Clean
+
+Test code is just as important as production code. It is not a second-class citizen, and requires thought, design and care. It must be kept as clean as production code. If you don't, it will be difficult to make changes to your production code because the two move in lock-step. If it's difficult to change and evolve your test suite, it will become more difficult to make changes to production code.
 
 ### Tests enable the -ilities
 
