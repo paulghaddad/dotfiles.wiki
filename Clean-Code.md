@@ -2,7 +2,7 @@
 * [Functions](#functions)
 * [Formatting](#formatting)
 * [Boundaries](#boundaries)
-* [Unit Tests](#unit_tests)
+* [Unit Tests](#unit-tests)
 * [Smells and Heuristics](https://github.com/paulghaddad/dotfiles/wiki/Clean-Code#code-smells-and-heuristics)
 
 ***
