@@ -623,7 +623,15 @@ There is a rule that says "one assert per test", and while this is a good ideal,
 
 ### Single concept per test
 
+A better rule than one assert per test is one _concept_ per test.
+
 ## F.I.R.S.T.
+
+* Fast: Tests should be fast.
+* Independent: Tests should not depend on each other. One test should not set up the conditions for the next test. You should be able to run each test independently and run the tests in any order you like. 
+* Repeatable: Tests should be repeatable in any environment: from production to your laptop while offline.
+* Self-validating: The tests should have a boolean output: they either pass or fail. 
+* Timely: The tests need to be written in a timely fashion, just _before_ the production code is written.
 
 ***
 
