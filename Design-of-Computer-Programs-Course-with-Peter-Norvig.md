@@ -1473,7 +1473,32 @@ def solve_norvig(formula):
             return f
 ```
 
+### Implementing #fill_in
 
+Let's start easy but designing a solution to `I + I = ME`.
+
+1. First collect all the letters in the formula: `IME`
+
+2. We need to replace the three letters by three _unique_ digits because the letters are unique:
+
+For example:
+
+```
+IME =>
+   123
+   124
+   129
+   120
+   132 # notice we're skipping combinations with non-unique values
+   134
+   etc
+```
+
+For this formula, there are 10 * 9 * 8 = 720 possible combinations. The 9 comes from the fact that the second digit must be one of 9 possible values since it can't be the first as the first; likewise for 8 possibilities for the third digit.
+
+This is exactly what the `permutations` function does:
+
+> r-length tuples, all possible orderings, no repeated elements
 
 
 
