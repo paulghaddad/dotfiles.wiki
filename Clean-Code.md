@@ -603,13 +603,23 @@ Test code is just as important as production code. It is not a second-class citi
 
 ### Tests enable the -ilities
 
+Without tests, it is difficult to change your code because every change can introduce a bug. It also makes your code inflexible to architecture changes. However, with tests, you can improve the architecture and design of your code easily, it is the key to keeping the design and architecture as clean as possible. They _enable_ change.
+
 ## Clean tests
+
+Readability is the biggest thing to strive for when writing tests. It is even more important than the code. The same things that make code readable make your tests readable: clarity, simplicity and density of expression. In a test you want to say a lot with as few expressions as possible. You don't want the reader to have to understand a lot of details before the tests make sense. You should also use the **Four Phases** when structuring your tests.
 
 ### Domain-Specific Testing Language
 
+As your tests evolve, you'll want to create helper functions that simplify your code by abstracting away unnecessary details while also getting rid of duplication. Functions such as `make_page`, `add_link_to`, etc.
+
 ### A dual standard
 
+While production code needs to be efficient, it doesn't matter for test code if it makes the tests easier to understand.
+
 ## One assert per test
+
+There is a rule that says "one assert per test", and while this is a good ideal, it may be better to strive for minimizing the number of asserts per test. There's a tradeoff between reducing the number of asserts (and increasing the number of tests) and having a lot of duplication (or needing to resort to before hooks and such.
 
 ### Single concept per test
 
