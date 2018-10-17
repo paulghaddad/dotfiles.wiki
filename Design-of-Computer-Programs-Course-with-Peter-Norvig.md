@@ -1420,9 +1420,58 @@ We want to check for this because the `eval` function will proceed with a number
 
 In Python 2, numbers with a preceding `0` are octal numbers (based ultimately on C). However, this will also raise an error in Python3, so this allows us to return `False` on cases like this instead. Now, if we see a leading zero, we just rule it out as a solution.
 
+### Solving Cryptoarithmetic
+
+We're first going to start at the top and outline how we'll solve this. We are assuming that we have a `fill_in` function that generates all possible combinations of numbers for the given formula. But before we do, we implement `solve`, which returns the first correct formula or `None`. I implemented this as a generator, while Norvig implemented it as a `for` loop.
+
+```
+# My solution
+import re
 
 
+def solve(formula):
+    """
+    Given a formula like 'ODD + ODD == EVEN', fill in digits to solve it.
+    Input formula is a string; output is a digit-filled-in string or
+    None.
+    """
+    # Find all combinations for the given formula
+    formula_combinations = fill_in(formula)
+    # Check each with valid and return the first one
+    return next(f for f in formula_combinations if valid(f))
 
+    # If none are found, return None
+
+
+def fill_in(formula):
+    "Generate all possible fillings-in of letters in formula with digits."
+    # Assume it is implemented
+
+
+def valid(formula):
+    """
+    Formula f is valid if it has no numbers with leading zero and evals true.
+    """
+    try: 
+        return not re.search(r"\b0[0-9]", formula) and eval(formula) is True
+    except ArithmeticError:
+        return False
+
+```
+
+```
+# Norvig's implemention of solve
+
+def solve_norvig(formula):
+    """
+    Given a formula like 'ODD + ODD == EVEN', fill in digits to solve it.
+    Input formula is a string; output is a digit-filled-in string or
+    None.
+    """
+    for f in fill_in(formula):
+        if valid(f):
+            return f
+```
 
 
 
