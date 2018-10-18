@@ -87,6 +87,53 @@ Project: [Preprocessing I: Digital Resume](https://github.com/paulghaddad/Prepro
 
 Advanced CSS Sprint Challenge
 
+## JavaScript Fundamentals
+
+### JavaScript I
+
+* use let, const, var and demonstrate their differences.
+* create and use object literals as well as describe object properties and methods
+* create and use arrays as well as array properties and array methods
+* describe and demonstrate the differences between function scope and block scope
+
+Project: [JavaScript-I](https://github.com/paulghaddad/JavaScript-I-1)
+
+### JavaScript II
+
+* describe what closure is, how closure is created in a program and why it is important to have different types of scope
+* demonstrate the proper use a of a callback function by passing a function to another function as a parameter
+* demonstrate ability to use .map .reduce .filter and describe their use cases
+
+Project: [JavaScript-II](https://github.com/paulghaddad/JavaScript-II-1)
+
+### JavaScript III
+
+* explain the four principles of the ‘this’ keyword and demonstrate each explanation with an example of their uses
+* describe, and use prototypes, constructor functions the new keyword, and pseudo-classical inheritance to build a small object based video game
+
+Project: [JavaScript-III](https://github.com/paulghaddad/JavaScript-III)
+
+### JavaScript IV
+
+* describe and demonstrate how class syntax works.
+* convert a pseudo classically instantiated program into class syntax
+
+Project: [JavaScript IV](https://github.com/paulghaddad/JavaScript-IV)
+
+### Sprint Challenge
+
+JavaScript Foundations Sprint Challenge
+
+There are four short answer questions. And a challenge including some of the problems the students worked on throughout the week.
+
+[Project](https://github.com/paulghaddad/Sprint-Challenge--JavaScript)
+
+
+
+
+***
+
+
 ## Basic JavaScript
 
 Completed the following projects:
