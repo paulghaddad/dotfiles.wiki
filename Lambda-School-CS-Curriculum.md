@@ -1,8 +1,10 @@
 [Full Stack Web Development Curriculum](https://learn.lambdaschool.com/syllabus/cs-fsw)
 
 # Core
-
 * [Introduction to User Interface and Git](#introduction-to-user-interface-and-git)
+* [Advanced CSS](#advanced-css)
+* [JavaScript Fundamentals](#javaScript-fundamentals)
+* [Applied JavaScript](#applied-javaScript)
 
 
 ***
