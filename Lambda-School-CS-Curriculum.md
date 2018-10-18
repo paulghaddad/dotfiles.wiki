@@ -138,10 +138,56 @@ There are four short answer questions. And a challenge including some of the pro
 
 [Project](https://github.com/paulghaddad/Sprint-Challenge--JavaScript)
 
-
-
-
 ***
+
+## Applied JavaScript
+
+### DOM I
+
+* Explain what the DOM is, and how it relates to an html page
+* Use DOM selectors to select elements on a page, and describe the differences in the behavior of each.
+* Use different properties and methods to manipulate a selected element.
+
+Project: [DOM I](https://github.com/paulghaddad/DOM-I)
+
+### DOM II
+
+* Explain what events are in the browser window, and how event listeners can listen for those events.
+* add event listeners and event handlers to elements.
+* recognize event propagation and the method used to prevent it.
+
+Project: [DOM-II](https://github.com/paulghaddad/DOM-II)
+
+### Components I
+
+* describe what a component is and identify the three parts of a component
+* build a class that creates multiple elements
+* use a component to update a styled HTML element on the DOM
+
+Project: [Newsfeed](https://github.com/paulghaddad/Newsfeed-Components)
+
+### Components II
+
+* create custom data attributes with HTML and utilize them in CSS and JavaScript
+* utilize multiple Classes to build a component
+* use arrow function syntax in classes as well as explain the `this` keyword in class syntax
+
+Project: [Components - Tab Creation](https://github.com/paulghaddad/Tabs-Components)
+
+### Sprint Challenge
+
+[Applied JavaScript Challenge](https://github.com/paulghaddad/Sprint-Challenge-Applied-Javascript)
+
+This challenge covers DOM I, DOM II, Components I, Components II.
+
+
+
+
+
+
+
+
+
 
 
 ## Basic JavaScript
