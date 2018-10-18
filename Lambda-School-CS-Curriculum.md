@@ -2,6 +2,10 @@
 
 # Core
 
+
+***
+
+
 ## Introduction to User Interface and Git
 
 ### User Interface I
@@ -53,6 +57,8 @@ This challenge will cover all of the objectives from the sprint. You will be cre
 
 [Sprint Challenge: User-Interface](https://github.com/paulghaddad/Sprint-Challenge--User-Interface)
 
+***
+
 ## Advanced CSS
 
 ### Responsive Design I
@@ -86,6 +92,10 @@ Project: [Preprocessing I: Digital Resume](https://github.com/paulghaddad/Prepro
 ### Sprint Challenge
 
 Advanced CSS Sprint Challenge
+
+
+***
+
 
 ## JavaScript Fundamentals
 
