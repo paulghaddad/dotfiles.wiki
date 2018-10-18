@@ -3,8 +3,8 @@
 # Core
 * [Introduction to User Interface and Git](#introduction-to-user-interface-and-git)
 * [Advanced CSS](#advanced-css)
-* [JavaScript Fundamentals](#javaScript-fundamentals)
-* [Applied JavaScript](#applied-javaScript)
+* [JavaScript Fundamentals](#javascript-fundamentals)
+* [Applied JavaScript](#applied-javascript)
 
 
 ***
