@@ -1,5 +1,6 @@
 * [Meaningful Names](#meaningful-names)
 * [Functions](#functions)
+* [Comments](#comments)
 * [Formatting](#formatting)
 * [Boundaries](#boundaries)
 * [Unit Tests](#unit-tests)
@@ -386,6 +387,35 @@ Every system is build from a domain-specific language designed by the programmer
 Master programmers think of systems as stories to be told rather than programs to be written. They use the facilities of their chosen programming language to construct a much richer and more expressive language that can be used to tell that story. Part of that domain-specific language is the hierarchy of functions that describe all the actions that take place within that system. In an artful act of recursion, those actions are written to use the very domain-specific language they define to tell their own small part of the story.
 
 This chapter has been about the mechanics of writing functions well. If you follow the rules herein, your functions will be short, well named and nicely organized. But never forget that your real goal is to tell the story of the system, and that the functions you write need to fit cleanly into a clear and precise language to help you with that telling
+
+# Comments
+
+## Principles
+
+Truth can only be found in one place: the code. Only the code can truly tell you what it does. It is the only source of truly accurate information. Therefore, though comments are sometimes necessary, we will expend significant energy to minimize them.
+
+### Comments do not make up for bad code
+
+Clear and expressive code with few comments is far superior to cluttered and complex code with lots of comments. Rather than spend your time writing the comments that explain the mess, spend it cleaning that mess.
+
+### Explain yourself in code
+
+Explain yourself in code, not comments. In many cases it's simply a matter of creating a function that says the same thing as the comment you want to write.
+
+```
+# Bad
+# Check to see if the employee is eligible for full benefits
+if ((employee.flags and HOURLY_FLAG) and (employee.age > 65)):
+  ...
+
+# Good
+if employee.is_eligible_for_full_benefits():
+  ...
+```
+
+### Good comments
+
+### Bad comments
 
 # Formatting
 
