@@ -1563,3 +1563,54 @@ def test():
 
 test()
 ```
+
+### Time profiling
+
+To create a profile table containing where the time spent executing code occurs, and well as the total time spent in each, we can use the `cProfile` option while executing code on the command line:
+
+```
+$ python -m cProfile cryptoarithmetic.py
+```
+
+Or you can call this in a file:
+
+```
+import cProfile
+cProfile.run('test()')
+```
+
+After profiling this, `valid` is the culprit, particularly the `eval` call inside it. This is the **Law of Diminishing Returns**. We must focus our efforts on the most significant parts of our code, not areas that are already fast. 
+
+### Rethinking eval
+
+Based on the law of diminishing returns, we must focus our efforts on `eval`. Working on anything else will give us marginal speed improvements.
+
+Because `eval` is a built-in function, we can't modify its implementation to speed it up. Instead, there's two things we can do:
+
+1. Make fewer calls to `eval`.
+2. Make easier calls to `eval`.
+
+Is there a way to break up what we give to `eval` to make it easier to execute, and hence, faster?
+
+One way we could do this is with the strategy of **Divide and Conquer**:
+
+```
+# Call 1
+eval('ODD + ODD') # substituting numbers for letters of course
+
+# Call 2
+eval('EVEN')
+```
+
+Unfortunately, there's no obvious way to divide this up, while making a difference on the total execution time.
+
+We'll instead have to concentrate on making fewer calls. Three possible ways are to:
+
+1. Call `eval` with one big formula.
+2. Fill in and `eval` one digit at a time, stopping midstream if it won't work. This is the approach we used with the Zebra Puzzle, where we checked each iteration incrementally and stopped early if it didn't work.
+3. `eval` the function once with parameters passed to a function.
+
+The first approach _could_ work, but is probably not optimal. The second approach doesn't have an obvious way of working. For example, if you incrementally evaluate a digit, you won't know the answer until all digits are filled in, such as `EVEN -> 8V8N`
+
+
+
