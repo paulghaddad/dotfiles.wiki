@@ -220,6 +220,8 @@ Names are looked up in the narrowest relevant context and go up if not found (fr
 ## Strings
 
 Characteristics:
+* In Python 3, `bytes` contains sequences of 8-bit values, `str` contains sequences of Unicode characters. `bytes` and `str` instances can't be used together with operators like `+`.
+* In Python 2, `str` contains sequences of 8-bit values, `unicode` contains sequences of Unicode characters. `str` and `unicode` _can_ be used together with operators if the `str` only contains 7-bit ASCII characters.
 * Have the data type: `str`.
 
 Useful methods: 
