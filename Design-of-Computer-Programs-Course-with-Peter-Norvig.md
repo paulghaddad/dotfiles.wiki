@@ -1500,7 +1500,22 @@ This is exactly what the `permutations` function does:
 
 > r-length tuples, all possible orderings, no repeated elements
 
+Now to create the `fill_in` function:
 
+```
+def fill_in(formula):
+    "Generate all possible fillings-in of letters in formula with digits."
+    # Find all unique letters in the formula; 
+    letters = ''.join(set(re.findall(r'[A-Z]', formula)))
+    
+    # Iterate through all possible orderings, or permutations
+    for digits in itertools.permutations('1234567890', len(letters)):
+        # Create the translation table for the unique letters against the digits
+        table = str.maketrans(letters, ''.join(digits))
+        # Translate the formula
+        yield formula.translate(table)
+```
 
+Note that we implemented this using a generator. That way, if a valid translation is found early, we don't waste time iterating through the rest of the permutations.
 
 
