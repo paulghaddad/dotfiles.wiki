@@ -1614,9 +1614,40 @@ The first approach _could_ work, but is probably not optimal. The second approac
 
 ### Our approach to making fewer eval calls
 
-Under the hood, `eval` has to do many complex operations. It first has to parse the string into a tree; it then does a code generation step where it loads the specific numbers into memory and perform the operations on them, eventually leading to a `True` or `False` response. This process in shown below.
+Under the hood, `eval` has to do many complex operations. It first has to parse the string into a tree; it then does a code generation step where it loads the specific numbers into memory and perform the operations on them, eventually leading to an execution stage that results in a `True` or `False` response. This process in shown below.
 
 ![Eval](https://github.com/paulghaddad/dotfiles/blob/master/images/design_of_computer_programs_course/eval_operations.png)
+
+When you think about it, parsing the string into the tree and then doing the code generation part is the same for every call, the only difference are the specific numbers used, in this case 123, 45 and 2!
+
+So what we want is to do the general parts _once_ and then pass in the specific numbers with a function. Furthermore, we don't even need a name for this function, it can just be an unnamed function expression, or _lambda_.
+
+```
+YOU == ME ** 2    => function
+
+params: Y            ME = 45 
+        O            10*M + E = 45, etc.
+        U
+        M
+        E
+
+body:
+ 
+    # Same function every time, but different params passed
+    # in for every permutation
+    def F(Y, O, U, M, E):
+      return (100 * Y + 10 * O + U) == (10 * M + E) ** 2
+
+lambda:
+
+   f = lambda Y, M, E, U, O: (1*U+10*O+100*Y) == (1*E+10*M)**2
+
+   f(1, 2, 3, 4, 5) => False
+   f(2, 1, 7, 9, 8) => True
+```
+
+
+
 
 
 
