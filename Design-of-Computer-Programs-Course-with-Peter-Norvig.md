@@ -1646,9 +1646,66 @@ lambda:
    f(2, 1, 7, 9, 8) => True
 ```
 
+### Building this approach in code
 
+1. `solve` function: will solve a formula, ie `YOU == ME ** 2`
 
+2. `compile_formula` function: will take a string formula as input, ie `YOU == ME ** 2`, and return a lambda expression function: `f = lambda Y, M, E, U, O: (1*U+10*O+100*Y) == (1*E+10*M)**2`
 
+3. `compile_word`: Part of `compile_formula`; will take a word like `ME` and return it to something like `10M + E`, or `==` and compile it into itself, `==`, and `2` and compile it into itself: `2`.
+
+Here's my solution to `compile_word`:
+
+```
+    if not re.fullmatch(r'[A-Z]+', word):
+        return word
+
+    letters = list(word)
+
+    compiled_word = ''
+    for digit, letter in enumerate(reversed(letters)):
+        compiled_word += str(10**digit) + '*' + letter
+        if digit != len(letters) - 1:
+            compiled_word += ' + '
+
+    return f"({compiled_word})"
+```
+
+And here's a refactored version after seeing Norvig's approach:
+
+```
+def compile_word(word):
+    """
+    Compile a word of uppercase letters as numeric digits.
+    E.g., compile_word('YOU') => '(1*U+10*O+100*Y)'
+    Non-uppercase words unchanged: compile_word('+') => '+'
+    """
+    if str.isupper(word):
+        letters = list(word)
+
+        terms = [f"{10**digit}*{letter}" for digit, letter in enumerate(reversed(letters))]
+
+        return f"({' + '.join(terms)})"
+    else:
+        return word
+```
+
+### Lesson Recap
+
+Python features we discussed:
+
+* List comprehensions
+* Generator Expressions
+* Generators
+* Handling different types through Polymorphism: 
+  * Example was `timed_calls(n, ...)`, where `n` could be an `int` or `float`, and we handled each differently. We also distinguished between the two types with the `isinstance` function.
+* `eval`: map `str` -> Python object or function
+
+Instrumentation features we discussed:
+* timing: `time.clock()`
+* counting function invocations: `c`
+
+ 
 
 
 
