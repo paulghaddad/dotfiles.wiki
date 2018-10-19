@@ -1612,5 +1612,15 @@ We'll instead have to concentrate on making fewer calls. Three possible ways are
 
 The first approach _could_ work, but is probably not optimal. The second approach doesn't have an obvious way of working. For example, if you incrementally evaluate a digit, you won't know the answer until all digits are filled in, such as `EVEN -> 8V8N`
 
+### Our approach to making fewer eval calls
+
+Under the hood, `eval` has to do many complex operations. It first has to parse the string into a tree; it then does a code generation step where it loads the specific numbers into memory and perform the operations on them, eventually leading to a `True` or `False` response. This process in shown below.
+
+![Eval](https://github.com/paulghaddad/dotfiles/blob/master/images/design_of_computer_programs_course/eval_operations.png)
+
+
+
+
+
 
 
