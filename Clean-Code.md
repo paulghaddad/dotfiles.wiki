@@ -394,6 +394,8 @@ This chapter has been about the mechanics of writing functions well. If you foll
 
 Truth can only be found in one place: the code. Only the code can truly tell you what it does. It is the only source of truly accurate information. Therefore, though comments are sometimes necessary, we will expend significant energy to minimize them.
 
+
+
 ### Comments do not make up for bad code
 
 Clear and expressive code with few comments is far superior to cluttered and complex code with lots of comments. Rather than spend your time writing the comments that explain the mess, spend it cleaning that mess.
@@ -415,7 +417,23 @@ if employee.is_eligible_for_full_benefits():
 
 ### Good comments
 
+* Legal comments: ie copyright info, etc.
+* Informative Comments
+* Explanation of intent
+* Clarification
+* Warning of consequences
+* TODO comments
+* Amplify the importance of something that may otherwise seem inconsequential 
+
 ### Bad comments
+
+* Mumbling
+* Redundant comments
+* Misleading comments
+* Mandated comments
+* Noise comments
+* Commented out code
+* Too much information
 
 # Formatting
 
