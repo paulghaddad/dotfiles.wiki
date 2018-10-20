@@ -1,0 +1,87 @@
+## Basic JavaScript
+
+Completed the following projects:
+* [Precourse JS I](https://github.com/paulghaddad/Precourse/tree/master/Lesson4-JS-I)
+* [Precourse JS II](https://github.com/paulghaddad/Precourse/tree/master/Lesson5-JS-II)
+* [Precourse JS III](https://github.com/paulghaddad/Precourse/tree/master/Lesson6-JS-III)
+* [Precourse JS IV](https://github.com/paulghaddad/Precourse/tree/master/Lesson7-JS-IV)
+* [Basic JavaScript Mini](https://github.com/paulghaddad/Basic-JavaScript-Mini)
+* [Basic JavaScript](https://github.com/paulghaddad/Basic-JavaScript)
+* [JavaScript I](https://github.com/paulghaddad/JavaScript-I)
+* [React I](https://github.com/paulghaddad/React-I)
+
+Read:
+* The JavaScript Ninja
+
+Good resources:
+* Lambda Lessons: https://www.youtube.com/watch?v=bL-1YjvTRXQ&feature=youtu.be
+* [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
+
+Summary:
+For future practice, the `Basic JavaScript` and `JavaScript I` projects are good to do in tandem. Also, the JavaScript Ninja is a great reference for this material.
+
+## Advanced JavaScript
+
+Completed the following projects:
+* [Precourse JS V](https://github.com/paulghaddad/Precourse/tree/master/Lesson8-JS-V)
+* [Precourse JS VI](https://github.com/paulghaddad/Precourse/tree/master/Lesson9-JS-VI)
+* [Precourse JS VII](https://github.com/paulghaddad/Precourse/tree/master/Lesson10-JS-VII)
+* [Precourse JS VIII](https://github.com/paulghaddad/Precourse/tree/master/Lesson11-JS-VIII)
+* [JavaScript II - Mini](https://github.com/LambdaSchool/JavaScript-II-Mini)
+* [JavaScript II](https://github.com/LambdaSchool/JavaScript-II)
+
+Read:
+* The JavaScript Ninja
+
+Good resources:
+* https://app.pluralsight.com/library/courses/javascript-from-fundamentals-to-functional-js/table-of-contents
+* https://app.pluralsight.com/library/courses/javascript-objects-prototypes
+* https://app.pluralsight.com/library/courses/advanced-javascript (Modules 4-6)
+* https://app.pluralsight.com/library/courses/javascript-from-fundamentals-to-functional-js/table-of-contents
+
+Summary:
+For future practice, the four Precourse assignments and the JavaScript II project are good all around. No need to do the mini or the Advanced JavaScript project.
+
+## The DOM and JavaScript in the browser
+
+Completed the following projects:
+
+* [HTML-CSS](https://github.com/paulghaddad/Precourse/tree/master/Lesson2-HTML-CSS)
+* [CSS Positioning](https://github.com/paulghaddad/Precourse/tree/master/Lesson3-CSS-Positioning)
+* [DOM](https://github.com/paulghaddad/Precourse/tree/master/Lesson12-DOM)
+
+Read:
+* The JavaScript Ninja
+
+Good resources:
+* https://eloquentjavascript.net/
+* https://developer.mozilla.org/en-US/docs/Web/HTTP
+* https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model
+* https://developer.mozilla.org/en-US/docs/Web/API/Document
+* https://developer.mozilla.org/en-US/docs/Web/Events
+* https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs
+* https://developer.mozilla.org/en-US/docs/Web/JavaScript/EventLoop
+* https://javascript30.com/
+* https://developers.google.com/web/tools/chrome-devtools/evaluate-performance/reference#main
+* https://developers.google.com/web/fundamentals/architecture/app-shell
+
+Summary:
+There's definitely a lot to this subject. There's a huge deep dive on Javascript internals in the browser. For future practice, the CSS positioning and DOM exercises were good. Going deep in Eloquent JavaScript would probably be great, too.
+
+## React I
+
+Completed the following projects:
+* [React-I-Mini-Sprint)(https://github.com/paulghaddad/React-I-Mini-Sprint)
+* [React I](https://github.com/paulghaddad/React-I)
+
+Read:
+
+* React Quickly Chapters 1 - 8
+
+Good resources:
+* React Documentation
+* Dotfiles Wiki
+
+Summary:
+React is a vast topic, but this module did a nice job of understanding the main concepts behind React. For regular practice, the React I project is great. It also included a primer on `localStorage`. Going forward, I need to create more React apps and read the [React Create App](https://github.com/facebook/create-react-app/blob/master/packages/react-scripts/template/README.md) starter documentation.
+
