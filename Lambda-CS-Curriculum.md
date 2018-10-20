@@ -184,8 +184,17 @@ Project: [Components - Tab Creation](https://github.com/paulghaddad/Tabs-Compone
 
 This challenge covers DOM I, DOM II, Components I, Components II.
 
+## Project Week: User Interface
 
+* Build a website from scratch using assets, content, and instructions.
 
+### Sprint Challenge
+
+UI Project Week
+
+* Time to put the last 4 weeks of training to task. This week students will build a multi page website using skills from User Interface and Responsive Design, Web Tools and Frameworks, JavaScript, and Applied Javascript sprints.
+
+[Project](https://github.com/paulghaddad/User-Interface-Project-Week)
 
 
 
