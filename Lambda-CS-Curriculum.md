@@ -202,6 +202,56 @@ UI Project Week
 [Project](https://github.com/paulghaddad/User-Interface-Project-Week)
 
 
+***
+
+## React
+
+### Functional Components I
+
+* describe ReactJS and the problems that it tries to solve
+* use an html file set up a react environment and mount an application to a target DOM element using React and ReactDOM.render
+* use JSX to mount a DOM element and display that element in a web browser
+* explain how components work, and implement a functional component to render a piece of UI to the screen
+
+Project: [React-UI-Components](https://github.com/paulghaddad/React-UI-Components)
+
+### Functional Components II
+
+* describe props and state and how data flows in a react application
+* use props to dynamically pass data to a React Component making it reusable in different contexts
+* demonstrate the ability to implement nested functional components
+
+### Class Components I
+
+* explain class components, and use a class component to render some state data to the DOM
+* iterate over a list of of data and generate an array of React Components
+* share data between components using state and props
+* respond to events triggered by user interaction and handle user input via forms in React
+
+Projects:
+* [React Todo](https://github.com/paulghaddad/React-Todo)
+* [React-Sorting-Hat](https://github.com/paulghaddad/React-Sorting-Hat)
+
+### Class Components II
+
+* create, read and update a component’s state object
+* describe the rules of the setState function and demonstrate two ways to properly use it
+* implement reusable and nested class components
+
+Projects:
+
+* [Todo-React](https://github.com/paulghaddad/React-Todo)
+* [React-Sorting-Hat](https://github.com/LambdaSchool/React-Sorting-Hat)
+
+### Sprint Challenge
+
+React Wars
+
+This project will have you consuming a list of data from a server that we’re pulling in. The idea is to build out the proper components in order to get this list of data rendered to the screen using ReactJS and styling your app to be presentable.
+
+[Project](https://github.com/LambdaSchool/Sprint-Challenge-React-Wars)
+
+
 
 
 
