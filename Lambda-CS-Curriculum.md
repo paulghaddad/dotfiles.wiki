@@ -8,7 +8,7 @@
 * [User Interface Project](#project-week-user-interface)
 * [React](#react)
 * [Intermediate React](#intermediate-react)
-
+* [Single Page Applications](#single-page-applications)
 
 ***
 
@@ -312,7 +312,7 @@ Projects:
 * [React-Router-Movies](https://github.com/paulghaddad/React-Router-Movies)
 * [React-Router-Apple-Nav STRETCH ASSIGNMENT](https://github.com/paulghaddad/React-Router-Apple-Nav)
 
-## HTTP / AJAX I
+### HTTP / AJAX I
 
 * describe promises and demonstrate the use of the `.then` and `.catch` methods
 * explain what AJAX stands for, it’s benefits and how to make AJAX requests from a React Application
@@ -324,7 +324,7 @@ Projects:
 * [HTTP-AJAX](https://github.com/paulghaddad/HTTP-AJAX)
 * [HTTP Movies - Stretch Assignment](https://github.com/paulghaddad/HTTP-Movies-Stretch-Assignment)
 
-## HTTP / AJAX II
+### HTTP / AJAX II
 
 * make POST requests to an external API using axios
 * make DELETE requests to an external API using axios
@@ -335,7 +335,7 @@ Projects:
 * [HTTP-AJAX](https://github.com/paulghaddad/HTTP-AJAX)
 * [HTTP Movies - Stretch Assignment](https://github.com/paulghaddad/HTTP-Movies-Stretch-Assignment)
 
-## Sprint Challenge
+### Sprint Challenge
 
 React (SPA) Smurfs
 Students will build out a CRUD application consuming an API that Creates Reads Updates and Deletes Smurfs
