@@ -7,6 +7,7 @@
 * [Applied JavaScript](#applied-javascript)
 * [User Interface Project](#project-week-user-interface)
 * [React](#react)
+* [Intermediate React](#intermediate-react)
 
 
 ***
