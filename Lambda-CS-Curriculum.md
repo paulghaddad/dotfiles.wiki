@@ -282,6 +282,69 @@ Project: [React Insta Clone](https://github.com/paulghaddad/React-Insta-Clone)
 * use styled-components to add functional styles to their React Components
 
 
+***
+
+## Single Page Applications
+
+### React Router I
+
+* explain the difference between client-side routing and server-side routing
+* add React Router to an application and set up basic routing
+* describe the `Route` component and set up routes within a React Application
+* create dynamic routes using URL parameters and the `match` object
+* use the `Link component to navigate between routes
+
+Projects:
+
+* [React Router Basic Nav](https://github.com/paulghaddad/React-Router-Basic-Nav)
+* [React-Router-Movies](https://github.com/paulghaddad/React-Router-Movies)
+* [React-Router-Apple-Nav STRETCH ASSIGNMENT](https://github.com/paulghaddad/React-Router-Apple-Nav)
+
+### React Router II
+
+* pass data to components rendered by React Router via the render prop
+* add nested routes to an application and display sub-nav views
+* use the built in `history` object to programmatically navigate to other routes
+* explain the difference between `Link` and `NavLink` and when to use which to navigate declaratively between routes
+
+Projects:
+
+* [React-Router-Movies](https://github.com/paulghaddad/React-Router-Movies)
+* [React-Router-Apple-Nav STRETCH ASSIGNMENT](https://github.com/paulghaddad/React-Router-Apple-Nav)
+
+## HTTP / AJAX I
+
+* describe promises and demonstrate the use of the `.then` and `.catch` methods
+* explain what AJAX stands for, it’s benefits and how to make AJAX requests from a React Application
+* explain what HTTP is and the methods used to perform CRUD operations
+* make GET requests to an external API using axios
+
+Projects:
+
+* [HTTP-AJAX](https://github.com/paulghaddad/HTTP-AJAX)
+* [HTTP Movies - Stretch Assignment](https://github.com/paulghaddad/HTTP-Movies-Stretch-Assignment)
+
+## HTTP / AJAX II
+
+* make POST requests to an external API using axios
+* make DELETE requests to an external API using axios
+* make PUT requests to an external API using axios
+
+Projects:
+
+* [HTTP-AJAX](https://github.com/paulghaddad/HTTP-AJAX)
+* [HTTP Movies - Stretch Assignment](https://github.com/paulghaddad/HTTP-Movies-Stretch-Assignment)
+
+## Sprint Challenge
+
+React (SPA) Smurfs
+Students will build out a CRUD application consuming an API that Creates Reads Updates and Deletes Smurfs
+
+[Project](https://github.com/paulghaddad/Sprint-Challenge-React-Smurfs)
+
+
+
+
 
 
 
