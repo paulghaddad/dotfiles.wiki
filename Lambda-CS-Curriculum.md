@@ -253,6 +253,34 @@ This project will have you consuming a list of data from a server that we’re p
 [Project](https://github.com/LambdaSchool/Sprint-Challenge-React-Wars)
 
 
+***
+
+## Intermediate React
+
+### React Tooling
+
+* demonstrate the the ability to use create-react-app to boilerplate a react application
+* describe and be able to use PropTypes to ‘type check’ specific data being passed down to a child component
+
+Project: [React Insta Clone](https://github.com/paulghaddad/React-Insta-Clone)
+
+### The React Lifecycle
+
+* describe the three phases of the React Component Lifecycle
+* properly explain what the `constructor` and `render` methods do and what their place is in the React Component Lifecycle
+* use the `componentDidMount` function to set a component’s state post render
+
+### React Composition Patterns
+
+* be able to explain and implement a React Higher Order Component to conditionally render protected content to the screen
+* explain why state driven views and components are useful patterns for scalability and reuse and how React enables those patterns
+
+### CSS in JS
+
+* understand how to style React components using CSS as well as Reactstrap
+* use styled-components to add functional styles to their React Components
+
+
 
 
 
