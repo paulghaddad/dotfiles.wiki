@@ -6,6 +6,7 @@
 * [JavaScript Fundamentals](#javascript-fundamentals)
 * [Applied JavaScript](#applied-javascript)
 * [User Interface Project](#project-week-user-interface)
+* [React](#react)
 
 
 ***
