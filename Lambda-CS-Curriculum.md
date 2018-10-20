@@ -5,6 +5,7 @@
 * [Advanced CSS](#advanced-css)
 * [JavaScript Fundamentals](#javascript-fundamentals)
 * [Applied JavaScript](#applied-javascript)
+* [User Interface Project](#project-week-user-interface)
 
 
 ***
@@ -183,6 +184,10 @@ Project: [Components - Tab Creation](https://github.com/paulghaddad/Tabs-Compone
 [Applied JavaScript Challenge](https://github.com/paulghaddad/Sprint-Challenge-Applied-Javascript)
 
 This challenge covers DOM I, DOM II, Components I, Components II.
+
+
+***
+
 
 ## Project Week: User Interface
 
