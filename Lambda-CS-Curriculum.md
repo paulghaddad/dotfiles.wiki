@@ -342,6 +342,42 @@ Students will build out a CRUD application consuming an API that Creates Reads U
 
 [Project](https://github.com/paulghaddad/Sprint-Challenge-React-Smurfs)
 
+## Redux
+
+### Redux Fundamentals I
+
+* create a Redux Store and connect it to a React application
+* write Actions and Action Creators to describe state changes
+* write Reducers to respond to actions and update state
+
+Projects:
+
+* [Redux Counter - Starter Assignment](https://github.com/paulghaddad/Redux-Counter)
+* [Redux Todo](https://github.com/paulghaddad/Redux-Todo)
+
+### Redux Fundamentals II
+
+* demonstrate the proper use of `Object.assign()`, `Array.concat()`, `Array.map()` & `Array.filter()`
+* explain what Redux is and the problem it solves
+
+### Async Redux - Redux Thunk
+
+add Redux Middleware to a Redux Store
+effectively use `redux-thunk applyMiddleware` and asynchronous action creators to consume data from external API’s
+describe the Finite State Machine pattern and it’s relationship to building Redux applications
+
+Projects:
+
+* [Redux-Swapi](https://github.com/paulghaddad/Redux-Swapi)
+* [Redux-Friends](https://github.com/paulghaddad/Redux-Friends)
+
+### Sprint Challenge
+
+Redux Smurfs
+This challenge will have you interfacing with a list of Smurf Data. Your challenge is to build a CRUD application that consumes this Smurf Village using ReactJS and Redux.
+
+[Project](https://github.com/paulghaddad/Sprint-Challenge-Redux-Smurfs)
+
 
 
 
