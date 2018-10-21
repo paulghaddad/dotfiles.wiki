@@ -9,6 +9,7 @@
 * [React](#react)
 * [Intermediate React](#intermediate-react)
 * [Single Page Applications](#single-page-applications)
+* [Redux](#redux)
 
 ***
 
