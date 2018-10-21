@@ -343,6 +343,8 @@ Students will build out a CRUD application consuming an API that Creates Reads U
 
 [Project](https://github.com/paulghaddad/Sprint-Challenge-React-Smurfs)
 
+***
+
 ## Redux
 
 ### Redux Fundamentals I
@@ -379,6 +381,13 @@ This challenge will have you interfacing with a list of Smurf Data. Your challen
 
 [Project](https://github.com/paulghaddad/Sprint-Challenge-Redux-Smurfs)
 
+***
+
+## Project Week: Front End
+
+[Front End Project Week: Lambda Notes](https://github.com/paulghaddad/front-end-project-week)
+
+This is a week long sprint challenge where students will take a design document and some mock-ups to create a Note taking app using ReactJS
 
 
 
