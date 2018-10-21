@@ -448,7 +448,7 @@ The data access layer is provided so you can concentrate on building the endpoin
 * explain what SQL is and it’s advantages
 * query data from a single table
 
-Project: [SQL Lab}(https://github.com/paulghaddad/sql-lab)
+Project: [SQL Lab](https://github.com/paulghaddad/sql-lab)
 
 ### Inserting and Modifying Data
 
