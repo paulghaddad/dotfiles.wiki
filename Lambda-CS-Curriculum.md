@@ -12,6 +12,7 @@
 * [Redux](#redux)
 * [Project Week: Front End](#project-week-front-end)
 * [Building RESTful Web APIs with Express and Node.js](#building-restful-web-apis-with-express-and-nodejs)
+* [Adding Data Persistence to Web APIs]()
 
 
 ***
@@ -436,8 +437,37 @@ The data access layer is provided so you can concentrate on building the endpoin
 
 [Project](https://github.com/paulghaddad/Sprint-Challenge-Node-Express)
 
+***
 
+## Adding Data Persistence to Web APIs
 
+### Introduction to Relational Databases and SQL
+
+* explain what a Relational Database is and it’s core components.
+* create databases and tables to store relational data.
+* explain what SQL is and it’s advantages
+* query data from a single table
+
+Project: [SQL Lab}(https://github.com/paulghaddad/sql-lab)
+
+### Inserting and Modifying Data
+
+* insert data into a relational database
+* modify existing data inside a relational database.
+* delete data from a relational database
+
+Project: [DB-Zoos](https://github.com/paulghaddad/db-zoos)
+
+### Querying Data, Migrations and Seeding
+
+* add relationships between tables
+* explain data normalization and normal forms
+
+Project: [DB Recipe Book Lab](https://github.com/paulghaddad/db-recipe-book)
+
+### Sprint Challenge
+
+[Adding Data Persistence to Web APIs Sprint Challenge](https://github.com/paulghaddad/Sprint-Challenge-RDBMS)
 
 
 
