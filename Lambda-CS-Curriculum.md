@@ -390,6 +390,50 @@ This challenge will have you interfacing with a list of Smurf Data. Your challen
 
 This is a week long sprint challenge where students will take a design document and some mock-ups to create a Note taking app using ReactJS
 
+***
+
+## Building RESTful Web APIs with Express and Node.js
+
+### Introduction to Node.js and Express
+
+* explain what Node.js is and it’s core features.
+* explain what Express is and it’s core features.
+* explain the basics of the REST architectural style.
+* create an API that can respond to GET requests.
+
+Project: [Node I and II Lab](https://github.com/paulghaddad/Node-Express-Lab)
+
+### Server-side Routing
+
+explain how routing works in an express application.
+use postman to manually test Web APIs.
+read data from the query string, request body and route parameters.
+
+Project: [Node I and II Lab](https://github.com/paulghaddad/Node-Express-Lab)
+
+### Express Middleware
+
+* explain what middleware is and the different types.
+* write custom middleware.
+
+Project: [Node Blog](https://github.com/paulghaddad/Node-Blog)
+
+### Deployment and Good Practices
+
+* write error handling middleware
+* use Express Routers to organize Web API code.
+
+Project: [Node Blog](https://github.com/paulghaddad/Node-Blog)
+
+### Sprint Challenge
+
+Building Web APIs Sprint Challenge
+In this project you will use the acquired knowledge about REST, Express and Node.js to design and build an API to performs CRUD operations on projects and actions.
+
+The data access layer is provided so you can concentrate on building the endpoints.
+
+[Project](https://github.com/paulghaddad/Sprint-Challenge-Node-Express)
+
 
 
 
