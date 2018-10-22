@@ -469,7 +469,39 @@ Project: [DB Recipe Book Lab](https://github.com/paulghaddad/db-recipe-book)
 
 [Adding Data Persistence to Web APIs Sprint Challenge](https://github.com/paulghaddad/Sprint-Challenge-RDBMS)
 
+***
 
+## Authentication
+
+### Introduction to Authentication
+
+* explain what is authentication and provide guidelines for password security.
+* hash passwords before saving them to the database.
+
+Project: [Adding Authentication to an API using Sessions and Cookies](https://github.com/paulghaddad/auth-i)
+
+### Using Sessions and Cookies
+
+* use in-memory sessions to persist authentication information across requests
+* implement logout using a sessions based API
+* restrict access to resources, allowing access only for authenticated users
+
+Project: [Adding Authentication to an API using Sessions and Cookies](https://github.com/paulghaddad/auth-i)
+
+### Using JSON Web Tokens (JWT)
+
+* explain the three different parts of a JSON web token.
+* add authentication to an API using JSON Web Tokens (JWTs)
+
+Project: [Authentication II](https://github.com/paulghaddad/auth-ii)
+
+### Client Side Authentication
+
+* handle a JSON web token produced by a web server within a client side application
+
+### Sprint Challenge
+
+[Project](https://github.com/paulghaddad/Sprint-Challenge-Authentication)
 
 
 
