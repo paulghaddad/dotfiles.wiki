@@ -685,6 +685,32 @@ A better rule than one assert per test is one _concept_ per test.
 
 # Code Smells and Heuristics
 
+### Inappropriate information (C1)
+
+Comments should be reserved for technical notes about the code and design. Change histories and other meta-data such as authors, last-modified-date, etc should not appear in comments.
+
+### Obsolete Comment (C2)
+
+A comment that is old, irrelevant and incorrect is obsolete. Comments get old quickly. It is best not to write a comment that will become obsolete. If you find an obsolete comment, it is best to update or delete it. Obsolete comments tend to migrate away from the code they once described. They become floating islands of irrelevance and misdirection in the code.
+
+### Redundant Comment (C3)
+
+A comment is redundant if it describes something that adequately describes itself:
+
+```
+i += 1 # increment i
+```
+
+Comments should say things that the code cannot say for itself.
+
+### Poorly Written Comment (C4)
+
+A comment worth writing is worth writing well. If you are going to write a comment, take the time to make sure it is the beast comment you can write. Choose your words carefully. Use correct grammar and punctuation. Don't ramble and don't state the obvious. Be brief.
+
+### Commented-Out Code (C5)
+
+When you see commented-out code, delete it! It's always in source control if you need it!
+
 ## Functions
 
 ### Too many arguments (F1)
