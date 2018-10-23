@@ -17,6 +17,7 @@
 * [Testing](#testing)
 * [Project Week - Back End](#project-week-back-end)
 
+# Computer Science
 
 ***
 
@@ -537,3 +538,15 @@ Project: [Server Testing](https://github.com/paulghaddad/Server-Testing)
 
 ### Backend Project - [Lambda Notes Backend](https://github.com/paulghaddad/back-end-project-week)
 
+
+***
+
+
+## Intro to Python/OOP
+
+### Introduction to Python
+
+* write code that demonstrates Python basics
+* apply basic Python knowledge to a more complex project
+
+Project: [Intro to Python](https://github.com/paulghaddad/Intro-Python)
