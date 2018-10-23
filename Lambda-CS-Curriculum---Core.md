@@ -552,3 +552,21 @@ Project: [Server Testing](https://github.com/paulghaddad/Server-Testing)
 * apply basic Python knowledge to a more complex project
 
 Project: [Intro to Python](https://github.com/paulghaddad/Intro-Python)
+
+### Python OOP
+
+* understand and apply the concepts of object-oriented design using Python
+* demonstrate an understanding of inheritance through appropriate method overriding and use of super()
+
+Project: [Python OOP](https://github.com/paulghaddad/Python-OOP-Toy)
+
+### Sprint Challenge
+
+Intro to Python and Object-Oriented Programming
+
+In this sprint challenge you will:
+
+Implement the classic game of Breakout using the pygame library
+Though some basic block and ball classes are provided, you will subclass these to add the necessary functionality for the game
+
+[Project](https://github.com/paulghaddad/Sprint-Challenge--Intro-Python)
