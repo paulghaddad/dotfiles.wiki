@@ -13,6 +13,7 @@
 * [Project Week: Front End](#project-week-front-end)
 * [Building RESTful Web APIs with Express and Node.js](#building-restful-web-apis-with-express-and-nodejs)
 * [Adding Data Persistence to Web APIs](#adding-data-persistence-to-web-apis)
+* [Authentication](#authentication)
 
 
 ***
@@ -503,6 +504,29 @@ Project: [Authentication II](https://github.com/paulghaddad/auth-ii)
 
 [Project](https://github.com/paulghaddad/Sprint-Challenge-Authentication)
 
+***
 
+## Testing
 
+### Introduction to Automated Testing
 
+* explain what automated testing is and why it’s important.
+* use Jest to test the expected behavior of a variety of JavaScript functions.
+* test asynchronous code.
+
+Project: [Testing Assignment](https://github.com/paulghaddad/Testing)
+
+### Testing React Applications
+
+* use Snapshot Testing to detect regressions.
+* test React components.
+
+Project: [React Testing](https://github.com/paulghaddad/React-Testing)
+
+### Testing Web APIs
+
+* test a simple Web API.
+
+Project: [Server Testing](https://github.com/paulghaddad/Server-Testing)
+
+***
