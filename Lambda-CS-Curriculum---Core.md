@@ -19,6 +19,8 @@
 
 # Computer Science
 
+* [Intro to Python/OOP](#intro-to-pythonoop)
+
 ***
 
 
