@@ -537,7 +537,3 @@ Project: [Server Testing](https://github.com/paulghaddad/Server-Testing)
 
 ### Backend Project - [Lambda Notes Backend](https://github.com/paulghaddad/back-end-project-week)
 
-
-***
-
-# Computer Science
