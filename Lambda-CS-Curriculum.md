@@ -531,3 +531,12 @@ Project: [React Testing](https://github.com/paulghaddad/React-Testing)
 Project: [Server Testing](https://github.com/paulghaddad/Server-Testing)
 
 ***
+
+## Project Week: Back End
+
+### Backend Project - [Lambda Notes Backend](https://github.com/paulghaddad/back-end-project-week)
+
+
+***
+
+# Computer Science
