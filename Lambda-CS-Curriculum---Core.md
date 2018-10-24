@@ -608,5 +608,31 @@ In this sprint challenge, you will:
 
 [Project](https://github.com/paulghaddad/Sprint-Challenge--Data-Structures-Algorithms)
 
+***
 
+## Graphs
+
+### Graphs I
+
+* describe what graphs are, describe their components, what they’re useful for, and can draw graphs of different types
+* describe what breadth-first search (BFS) is and its uses, and can manually run a sample BFS
+
+Project: [Graphs](https://github.com/paulghaddad/Graphs)
+
+### Graphs II
+
+* describe what connected components are on a graph and their uses, and can implement an algorithm for finding connected components
+* describe a depth-first search and its uses, and can manually run a DFS on a graph
+
+### Sprint Challenge
+
+Route Packets over a Simulated Network
+
+In this sprint challenge, you will:
+* Write code to perform a breadth-first search over a graph
+* Using the BFS, determine the shortest path between two “computers” on a “network” a s defined by a graph
+* Allow the user to specify the source and destination hosts on the command line
+* Display the shortest path between the hosts
+
+[Project](https://github.com/paulghaddad/Sprint-Challenge--Graphs)
 
