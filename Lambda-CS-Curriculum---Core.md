@@ -583,3 +583,29 @@ Though some basic block and ball classes are provided, you will subclass these t
 * take an existing first-pass solution to a problem and improve upon it
 
 Project: [Algorithms](https://github.com/paulghaddad/Algorithms)
+
+### Data Structures
+
+* enumerate how linked lists work as well as what some of their pros and cons are.
+* enumerate how queues work as well as what some of their pros and cons are.
+* enumerate how binary search trees work as well as what some of their pros and cons are.
+* enumerate how heaps work as well as what some of their pros and cons are.
+
+Project: [Data Structures](https://github.com/paulghaddad/Data-Structures)
+
+### Sprint Challenge
+
+Binary Search Tree Algorithms, Heapsort, and Complexity Analysis
+
+In this sprint challenge, you will:
+
+* Implement depth-first search on a binary search tree
+* Implement breadth-first search on a binary search tree
+* Implement heapsort
+* Perform complexity analysis of the above operations
+* Analyze the time complexity of a number of other algorithms
+
+[Project](https://github.com/paulghaddad/Sprint-Challenge--Data-Structures-Algorithms)
+
+
+
