@@ -24,7 +24,7 @@
 * [Graphs](#graphs)
 * [Intro to Django](#intro-to-django)
 * [Project Week: LambdaMUD](#project-week-lambdamud)
-* [Intro to C]()
+* [Intro to C](#intro-to-c)
 
 ***
 
