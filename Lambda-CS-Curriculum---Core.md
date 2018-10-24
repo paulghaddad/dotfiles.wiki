@@ -570,3 +570,16 @@ Implement the classic game of Breakout using the pygame library
 Though some basic block and ball classes are provided, you will subclass these to add the necessary functionality for the game
 
 [Project](https://github.com/paulghaddad/Sprint-Challenge--Intro-Python)
+
+***
+
+## Algorithms and Data Structures
+
+### Algorithms
+
+* define what runtime complexity is and enumerate the main big O runtime classifications
+* identify when a problem is amenable to a recursive solution and utilize recursion in order to solve it
+* approach a novel problem and come up with a workable first-pass solution.
+* take an existing first-pass solution to a problem and improve upon it
+
+Project: [Algorithms](https://github.com/paulghaddad/Algorithms)
