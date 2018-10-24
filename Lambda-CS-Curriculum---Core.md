@@ -21,6 +21,7 @@
 
 * [Intro to Python/OOP](#intro-to-pythonoop)
 * [Algorithms and Data Structures](#algorithms-and-data-structures)
+* [Graphs](#graphs)
 
 ***
 
