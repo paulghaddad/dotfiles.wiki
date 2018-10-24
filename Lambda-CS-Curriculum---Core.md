@@ -23,7 +23,8 @@
 * [Algorithms and Data Structures](#algorithms-and-data-structures)
 * [Graphs](#graphs)
 * [Intro to Django](#intro-to-django)
-* [Project Week: LambdaMUD]()
+* [Project Week: LambdaMUD](#project-week-lambdamud)
+* [Intro to C]()
 
 ***
 
@@ -682,4 +683,36 @@ Deploy your project app for the week to Heroku
 ## Project Week: LambdaMUD
 
 Project: [LambdaMUD](https://github.com/paulghaddad/LambdaMUD-Project)
+
+
+***
+
+
+## Intro to C
+
+### Introduction To C
+
+* describe and use header files, basic types, arrays, strings, flow control, and functions in C
+* describe how a computer’s memory model works and how pointers relate to this memory model in C.
+* utilize pointers appropriately in order to work with dynamic memory.
+* use structs to create more complex composite types in C.
+
+Project: [Intro to C](https://github.com/paulghaddad/Intro-to-C)
+
+### Processes and System Calls
+
+* describe how computers execute programs using the process abstraction
+* describe what system calls are and why they are useful
+
+Project: [Processes and System Calls](https://github.com/paulghaddad/Processes)
+
+### Sprint Challenge
+
+Write a Unix Program to Display a Directory Listing
+In this sprint challenge, you will:
+
+* Answer basic questions about operating systems.
+* Write a C program that makes Unix system calls to read directory listings, then displays the results on the console.
+
+[Project](https://github.com/paulghaddad/Sprint-Challenge--Intro-C-OS)
 
