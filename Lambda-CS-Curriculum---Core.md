@@ -22,7 +22,8 @@
 * [Intro to Python/OOP](#intro-to-pythonoop)
 * [Algorithms and Data Structures](#algorithms-and-data-structures)
 * [Graphs](#graphs)
-* [Intro to Django]()
+* [Intro to Django](#intro-to-django)
+* [Project Week: LambdaMUD]()
 
 ***
 
@@ -677,4 +678,8 @@ Deploy your project app for the week to Heroku
 
 ***
 
+
+## Project Week: LambdaMUD
+
+Project: [LambdaMUD](https://github.com/paulghaddad/LambdaMUD-Project)
 
