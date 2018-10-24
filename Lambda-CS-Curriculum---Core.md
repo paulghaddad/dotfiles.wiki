@@ -22,6 +22,7 @@
 * [Intro to Python/OOP](#intro-to-pythonoop)
 * [Algorithms and Data Structures](#algorithms-and-data-structures)
 * [Graphs](#graphs)
+* [Intro to Django]()
 
 ***
 
@@ -636,4 +637,44 @@ In this sprint challenge, you will:
 * Display the shortest path between the hosts
 
 [Project](https://github.com/paulghaddad/Sprint-Challenge--Graphs)
+
+
+***
+
+
+## Intro to Django
+
+### Django basics and setup
+
+* setup and use basic Python/Django development environment
+* describe and use the Django migration system
+* add a data model to Django
+* add data to the database using a Python shell
+* use a .env file to track SECRET_KEY and other variables
+* set up and use the Django admin interface
+* migrate models with new fields added
+* subclass and specialize a model
+* run SQL and ORM commands to investigate Django’s SQL database
+
+Project: [Django back end](https://github.com/paulghaddad/Intro-Django)
+
+### Building APIs
+
+* set up the Django REST Framework and connect a model to an endpoint
+* control which information is exposed based on the currently-logged-in user
+* use token authorization to assign correct permissions to various users
+
+### Sprint Challenge
+
+Deploy Django App to Heroku
+In this sprint challenge, you will:
+
+Set up an account at Heroku, if you don’t already have one
+Deploy your project app for the week to Heroku
+
+[Project](https://github.com/paulghaddad/Sprint-Challenge--Django-I)
+
+
+***
+
 
