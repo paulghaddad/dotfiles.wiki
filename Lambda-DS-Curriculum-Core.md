@@ -7,7 +7,7 @@
 * [Storytelling with Data](#storytelling-with-data)
 * [Creating Effective Reports](#creating-effective-reports)
 * [Hypothesis Testing](#hypothesis-testing-1)
-* [DS Project 1 - Exploring Data]()
+* [DS Project 1 - Exploring Data](#ds-project-1---exploring-data)
 
 ***
 
