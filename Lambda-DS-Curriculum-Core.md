@@ -9,7 +9,8 @@
 * [Hypothesis Testing](#hypothesis-testing-1)
 * [DS Project 1 - Exploring Data](#ds-project-1---exploring-data)
 * [Linear Algebra](#linear-algebra)
-* [Linear Regression]()
+* [Linear Regression](#linear-regression)
+* [Advanced Regression]()
 
 ***
 
@@ -225,4 +226,16 @@ Requirements:
 * predict a vertex value v_i from v_0…v_i-1 via cubic regression
 * predict a vertex value v_i from v_0…v_i-1 via linear regression
 * use the matrix method to manually compute linear regression
+
+***
+
+## Advanced Regression
+
+### Regression Analysis
+
+* Illustrate the difference between between precision, accuracy, and bias in predictive modeling
+* Construct and plot a linear equation including higher powered terms to capture nonlinear functional forms
+* Fit linear regression models using both simple regression and multivariate regression models and interpret regression equations (regressions on high dimensionality datasets)
+* Can use Gradient Descent to estimate linear regression coefficients
+* Student can code the closed form (linear algebra - Least Squares Solution) using numpy
 
