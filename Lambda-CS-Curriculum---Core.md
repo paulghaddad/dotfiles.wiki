@@ -26,8 +26,8 @@
 * [Project Week: LambdaMUD](#project-week-lambdamud)
 * [Intro to C](#intro-to-c)
 * [Hash Tables/Theory of Computation](#hash-tablestheory-of-computation)
-* [Computer Architecture]()
-* [Web Server]()
+* [Computer Architecture](#computer-architecture)
+* [Web Server](#web-server)
 
 ***
 
