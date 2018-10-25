@@ -51,3 +51,35 @@ Project: [Intro to Data Science Assignment 3 - Statistics Fundamentals](https://
 * successfully conduct a hypothesis test
 
 Project: [Intro to Data Science Assignment 4 - Hypothesis Testing](https://colab.research.google.com/drive/1qqX8nDOw7z4t0tOUVBEwfo8uV3FM0GZl)
+
+### Linear Algebra Foundations
+
+* understand basic Linear Algebra structure: Vectors and Matrices
+* understand common matrix formats: row matrix, column matrix, square matrix, identity matrix, diagonal matrix, triangular matrix,
+* perform basic matrix operation using NumPy: matrix multiplication, inverse, transpose,
+
+Project: [Intro to Data Science Assignment 5 - Linear Algebra Foundations](https://colab.research.google.com/drive/1u0XBbdsC1E6t2CoH62kYwJ0BBVxkqpYQ)
+
+### Linear Algebra Applications
+
+* compute the “Least Squares Solution” of a linear regression
+* solve equations simultaneously using matrix algebra
+* represent equations in matrix form
+
+Project: [Intro to Data Science Assignment 6 - Linear Algebra Applications](https://colab.research.google.com/drive/1QYWrZjShI8-Ao1FrjL8liJNnS--n5jjx)
+
+### DS Final Project Day 1
+
+* perform basic feature engineering tasks
+* make predictions on a test datset
+* train a model with sklearn
+
+Project: [Intro to Data Science Assignment 7 - Final Project Day 1](https://colab.research.google.com/drive/14GTb5Zq-8Xif7DmPTcRfxawvpA1N-zwU)
+
+### DS Final Project Day 2
+
+* perform basic feature engineering tasks
+* understand at a high level the types of supervised learning models
+* improve upon baseline model to obtain a high level of model accuracy
+
+Project: [Intro to Data Science Assignment 8 - Final Project Day 2](https://colab.research.google.com/drive/1OWWg2skvgXyVSJBva9TUj7SPvR19Mdbl)
