@@ -20,7 +20,8 @@
   * [DS Project 3 - Reproducible Data Science](#ds-project-3---reproducible-data-science)
 * [DS - Machine Learning](#ds---machine-learning)
   * [Unsupervised Learning](#unsupervised-learning)
-  * [Natural Language Processing]()
+  * [Natural Language Processing](#natural-language-processing)
+* [Tree Ensembles]()
 
 ***
 
@@ -377,3 +378,7 @@ Projects:
 * Utilize stemming to derive the base form of a word
 * Filter out Stop Words
 * Tokenize a body of text
+
+*** 
+
+# Tree Ensembles
