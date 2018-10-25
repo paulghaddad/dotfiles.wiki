@@ -11,7 +11,8 @@
 * [Linear Algebra](#linear-algebra)
 * [Linear Regression](#linear-regression)
 * [Advanced Regression](#advanced-regression)
-* [Model Validation]()
+* [Model Validation](#model-validation)
+* [DS Project 2 - Predicting Data]()
 
 ***
 
@@ -251,3 +252,24 @@ Requirements:
 * Understand the difference between type I and type II error, and the tradeoff inherent in trying to reduce both
 * Compare competing metrics of model fit and quality to select the most appropriate: R, R-squared, Accuracy, Root Mean Squared Error, AUC ROC
 
+***
+
+## DS Project 2 - Predicting Data
+
+### Extend notebook with predictive analysis
+
+* distinguish between dependent and independent variables
+* fit and validate a linear regression
+* fit and validate other regression types
+* compare and contrast regression models
+* predict new results with a regression model
+
+### Sprint Challenge
+
+DS Project 2 - Predicting Data
+
+* Answer: which variables make sense to be dependent, and which independent?
+* Fit and validate/refine a linear regression.
+* Fit and validate/refine at least one other type of regression model.
+* Answer: which sort of regression was more informative/interesting, and why?
+* Use the model you chose in requirement 4 to predict new results, and discuss.
