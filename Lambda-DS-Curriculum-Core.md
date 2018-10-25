@@ -18,7 +18,7 @@
   * [Productization](#productization)
   * [Big Data](#big-data)
   * [DS Project 3 - Reproducible Data Science](#ds-project-3---reproducible-data-science)
-* [DS - Machine Learning]()
+* [DS - Machine Learning](#ds---machine-learning)
   * [Unsupervised Learning]()
 
 ***
