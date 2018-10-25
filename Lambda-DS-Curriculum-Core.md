@@ -12,7 +12,8 @@
 * [Linear Regression](#linear-regression)
 * [Advanced Regression](#advanced-regression)
 * [Model Validation](#model-validation)
-* [DS Project 2 - Predicting Data]()
+* [DS Project 2 - Predicting Data](#ds-project-2---predicting-data)
+* [Software Engineering and Reproducible Research]()
 
 ***
 
@@ -273,3 +274,17 @@ DS Project 2 - Predicting Data
 * Fit and validate/refine at least one other type of regression model.
 * Answer: which sort of regression was more informative/interesting, and why?
 * Use the model you chose in requirement 4 to predict new results, and discuss.
+
+***
+
+# DS - Data Engineering
+
+## Software Engineering and Reproducible Research
+
+### Methods, Style, Containers
+
+* Understand Python virtual environments, and use pipenv and other modern tools to create and use them
+* Use appropriate static code checking tools (Flake8, autopep8, yapf), integrated with an editor and git workflow, to enforce consistent pep8 styling on Python code
+* Use Docker containers to simplify Python/Jupyter workflow
+* Utilize python libraries (Beautiful Soup) to scrape data to create custom datasets
+
