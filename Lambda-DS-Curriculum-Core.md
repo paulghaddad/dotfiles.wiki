@@ -3,6 +3,8 @@
 # Data Science
 
 * [Intro to Data Science](#intro-to-data-science)
+* [Descriptive Statistics](#ds---descriptive-statistics)
+* [Storytelling with Data}()
 
 ***
 
@@ -110,4 +112,26 @@ Project: [Intro to Data Science Assignment 8 - Final Project Day 2](https://cola
 
 * infer and support statements based on data
 * identify misleading statements not actually backed by the data
+
+***
+
+## Storytelling with Data
+
+### Intro to Storytelling with Data
+
+* generate interesting ideas for data storytelling
+* Select visualizations that are appropriate to the type and distribution of data
+
+### Guidelines
+
+* Recognize when visualizations may obfuscate or mislead interpretation of data and understand how to ethically share results with non-experts
+
+### Explanatory visualization
+
+* transform visualizations from exploratory to explanatory, to emphasize your message and reduce clutter
+
+### Delivery formats
+
+* Use Markdown to prepare a document that includes both mathematical syntax and code blocks, and is aware of LaTeX and how to get started with it for more advanced typesetting
+* understand options for animation, interactivity, and dashboards
 
