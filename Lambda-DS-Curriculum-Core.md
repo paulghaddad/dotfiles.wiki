@@ -19,6 +19,7 @@
   * [Big Data](#big-data)
   * [DS Project 3 - Reproducible Data Science](#ds-project-3---reproducible-data-science)
 * [DS - Machine Learning]()
+  * [Unsupervised Learning]()
 
 ***
 
@@ -342,4 +343,28 @@ Requirements:
 * Document: add/update comments, and write a README.md file with steps to run.
 * Enhance: add an interactive visualization (stretch: web application/deploy).
 * Grow: run your model on more data we provide to you (stretch: live data).
+
+***
+
+# DS - Machine Learning
+
+## Unsupervised Learning
+
+### Clustering
+
+* describe the general implementation of two clustering algorithms
+* identify other unsupervised ML models other than clustering
+* give two examples of unsupervised learning providing new insight via data mining
+
+Projects:
+* Write k-means clustering from scratch in python against 1000 points in R^15
+* Use an existing clustering implementation to gain an insight on a dataset from Kaggle
+
+### High Dimensionality Applications (PCA & Clustering)
+
+* Recognize high dimensionality data, and can employ PCA/SVD to improve model performance
+* Recognize when p > n, and why this leads to failure of certain ML models
+* Understand the roles of covariance matrices and eigenvectors in finding a dataset’s principle components
+* Understand the limitations that come with projecting data onto an eigenvector subspace
+* Recognize when unsupervised learning is necessary, and select and apply appropriate clustering techniques
 
