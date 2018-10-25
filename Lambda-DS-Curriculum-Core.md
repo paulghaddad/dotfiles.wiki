@@ -4,7 +4,7 @@
 
 * [Intro to Data Science](#intro-to-data-science)
 * [Descriptive Statistics](#ds---descriptive-statistics)
-* [Storytelling with Data}()
+* [Storytelling with Data}(#storytelling-with-data)
 
 ***
 
