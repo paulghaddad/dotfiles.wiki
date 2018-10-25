@@ -3,7 +3,8 @@
 # Data Science
 
 * [Intro to Data Science](#intro-to-data-science)
-  * [Descriptive Statistics](#ds---descriptive-statistics)
+* [Descriptive Statistics](#ds---descriptive-statistics)
+  * [Dealing with Data]()
   * [Storytelling with Data](#storytelling-with-data)
   * [Creating Effective Reports](#creating-effective-reports)
   * [Hypothesis Testing](#hypothesis-testing-1)
@@ -23,7 +24,7 @@
   * [Natural Language Processing](#natural-language-processing)
 * [Tree Ensembles](#tree-ensembles)
   * [Neural Networks](#neural-networks)
-  * [DS Project 4 - Advanced Prediction]()
+  * [DS Project 4 - Advanced Prediction](#ds-project-4---advanced-prediction)
 
 ***
 
