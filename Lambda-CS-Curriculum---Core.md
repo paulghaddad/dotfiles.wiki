@@ -25,6 +25,7 @@
 * [Intro to Django](#intro-to-django)
 * [Project Week: LambdaMUD](#project-week-lambdamud)
 * [Intro to C](#intro-to-c)
+* [Hash Tables/Theory of Computation}()
 
 ***
 
@@ -716,3 +717,30 @@ In this sprint challenge, you will:
 
 [Project](https://github.com/paulghaddad/Sprint-Challenge--Intro-C-OS)
 
+
+***
+
+## Hash Tables/Theory of Computation
+
+### Hash Tables
+
+* implement a basic hash table.
+* handle collisions and resizing in a hash table.
+
+Project: [Hash Tables](https://github.com/paulghaddad/Hash-Tables)
+
+### Theory of Computation
+
+* describe Turing Machines, Lambda Calculus, and Boolean Algebra and how they apply to programming
+* draw state machines and describe their notation, and be able to describe the function of any simple machine with a state machine.
+* describe the uses of a regular expression is, construct them, and describe the difference between “greedy” and “non-greedy”/”lazy”
+
+Project: [Theory of Computation](https://github.com/paulghaddad/Theory-Of-Computation)
+
+### Sprint Challenge
+
+Sprint Challenge: Hash Tables and Theory of Computation
+
+Solve problems using hash tables, regular expressions and state machines.
+
+[Project](https://github.com/paulghaddad/Sprint-Challenge--Hash-Theory)
