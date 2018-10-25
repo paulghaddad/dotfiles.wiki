@@ -8,7 +8,7 @@
 * [Creating Effective Reports](#creating-effective-reports)
 * [Hypothesis Testing](#hypothesis-testing-1)
 * [DS Project 1 - Exploring Data](#ds-project-1---exploring-data)
-* [Linear Algebra]()
+* [Linear Algebra](#linear-algebra)
 
 ***
 
