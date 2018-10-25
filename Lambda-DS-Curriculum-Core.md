@@ -13,7 +13,9 @@
 * [Advanced Regression](#advanced-regression)
 * [Model Validation](#model-validation)
 * [DS Project 2 - Predicting Data](#ds-project-2---predicting-data)
-* [Software Engineering and Reproducible Research]()
+* [Software Engineering and Reproducible Research](#software-engineering-and-reproducible-research)
+* [Databases]()
+* [Productization]()
 
 ***
 
@@ -287,4 +289,26 @@ DS Project 2 - Predicting Data
 * Use appropriate static code checking tools (Flake8, autopep8, yapf), integrated with an editor and git workflow, to enforce consistent pep8 styling on Python code
 * Use Docker containers to simplify Python/Jupyter workflow
 * Utilize python libraries (Beautiful Soup) to scrape data to create custom datasets
+
+***
+
+## Databases
+
+### SQL for Analysis
+
+* Perform ad hoc queries to select, join, and aggregate data
+* Build a simple data pipeline processing data from a relational DB and creating “roll-up” csv files
+* Understand the different ways to connect to a database (terminal, ORM) and which is appropriate for a situation
+* Explain what SQL injection is, and know best practices to avoid it
+
+***
+
+## Productization
+
+### Web Applications With Flask
+
+* Create a simple Python web application that exposes an API to URL endpoints
+* Connect a web application to a relational database back-end
+* Deploy a basic (single-server) web application to common cloud services
+* Build a data pipeline that pulls data from the running application and feeds it into an analysis/report
 
