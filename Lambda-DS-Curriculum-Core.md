@@ -6,7 +6,8 @@
 * [Descriptive Statistics](#ds---descriptive-statistics)
 * [Storytelling with Data](#storytelling-with-data)
 * [Creating Effective Reports](#creating-effective-reports)
-* [Hypothesis Testing]()
+* [Hypothesis Testing](#hypothesis-testing-1)
+* [DS Project 1 - Exploring Data]()
 
 ***
 
@@ -166,3 +167,27 @@ Project: [Intro to Data Science Assignment 8 - Final Project Day 2](https://cola
 * Identify and distinguish between variables, random variables, and the difference between discrete and continuous
 * Understand the relationship between common statistical distributions and is aware of the variety of statistical distributions
 * Perform and interpret a hypothesis test using real-world data employing concepts such as: z-score, t-test, confidence interval, standard deviation, normal distribution
+
+***
+
+## DS Project 1 - Exploring Data
+
+### Make a notebook exploring data
+
+* form and test meaningful hypotheses for a dataset
+* clean a dataset using common Python libraries
+* identify types of variables in a dataset
+* characterize the distributions and relationships of variables in a dataset
+* generate appropriate visualizations for a dataset
+
+### Sprint Challenge
+
+DS Project 1 - Exploring Data
+
+Requirements:
+* Dataset should be cleaned (NAs dealt with appropriately).
+* Answer: which variables are numeric? Categorical? Ordinal?
+* Characterize the distributions and relationships of variables in the dataset.
+* Generate at least three appropriate visualizations for the data.
+* Form and test at least one hypothesis using valid statistical techniques.
+
