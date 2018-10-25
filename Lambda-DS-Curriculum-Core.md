@@ -4,11 +4,12 @@
 
 * [Intro to Data Science](#intro-to-data-science)
 * [Descriptive Statistics](#ds---descriptive-statistics)
-  * [Dealing with Data]()
+  * [Dealing with Data](#dealing-with-data-1)
   * [Storytelling with Data](#storytelling-with-data)
   * [Creating Effective Reports](#creating-effective-reports)
   * [Hypothesis Testing](#hypothesis-testing-1)
   * [DS Project 1 - Exploring Data](#ds-project-1---exploring-data)
+* [DS - Predictive Statistics]()
   * [Linear Algebra](#linear-algebra)
   * [Linear Regression](#linear-regression)
   * [Advanced Regression](#advanced-regression)
