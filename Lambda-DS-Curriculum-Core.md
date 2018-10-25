@@ -1,0 +1,53 @@
+[Data Science Curriculum](https://learn.lambdaschool.com/syllabus/ds)
+
+# Data Science
+
+* [Precourse DS]()
+
+***
+
+## Precourse DS
+
+### Intro to Data Science
+
+* explain python’s role in the data science industry and in data analysis
+* use and understand Python Variables
+* use and understand Python Lists
+* use and understand If Statements in Python
+* use and understand Functions in Python
+* understand common Python pitfalls and “gotchas”
+
+Project: [Intro to DS Assignment 1 - Getting Started with Python](https://colab.research.google.com/drive/1MADElEPZEQqKePN5_bL9Gcu-1TSN19M1)
+
+### Intro to Jupyter Notebooks and Pandas
+
+* comprehend the role of Jupyter Notebooks in Data Analysis and Scientific Computing
+* understand the difference between Python modules, packages, and libraries
+* import and alias an external Python library
+* use Pandas to read in a CSV file and save it as a dataframe
+* print the shape and first 5 rows of a dataframe to view it.
+* print the datatypes of dataframe columns
+* check for NA values and remove them from a dataset using .fillna()
+* create a matplotlib scatterplot using two dataframe columns
+
+Project: [Intro to DS Assignment 2 - Intro to Jupyter / Pandas](https://colab.research.google.com/drive/1klzjBonq6-eFeHvaAlwb9HMnkgBg-X2I)
+
+### Statistics Fundamentals
+
+* understand what a Random Variable is and its importance in statistics
+* explain the difference between Discrete and Continuous distributions
+* understand the role of sampling from a population and its implications
+* understand the importance of the Normal Distribution and its main features
+* understand and compute popular measures of center: Mean, Median, Mode
+
+Project: [Intro to Data Science Assignment 3 - Statistics Fundamentals](https://colab.research.google.com/drive/1HEVfm7sW_kzHdBId7Kb7gwRl7h7b3ANx)
+
+### Hypothesis Testing
+
+* understand the role of hypothesis testing in inferential statistics
+* understand and compute the standard deviation of a sample
+* calculate the z-score for a normal distribution
+* find the confidence interval of a distribution
+* successfully conduct a hypothesis test
+
+Project: [Intro to Data Science Assignment 4 - Hypothesis Testing](https://colab.research.google.com/drive/1qqX8nDOw7z4t0tOUVBEwfo8uV3FM0GZl)
