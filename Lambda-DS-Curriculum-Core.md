@@ -10,7 +10,8 @@
 * [DS Project 1 - Exploring Data](#ds-project-1---exploring-data)
 * [Linear Algebra](#linear-algebra)
 * [Linear Regression](#linear-regression)
-* [Advanced Regression]()
+* [Advanced Regression](#advanced-regression)
+* [Model Validation]()
 
 ***
 
@@ -238,4 +239,15 @@ Requirements:
 * Fit linear regression models using both simple regression and multivariate regression models and interpret regression equations (regressions on high dimensionality datasets)
 * Can use Gradient Descent to estimate linear regression coefficients
 * Student can code the closed form (linear algebra - Least Squares Solution) using numpy
+
+***
+
+## Model Validation
+
+### Evaluating the Fit of Statistical Models
+
+* Measure the significance and effect size of a statistical prediction, and apply both as appropriate to the situation
+* Prepare and split data into train/test sets for validation of models taking into account techniques and concepts such as: cross-validation, overfitting, underfitting, sources of bias, data quality issues
+* Understand the difference between type I and type II error, and the tradeoff inherent in trying to reduce both
+* Compare competing metrics of model fit and quality to select the most appropriate: R, R-squared, Accuracy, Root Mean Squared Error, AUC ROC
 
