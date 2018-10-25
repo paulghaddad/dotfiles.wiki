@@ -5,6 +5,7 @@
 * [Intro to Data Science](#intro-to-data-science)
 * [Descriptive Statistics](#ds---descriptive-statistics)
 * [Storytelling with Data](#storytelling-with-data)
+* [Creating Effective Reports]()
 
 ***
 
@@ -134,4 +135,22 @@ Project: [Intro to Data Science Assignment 8 - Final Project Day 2](https://cola
 
 * Use Markdown to prepare a document that includes both mathematical syntax and code blocks, and is aware of LaTeX and how to get started with it for more advanced typesetting
 * understand options for animation, interactivity, and dashboards
+
+***
+
+## Creating Effective Reports
+
+### Communicating with Non-Technical Stakeholders
+
+* Understand the importance of “telling a story” with data to create compelling and persuasive reports/presentations
+* Craft visualizations that are visually appealing and enhance the interpretability of data
+* Create visualizations that use interactivity to expose meaningful dimensions of the data
+* Generate advanced charts with interactivity (decision tree visualizations)
+
+### Writing and Presentation Skills
+
+* Write and present an argument using classical rhetorical structure
+* Write a technical and informative article
+* Give an X minute presentation on a technical topic of their choice
+* Contribute to library/API documentation
 
