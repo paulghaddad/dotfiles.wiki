@@ -2,13 +2,15 @@
 
 # Data Science
 
-* [Precourse DS](#precourse-ds)
+* [Intro to Data Science](#precourse-ds)
 
 ***
 
-## Precourse DS
+# Precourse DS
 
-### Intro to Data Science
+## Intro to Data Science
+
+### Dealing with Data
 
 * explain python’s role in the data science industry and in data analysis
 * use and understand Python Variables
@@ -83,3 +85,7 @@ Project: [Intro to Data Science Assignment 7 - Final Project Day 1](https://cola
 * improve upon baseline model to obtain a high level of model accuracy
 
 Project: [Intro to Data Science Assignment 8 - Final Project Day 2](https://colab.research.google.com/drive/1OWWg2skvgXyVSJBva9TUj7SPvR19Mdbl)
+
+***
+
+# DS - Descriptive Statistics
