@@ -2,7 +2,7 @@
 
 # Data Science
 
-* [Intro to Data Science](#precourse-ds)
+* [Intro to Data Science](#intro-to-data-science)
 
 ***
 
@@ -89,3 +89,25 @@ Project: [Intro to Data Science Assignment 8 - Final Project Day 2](https://cola
 ***
 
 # DS - Descriptive Statistics
+
+## Dealing with Data
+
+### A First Look at Data
+
+* explain what quantifiable data is (and isn’t)
+* distinguish between common variable types (continuous/discrete, ordinal/categorical)
+
+### Loading data from a variety of sources
+
+* load data from multiple sources into a Python notebook
+* clean a dataset using common Python libraries
+
+### Basic Data Visualizations
+
+* select and create basic plots appropriate for different data types
+
+### Making data-backed assertions
+
+* infer and support statements based on data
+* identify misleading statements not actually backed by the data
+
