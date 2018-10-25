@@ -5,7 +5,7 @@
 * [Intro to Data Science](#intro-to-data-science)
 * [Descriptive Statistics](#ds---descriptive-statistics)
 * [Storytelling with Data](#storytelling-with-data)
-* [Creating Effective Reports]()
+* [Creating Effective Reports](#creating-effective-reports)
 
 ***
 
