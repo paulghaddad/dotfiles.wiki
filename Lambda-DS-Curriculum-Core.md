@@ -21,7 +21,8 @@
 * [DS - Machine Learning](#ds---machine-learning)
   * [Unsupervised Learning](#unsupervised-learning)
   * [Natural Language Processing](#natural-language-processing)
-* [Tree Ensembles]()
+* [Tree Ensembles](#tree-ensembles)
+  * [Neural Networks]()
 
 ***
 
@@ -382,3 +383,18 @@ Projects:
 *** 
 
 # Tree Ensembles
+
+## Neural Networks
+
+### Neural Networks
+
+* can implement a three-layer NN with 10 neurons per layer with back propagation
+* can implement a simple feed-forward perceptron
+* can loosely describe the derivation of back propagation
+* explain briefly the history of NN development prior to Deep CNNf
+
+Projects:
+
+Write a feed-forward neural network to classify handwritten digits from Kaggle
+Write a back-propagating neural network to classify hand written digits from Kaggle.
+
