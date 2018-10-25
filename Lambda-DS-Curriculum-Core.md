@@ -6,6 +6,7 @@
 * [Descriptive Statistics](#ds---descriptive-statistics)
 * [Storytelling with Data](#storytelling-with-data)
 * [Creating Effective Reports](#creating-effective-reports)
+* [Hypothesis Testing]()
 
 ***
 
@@ -154,3 +155,14 @@ Project: [Intro to Data Science Assignment 8 - Final Project Day 2](https://cola
 * Give an X minute presentation on a technical topic of their choice
 * Contribute to library/API documentation
 
+***
+
+## Hypothesis Testing
+
+### Intro to Statistics
+
+* Explain the importance of statistics in the context of informing a practical and reliable understanding of data
+* Demonstrate understanding of fundamental concepts of combinatorics and probability, including permutations, combinations, expected value, variance, binomial distribution, and Bernoulli trial
+* Identify and distinguish between variables, random variables, and the difference between discrete and continuous
+* Understand the relationship between common statistical distributions and is aware of the variety of statistical distributions
+* Perform and interpret a hypothesis test using real-world data employing concepts such as: z-score, t-test, confidence interval, standard deviation, normal distribution
