@@ -16,7 +16,8 @@
 * [Software Engineering and Reproducible Research](#software-engineering-and-reproducible-research)
 * [Databases](#databases)
 * [Productization](#productization)
-* [Big Data]()
+* [Big Data](#big-data)
+* [DS Project 3 - Reproducible Data Science]()
 
 
 ***
@@ -325,3 +326,19 @@ DS Project 2 - Predicting Data
 * Connect to a larger remote (“cloud”) Spark cluster and run jobs
 * Understand the strengths and limitations of relational versus non-relational databases, and be able to make recommendations of which approach to use in a given situation
 
+***
+
+## DS Project 3 - Reproducible Data Science
+
+### "Productionize" Earlier Analysis
+
+### Sprint Challenge
+
+DS Project 4 - Reproducible Data Science
+
+Requirements:
+* Start a GitHub repository for your project and commit your existing work.
+* Refactor: write at least one class and three methods to simplify code.
+* Document: add/update comments, and write a README.md file with steps to run.
+* Enhance: add an interactive visualization (stretch: web application/deploy).
+* Grow: run your model on more data we provide to you (stretch: live data).
