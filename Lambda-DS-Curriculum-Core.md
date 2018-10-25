@@ -22,7 +22,8 @@
   * [Unsupervised Learning](#unsupervised-learning)
   * [Natural Language Processing](#natural-language-processing)
 * [Tree Ensembles](#tree-ensembles)
-  * [Neural Networks]()
+  * [Neural Networks](#neural-networks)
+  * [DS Project 4 - Advanced Prediction]()
 
 ***
 
@@ -397,4 +398,18 @@ Projects:
 
 Write a feed-forward neural network to classify handwritten digits from Kaggle
 Write a back-propagating neural network to classify hand written digits from Kaggle.
+
+*** 
+
+## DS Project 4 - Advanced Prediction
+
+### Sprint Challenge
+
+DS Project 4 - Advanced Prediction
+
+Requirements:
+* Apply a clustering technique to one or more variables, and discuss results.
+* Fit a tree-based model to reproduce earlier regression models, and compare.
+* Fit a simple neural network, and compare to other predictive models.- Generate at least one visualization for each model type fit.
+* Answer: which predictive model/approach was most effective, and why?
 
