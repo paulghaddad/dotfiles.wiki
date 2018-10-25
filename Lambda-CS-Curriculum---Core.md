@@ -26,6 +26,8 @@
 * [Project Week: LambdaMUD](#project-week-lambdamud)
 * [Intro to C](#intro-to-c)
 * [Hash Tables/Theory of Computation](#hash-tablestheory-of-computation)
+* [Computer Architecture]()
+* [Web Server]()
 
 ***
 
@@ -744,3 +746,60 @@ Sprint Challenge: Hash Tables and Theory of Computation
 Solve problems using hash tables, regular expressions and state machines.
 
 [Project](https://github.com/paulghaddad/Sprint-Challenge--Hash-Theory)
+
+***
+
+## Computer Architecture
+
+### Computer Architecture I
+
+* describe the functional components of a CPU
+* convert between and understand decimal, binary, and hexadecimal
+* perform basic bitwise operations
+
+Project: [LS-8 Emulator Multiply](https://github.com/paulghaddad/Computer-Architecture)
+
+### Computer Architecture II
+
+* describe the CPU stack and how it’s useful
+* describe how interrupts work and why they’re useful
+* describe how the CPU handles subroutines
+
+Project: [LS-8 Stack, Subroutines, Interrupts](https://github.com/paulghaddad/Computer-Architecture)
+
+### Sprint Challenge
+
+Binary, Decimal, and Hex conversion, and Implementation of Conditional Jumps
+For this sprint challenge, you will
+
+* Convert a variety of number between binary, decimal, and hex
+* Answer basic questions about computer architecture
+* Extend the LS-8 Emulator to support conditional branching
+
+[Project](https://github.com/paulghaddad/Sprint-Challenge--Computer-Architecture)
+
+
+***
+
+
+## Web Server
+
+### Web Server I
+
+* describe the purpose of networking protocols as well as describe some of the main protocols such as TCP and UDP
+* describe what Unix sockets are and how to use them.
+* properly format HTTP packets.
+
+### Web Server II
+
+* understand MIME types and determine them from file names
+* describe and utilize a doubly-linked list
+* implement an LRU cache
+
+### Sprint Challenge
+
+C Web Server Sprint Challenge
+
+Since we’ve been working with web servers all week, naturally the sprint challenge for this week will be to implement a client! This client will be executable from the command line and will be able to make GET requests to an arbitrary URL. In other words, it will be a poor man’s cURL.
+
+[Project](https://github.com/paulghaddad/Sprint-Challenge--C-Web-Server)
