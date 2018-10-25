@@ -19,7 +19,8 @@
   * [Big Data](#big-data)
   * [DS Project 3 - Reproducible Data Science](#ds-project-3---reproducible-data-science)
 * [DS - Machine Learning](#ds---machine-learning)
-  * [Unsupervised Learning]()
+  * [Unsupervised Learning](#unsupervised-learning)
+  * [Natural Language Processing]()
 
 ***
 
@@ -368,3 +369,11 @@ Projects:
 * Understand the limitations that come with projecting data onto an eigenvector subspace
 * Recognize when unsupervised learning is necessary, and select and apply appropriate clustering techniques
 
+***
+
+## Natural Language Processing
+
+* Understand how Lemmatization differs from Stemming
+* Utilize stemming to derive the base form of a word
+* Filter out Stop Words
+* Tokenize a body of text
