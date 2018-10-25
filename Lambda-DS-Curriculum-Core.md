@@ -9,6 +9,7 @@
 * [Hypothesis Testing](#hypothesis-testing-1)
 * [DS Project 1 - Exploring Data](#ds-project-1---exploring-data)
 * [Linear Algebra](#linear-algebra)
+* [Linear Regression]()
 
 ***
 
@@ -212,4 +213,16 @@ Requirements:
 * Understand the roles of covariance matrices and eigenvectors in finding a dataset’s principle components
 * Understand the limitations that come with projecting data onto an eigenvector subspace
 * Recognize when unsupervised learning is necessary, and select and apply appropriate clustering techniques
+
+***
+
+## Linear Regression
+
+### Regression
+
+* explain how regression is the simplest model for “learning” y = f(x)
+* use gradient descent to manually compute linear regression
+* predict a vertex value v_i from v_0…v_i-1 via cubic regression
+* predict a vertex value v_i from v_0…v_i-1 via linear regression
+* use the matrix method to manually compute linear regression
 
