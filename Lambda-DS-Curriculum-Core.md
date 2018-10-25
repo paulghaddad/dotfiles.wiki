@@ -15,7 +15,9 @@
 * [DS Project 2 - Predicting Data](#ds-project-2---predicting-data)
 * [Software Engineering and Reproducible Research](#software-engineering-and-reproducible-research)
 * [Databases](#databases)
-* [Productization]()
+* [Productization](#productization)
+* [Big Data]()
+
 
 ***
 
@@ -311,4 +313,15 @@ DS Project 2 - Predicting Data
 * Connect a web application to a relational database back-end
 * Deploy a basic (single-server) web application to common cloud services
 * Build a data pipeline that pulls data from the running application and feeds it into an analysis/report
+
+*** 
+
+## Big Data
+
+### Apache Spark
+
+* Understand and apply the MapReduce model for distributed processing of data
+* Set up and run a small local Spark cluster
+* Connect to a larger remote (“cloud”) Spark cluster and run jobs
+* Understand the strengths and limitations of relational versus non-relational databases, and be able to make recommendations of which approach to use in a given situation
 
