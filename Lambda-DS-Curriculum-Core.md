@@ -2,7 +2,7 @@
 
 # Data Science
 
-* [Precourse DS]()
+* [Precourse DS](#precourse-ds)
 
 ***
 
