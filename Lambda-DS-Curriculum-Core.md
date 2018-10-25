@@ -8,6 +8,7 @@
 * [Creating Effective Reports](#creating-effective-reports)
 * [Hypothesis Testing](#hypothesis-testing-1)
 * [DS Project 1 - Exploring Data](#ds-project-1---exploring-data)
+* [Linear Algebra]()
 
 ***
 
@@ -190,4 +191,25 @@ Requirements:
 * Characterize the distributions and relationships of variables in the dataset.
 * Generate at least three appropriate visualizations for the data.
 * Form and test at least one hypothesis using valid statistical techniques.
+
+***
+
+# DS - Predictive Statistics
+
+## Linear Algebra
+
+### Vectors and Matrices
+
+* Explain why we care about linear algebra in the scope of data science
+* Calculate (by hand for small examples, with numpy for large) and understand importance of eigenvalues, eigenvectors
+* Show when two vectors/matrices are orthogonal and explain the intuitive implications of orthogonality
+* Conceptualize and utilize vectors and matrices through matrix operations and properties such as: square matrix, identity matrix, transpose and inverse
+
+### High Dimensionality Applications (PCA & Clustering)
+
+* Recognize high dimensionality data, and can employ PCA/SVD to improve model performance
+* Recognize when p > n, and why this leads to failure of certain ML models
+* Understand the roles of covariance matrices and eigenvectors in finding a dataset’s principle components
+* Understand the limitations that come with projecting data onto an eigenvector subspace
+* Recognize when unsupervised learning is necessary, and select and apply appropriate clustering techniques
 
