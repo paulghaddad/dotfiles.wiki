@@ -25,7 +25,7 @@
 * [Intro to Django](#intro-to-django)
 * [Project Week: LambdaMUD](#project-week-lambdamud)
 * [Intro to C](#intro-to-c)
-* [Hash Tables/Theory of Computation}()
+* [Hash Tables/Theory of Computation](#hash-tablestheory-of-computation)
 
 ***
 
