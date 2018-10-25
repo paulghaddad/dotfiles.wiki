@@ -3,22 +3,22 @@
 # Data Science
 
 * [Intro to Data Science](#intro-to-data-science)
-* [Descriptive Statistics](#ds---descriptive-statistics)
-* [Storytelling with Data](#storytelling-with-data)
-* [Creating Effective Reports](#creating-effective-reports)
-* [Hypothesis Testing](#hypothesis-testing-1)
-* [DS Project 1 - Exploring Data](#ds-project-1---exploring-data)
-* [Linear Algebra](#linear-algebra)
-* [Linear Regression](#linear-regression)
-* [Advanced Regression](#advanced-regression)
-* [Model Validation](#model-validation)
-* [DS Project 2 - Predicting Data](#ds-project-2---predicting-data)
-* [Software Engineering and Reproducible Research](#software-engineering-and-reproducible-research)
-* [Databases](#databases)
-* [Productization](#productization)
-* [Big Data](#big-data)
-* [DS Project 3 - Reproducible Data Science]()
-
+  * [Descriptive Statistics](#ds---descriptive-statistics)
+  * [Storytelling with Data](#storytelling-with-data)
+  * [Creating Effective Reports](#creating-effective-reports)
+  * [Hypothesis Testing](#hypothesis-testing-1)
+  * [DS Project 1 - Exploring Data](#ds-project-1---exploring-data)
+  * [Linear Algebra](#linear-algebra)
+  * [Linear Regression](#linear-regression)
+  * [Advanced Regression](#advanced-regression)
+  * [Model Validation](#model-validation)
+  * [DS Project 2 - Predicting Data](#ds-project-2---predicting-data)
+  * [Software Engineering and Reproducible Research](#software-engineering-and-reproducible-research)
+  * [Databases](#databases)
+  * [Productization](#productization)
+  * [Big Data](#big-data)
+  * [DS Project 3 - Reproducible Data Science](#ds-project-3---reproducible-data-science)
+* [DS - Machine Learning]()
 
 ***
 
@@ -342,3 +342,4 @@ Requirements:
 * Document: add/update comments, and write a README.md file with steps to run.
 * Enhance: add an interactive visualization (stretch: web application/deploy).
 * Grow: run your model on more data we provide to you (stretch: live data).
+
