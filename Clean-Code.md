@@ -2,6 +2,7 @@
 * [Functions](#functions)
 * [Comments](#comments)
 * [Formatting](#formatting)
+* [Objects and Data Structures]()
 * [Boundaries](#boundaries)
 * [Unit Tests](#unit-tests)
 * [Smells and Heuristics](https://github.com/paulghaddad/dotfiles/wiki/Clean-Code#code-smells-and-heuristics)
@@ -594,6 +595,16 @@ function(a,b) { return a + b }
 ### Team Rules
 
 A team and project should have a consistent set of rules. Once agreed to, stick with them (even if you disagree), because a project should read consistently from one file to the next.
+
+# Objects and Data Structures
+
+## Data Abstraction
+
+## Data/Objection Anti-Symmetry
+
+## The Law of Demeter
+
+## Data Transfer Objects
 
 # Boundaries
 
