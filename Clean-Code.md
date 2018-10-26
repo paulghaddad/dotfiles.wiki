@@ -2,7 +2,7 @@
 * [Functions](#functions)
 * [Comments](#comments)
 * [Formatting](#formatting)
-* [Objects and Data Structures]()
+* [Objects and Data Structures](#objects-and-data-structures)
 * [Boundaries](#boundaries)
 * [Unit Tests](#unit-tests)
 * [Smells and Heuristics](https://github.com/paulghaddad/dotfiles/wiki/Clean-Code#code-smells-and-heuristics)
@@ -599,6 +599,63 @@ A team and project should have a consistent set of rules. Once agreed to, stick 
 # Objects and Data Structures
 
 ## Data Abstraction
+
+Consider the code below. Both represent the data of a point on the Cartesian plane, but one exposes its implementation and the other hides it.
+
+```
+# Exposes implementation
+class Point:
+  def self.__init__(self, x, y):
+    self.x = x
+    self.y = y
+
+  def get_x(self):
+    return self.x
+
+  def get_y(self):
+    return self.y
+
+# Hides implementation
+class Point:
+  def self.__init__(self, x, y):
+    self.x = x
+    self.y = y
+
+  def set_catesian(self):
+    //
+ 
+  def get_R(self):
+    //
+
+  def get_theta(self):
+    //
+
+  def set_polar(self):
+    //
+```
+
+The good thing about the latter approach is there's no way you can tell whether the implementation is in rectangular or polar coordinates.
+
+But this is more than a data structure. The methods enforce an access policy. You can ready the individual coordinates independently, but you must set the coordinates together as an atomic operation. The former approach is clearly implemented in rectangular coordinates, and it forces us to manipulate those coordinates independently. _This exposes implementation._ 
+
+Hiding implementation is not just a matter of putting a layer of functions between the variables. Hiding implementation is about abstractions! A class does not simply push its variables out through getters and setters. Rather it exposes abstract interfaces that allow its users to manipulate the _essence_ of the data, without having to know its implementation.
+
+Here's another example. The first approach uses concrete terms to communicate the fuel level of the vehicle, whereas the second does so with the abstraction of percentage. In the concrete case, you know the underlying form of the data, whereas in the abstract case you don't.
+
+```
+class Vehicle:
+  def get_fuel_tank_capacity_in_gallons(self):
+    //
+
+  def get_gallons_of_gasoline(self):
+    //
+
+class Vehicle:
+  def get_percent_fuel_remaining(self):
+    //
+```
+
+In both of the above cases the second option is preferable. We do not want to expose the details of out data. Rather we want to express our data in abstract terms. Serious thought needs to be put into the best way to represent the data that an object contains. The worst option is to blithly use getters and setters.
 
 ## Data/Objection Anti-Symmetry
 
