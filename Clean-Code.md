@@ -659,6 +659,12 @@ In both of the above cases the second option is preferable. We do not want to ex
 
 ## Data/Objection Anti-Symmetry
 
+There is a difference between objects and data structures. Objects hide their data behind abstractions and expose functions that operate on that data. Data structures expose their data and have no meaningful functions. They are virtual opposites and this anti-symmetry has wide-ranging implications.
+
+Procedural code using data structures makes it easy to add new functions without changing the existing data structures. OO code, on the other hand, makes it easy to add new classes without changing existing functions.
+
+In any complex system there are going to be times when we want to add new data types rahter than new functions.
+
 ## The Law of Demeter
 
 ## Data Transfer Objects
