@@ -11,6 +11,7 @@
 * [Lists](https://github.com/paulghaddad/dotfiles/wiki/Python#lists)
 * [Tuples](https://github.com/paulghaddad/dotfiles/wiki/Python#tuples)
 * [Range](https://github.com/paulghaddad/dotfiles/wiki/Python#range)
+* [Enumerate](https://github.com/paulghaddad/dotfiles/wiki/Python#enumerate)
 * [Dictionaries](https://github.com/paulghaddad/dotfiles/wiki/Python#dictionaries)
 * [Comprehensions](https://github.com/paulghaddad/dotfiles/wiki/Python#comprehensions)
 * [Sets](https://github.com/paulghaddad/dotfiles/wiki/Python#sets)
@@ -473,6 +474,17 @@ t = [1, 2, 3]
 
 for i, v in t:
   ...
+```
+
+## Enumerate
+
+`enumerate` provides concise syntax for looping over an iterator and getting the index of each item from the iterator as you go. It's better than looping over a range and indexing into a sequence.
+
+You can also supply a second parameter to specify the number from which to begin counting:
+
+```
+for i, flavor in enumerate(flavor_list, 1): # start from index 1
+  print flavor
 ```
 
 ## Dictionaries
