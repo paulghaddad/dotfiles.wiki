@@ -1798,9 +1798,11 @@ r = re.compile("baa*!")
 
 Special Character | Example | Match
 ------------ | ------------- | -------------
-\* | a* | "", a, aa, aaa,...
-
-
+`*` | `a*` | `"", a, aa, aaa,...`
+`?` | `a?` | `"", a` # exactly one optional character
+`.` | `.` | `a, b, 7, !, etc` # does not match empty string or multi-character strings
+`^` | `^b` | `ba, bb` # matches the beginning of the string
+`$` | `a$` | `ba` # matches the end of the string
 
 
 
