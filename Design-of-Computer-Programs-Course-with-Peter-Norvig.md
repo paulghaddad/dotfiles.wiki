@@ -1798,7 +1798,7 @@ r = re.compile("baa*!")
 
 Special Character | Example | Match
 ------------ | ------------- | -------------
-* | a* | "", a, aa, aaa,...
+\* | a* | "", a, aa, aaa,...
 
 
 
