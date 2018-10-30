@@ -1346,7 +1346,7 @@ Design:
 
 Concepts and how we'll represent them in code:
 
-First Header | Second Header
+Concept | Representation
 ------------ | -------------
 Equations: Original form with letters | String
 Equations: Filled-in form with digits | String
@@ -1762,6 +1762,49 @@ Instrumentation features we discussed:
 * counting function invocations: `c`
 
 # Lesson 3 
+
+This lesson is about tools. We're going to learn about some general tools and some specific tools. Specifically, we're going to discuss two in depth:
+
+* Language
+* Functions: these are more malleable than most other tools
+
+## Regular Expressions Review
+
+**Finding a substring in a string:**
+
+```
+s = "some long thing with words"
+r = re.compile("word")
+
+# #search scans the entire string
+# while #match checks if the regex matches
+# the beginning of the string
+
+m = r.search(s)
+m.start()
+
+=> 21
+```
+
+**Find matches corresponding to a pattern**
+
+Suppose we want to matches all strings for the sound a sheep makes (baa!, baaaaa!, etc):
+
+```
+r = re.compile("baa*!")
+```
+
+**Special character patterns:**
+
+Special Character | Example | Match
+------------ | -------------
+* | a* | "", a, aa, aaa,...
+
+
+
+
+
+
 
 
 
