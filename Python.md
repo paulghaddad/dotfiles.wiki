@@ -884,6 +884,16 @@ if __name__ == __main__:
     run()
 ```
 
+### The Shebang
+
+At the top of files, you'll often see `#! /usr/bin/env python3`
+
+This is the unix `env` program to locate python3 on your path environment variable. This allows you to run a module directly without preceding it with the Python program on the command line:
+
+```
+$ ./module_name.py
+```
+
 ### Docstrings
 
 Use triple-quoted strings:
