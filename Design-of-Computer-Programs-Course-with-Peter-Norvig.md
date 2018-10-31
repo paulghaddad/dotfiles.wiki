@@ -1804,7 +1804,68 @@ Special Character | Example | Match
 `^` | `^b` | `ba, bb` # matches the beginning of the string
 `$` | `a$` | `ba` # matches the end of the string
 
+## Building a basic regular expression matcher engine
 
+* This engine matches the special characters: `^`, `$`, `.`, `*` and `?`.
+* See this [paper](http://www.cs.princeton.edu/courses/archive/spr09/cos333/beautiful.html) by Rob Pike for the basis of this approach.
+
+```
+def search(pattern, text):
+    """
+    Return True if pattern appears anywhere in text.
+    """
+    if pattern.startswith("^"):
+        return match(pattern[1:], text)
+    else:
+        return match('.*' + pattern , text)
+
+
+def match(pattern, text):
+    """
+    Return True if pattern appears at the start of the text.
+    """
+
+    # Every string has at least an empty string, so this pattern will match all
+    # strings.
+    if pattern == "":
+        return True
+    # This pattern will only match if the text is the empty string.
+    elif pattern == "$":
+        return text == ""
+
+    # Now we need to deal with the special characters * and ?
+    elif len(pattern) > 1 and pattern[1] in "*?":
+        p, op, pat = pattern[0], pattern[1], pattern[2:]
+        if op == "*":
+            return match_star(p, pat, text)
+        elif op == "?":
+            if match1(p, text) and match(pat, text[1:]):
+                return True
+            else:
+                return match(pat, text)
+
+    # If the text doesn't match a special character, we'll recursively check if
+    # the first character matches the first character of the text
+    else:
+        return (match1(pattern[0], text) and match(pattern[1:], text[1:]))
+
+
+def match1(p, text):
+    """
+    Return True if first character of text matches pattern character p.
+    """
+    if not text: return False
+    return p == "." or p == text[0]
+
+
+def match_star(p, pattern, text):
+    """
+    Return True if any number of char p, followed by pattern, matches text.
+    """
+    return (match(pattern, text) or
+            (match1(p, text) and
+             match_star(p, pattern, text[1:])))
+```
 
 
 
