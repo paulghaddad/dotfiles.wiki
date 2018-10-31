@@ -7,6 +7,7 @@
 * [Lesson 3](#lesson-3)
   * [Regular Expressions Review](#regular-expressions-review)
   * [Building a basic regular expression matcher engine](#building-a-basic-regular-expression-matcher-engine)
+  * [Language]()
 
 ***
 
@@ -1875,8 +1876,23 @@ def match_star(p, pattern, text):
 
 ```
 
+## Language
 
+In this unit, we'll cover language. 
 
+For example, Python itself is a language, and it has a syntax for:
+* statements
+* expressions
+* formatting strings
+* classes, including operator overloading: `+` acts differently with `int`s versus other data types.
+
+You can go one step further and define your own domain-specific language.
+
+This unit will cover:
+* What is a language?
+* What is a grammar?
+* Difference between a compiler and interpreter.
+* How to use languages as a design tool.
 
 
 
