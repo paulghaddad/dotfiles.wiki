@@ -7,7 +7,7 @@
 * [Lesson 3](#lesson-3)
   * [Regular Expressions Review](#regular-expressions-review)
   * [Building a basic regular expression matcher engine](#building-a-basic-regular-expression-matcher-engine)
-  * [Language]()
+  * [Language](#language)
 
 ***
 
