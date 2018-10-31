@@ -5,6 +5,7 @@
   * [Zebra Puzzle](https://github.com/paulghaddad/dotfiles/wiki/Design-of-Computer-Programs-Course-with-Peter-Norvig#zebra-puzzle)
   * [Cryptoarithmetic](https://github.com/paulghaddad/dotfiles/wiki/Design-of-Computer-Programs-Course-with-Peter-Norvig#cryptoarithmetic)
 * [Lesson 3](#lesson-3)
+  * [Regular Expressions Review](#regular-expressions-review)
   * [Building a basic regular expression matcher engine](#building-a-basic-regular-expression-matcher-engine)
 
 ***
