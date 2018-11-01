@@ -8,6 +8,7 @@
   * [Regular Expressions Review](#regular-expressions-review)
   * [Building a basic regular expression matcher engine](#building-a-basic-regular-expression-matcher-engine)
   * [Language](#language)
+  * [Regular Expressions](#language)
 
 ***
 
@@ -1894,6 +1895,71 @@ This unit will cover:
 * Difference between a compiler and interpreter.
 * How to use languages as a design tool.
 
+## Regular Expressions
+
+To make sense of regular expressions, we must describe the possible grammars, and then what are the possible languages those grammars correspond to:
+
+**Grammar:** A description of a language.
+
+**Language:** A set of strings
+
+```
+# Grammar:
+a*b*c*
+a+b?
+
+# Language:
+abc
+aaabcc
+b
+""
+cccccc
+```
+
+The problem with grammars as written above is that they are long and difficult to work with. Thus, we're going to write them in an alternate, compositional form in an API;
+
+**API:** Application Programming Interface. The interface a programmer uses.
+
+We will create a series of function calls in this API that will describe the grammar of a regular expression.
+
+Grammar    |      Function    |    Example of using function  | Character sets
+------------ | ------------- | ------------- | -------------
+literal | lit(s)  |  lit('a')   | {a}   
+sequence | seq(x, y)  |  seq(lit('a'), lit('a'))   | {ab} (a and b)
+alternate | alt(x, y)  |  alt(lit('a'), lit('a'))   | {a, b} (a or b)
+star (any number) | star(x)  |  star(lit('a'))   | {"", a, aa, aaa, ...}
+oneof | oneof(c)  |  oneof('abc')   | {a, b, c}
+eol (end of line) | eol  |  eol   | {""} *
+dot (any character) | dot  |  dot   | {a, b, c, ...}
+
+* For example, we can use `seq(lit('a'), eol)` which matches `{a}`.
+
+## Specifications
+
+Of course, we'd use the python module `re` if we really wanted to use regular expressions, but for our purposes, we want to use regular expressions to show what it's like to build a language processor.
+
+The functions we'll create:
+
+1. `search(pattern, text) => 'str'`
+
+This function will return a string, which will be the earliest match for the pattern. If there's more than one match at the same location, it will be the longest of those (greedy).
+
+Example:
+
+```
+search('def', 'abcdef') => 'def'
+```
+
+2. `match(pattern, text) => 'str'`
+
+Similar behavior to `search`, but the pattern must match at the _start_ of the text.
+
+```
+match('def', 'abcdef') => None
+match('def', 'def fn(x)') => 'def'
+```
+
+From this, we'll build a suite of tests to ensure our functions implement this behavior:
 
 
 
