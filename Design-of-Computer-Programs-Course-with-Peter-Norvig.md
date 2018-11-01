@@ -2027,6 +2027,24 @@ matchset(pattern, text) => set of remainders
 matchset(star(lit('a')), 'aaab') => {'aaab', 'aab', 'ab', 'b'}
 ```
 
+## Building matchset
+
+* `components` splits out a pattern into at most three elements. For example, if our pattern is `seq(star(lit(a)), plus(lit(b)))` or `a*b+`, then `x` is `star(lit(a))`, `y` is `plus(lit(b))` and `op` is `seq`.
+
+```
+def matchset(pattern, text):
+    """
+    Match pattern at start of text; return a set of remainders of text.
+    """
+    op, x, y = components(pattern)
+    if 'lit' == op:
+        return set([text[len(x):]]) if text.startswith(x) else null
+    elif 'seq' == op:
+        return set(t2 for t1 in matchset(x, text) for t2 in matchset(y, t1))
+    elif 'alt' == op:
+        return matchset(x, text) | matchset(y, text) # union of these matched sets
+
+```
 
 
 
