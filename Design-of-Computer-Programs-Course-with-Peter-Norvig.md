@@ -1983,4 +1983,56 @@ def test_search():
     assert not any(match(seq(c, seq(dot, b)), s) for s in 'crab cb across scab'.split())
 ```
 
+### Concept Inventory
+
+* pattern (or regular expression)
+* text
+* result
+* partial result
+* control over iteration
+
+What do we mean by control over iteration?
+
+Some matches are easy. In the example below, we can just iterate across the text to check for the pattern.
+
+```
+pattern: 'def' 
+text: 'abcdef'
+result: 'def'
+```
+
+But with variable matches, we will have to vary our iteration. We may only have to iterate over 1 'a', or 2 'a', etc, before we can iterate over the 'b'. The same thing will happen when dealing or alternative matches, such as `a|b => alt(a, b)`.
+
+```
+pattern: 'a*b+'
+text: 'aaab'
+API call: seq(star(lit(a)), plus(lit(b)))
+```
+
+This difficulty is resolved if we make a good choice about how to represent partial results. They are best represented by a set of remainders:
+
+```
+text: 'aaab'
+
+after matching first 'a': 'aab'
+after matching second 'a': 'ab'
+after matching third 'a': 'b'
+```
+
+Thus, we can define another function that will return these set of remainders for us:
+
+```
+matchset(pattern, text) => set of remainders
+
+matchset(star(lit('a')), 'aaab') => {'aaab', 'aab', 'ab', 'b'}
+```
+
+
+
+
+
+
+
+
+
 
