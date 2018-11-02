@@ -2066,6 +2066,7 @@ def components(pattern):
     return pattern[0], x, y
 ```
 
+## Filling out the API
 
 
 
