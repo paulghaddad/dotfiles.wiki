@@ -6,8 +6,15 @@ We recommend working through at least the first three chapters of SICP and doing
 
 For those who find SICP too challenging, we recommend How to Design Programs. For those who find it too easy, we recommend Concepts, Techniques, and Models of Computer Programming.
 
+# Learning new languages
+
+> The most rapid way to ramp up in a new language, in my opinion, is to find a set of small problems and progressively work through them.
+
+* [Hyperglot](http://hyperpolyglot.org/)
+* [Learn X in Y Minutes](https://learnxinyminutes.com/)
+
 # Resources
 
-[Hammock Driven Development](https://www.youtube.com/watch?v=f84n5oFoZBc)
-[Learn Every Language](https://blog.bradfieldcs.com/in-2017-learn-every-language-59b11f68eee)
+* [Hammock Driven Development](https://www.youtube.com/watch?v=f84n5oFoZBc)
+* [Learn Every Language](https://blog.bradfieldcs.com/in-2017-learn-every-language-59b11f68eee)
 
