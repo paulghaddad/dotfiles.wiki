@@ -9,4 +9,5 @@ For those who find SICP too challenging, we recommend How to Design Programs. Fo
 # Resources
 
 [Hammock Driven Development](https://www.youtube.com/watch?v=f84n5oFoZBc)
+[Learn Every Language](https://blog.bradfieldcs.com/in-2017-learn-every-language-59b11f68eee)
 
