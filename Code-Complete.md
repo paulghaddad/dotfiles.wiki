@@ -1,0 +1,18 @@
+# Getting Started
+
+## Accidental and Essential Difficulties
+
+* Fred Brooks: No Silver Bullets
+* Distinction between Accidental and Essential Difficulties. This is based on the philosophical distinction between accidental and essential properties. Essential properties are properties a thing must have in order to be a kind of that thing. Accidental properties are properties a thing just happens to have, and that do not affect whether a thing is a type of a thing.
+* For example, the engine is an essential property of a car, whereas if it's painted white is not.
+* Brooks says that we have mostly attacked accidental difficulties in software development. For example, the migration of clunky programming languages such as assembly to better, modern ones was solved in the 80s. The accidental difficulty of fragmental tools that programmers had to spend a large portion of their day wrestling with was largely solved with modern tools such as IDEs.
+* Brooks's point was that most of the difficulties we have attacked were accidental, and by the 80s, most had been solved, and what's left is dealing with essential difficulties.
+* The essential difficulty of software development is working out all of the interdependencies, edge cases, in and outs and details of a highly connected software system. To make progress on this essential difficulty, we'll have to make progress on wrestling with these inter-connected, real-world concepts. Thus, improvements going forward will be slower.
+* Looking back, he appears to be right. There haven't been any 10X improvements in the past few decades.
+
+## Technology Knowledge vs. Principles Knowledge
+
+* Technology Knowledge (accidental): Knowledge of a specific technology, such as a programming language. The downside is that this knowledge is short-lived. There is a half-life to this knowledge that's dependent on where you are on the technology adoption curve. The good thing about this knowledge is that it's relatively easily acquired while working on the job.
+* Principles Knowledge (essential): This knowledge allows us to wrestle with interconnected, real-world concepts. It is much longer-lived. It makes sense to make an investment in this knowledge because it will be used throughout your career. However, it is not easily acquired on the job: you might be able to learn Java on the job (technology knowledge) but not how to write good programs in Java (principles knowledge). Acquiring principles knowledge requires you to reflect on how to get better, studying materials and discussing these topics with others.
+
+This course is about Principles Knowledge.
