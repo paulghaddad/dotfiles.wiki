@@ -2096,6 +2096,41 @@ dot = ('dot',)
 eol = ('eol',)
 ```
 
+## Review of our progress so far
+
+Right now, we have designed the public-facing API in the following way:
+
+**Public API**
+
+Two high-level API methods:
+
+```
+match(pattern, text) => '....' | None
+search(...pattern, text) => '....' | None
+```
+
+Along with smaller API methods that are passed into `match` and `search`:
+
+```
+lit(s)
+alt(x,y)
+seq(x, y)
+...
+```
+
+**Internal API**
+
+We've only designed `matchset`:
+
+```
+matchset(pattern, text) => {'...', '...'} # set of remainders
+
+# match + remainder = text
+```
+
+`matchset` is only used privately once the public-facing methods are called by the user.
+
+Now we just need to build out the two main public methods, `match` and `search`.
 
 
 
