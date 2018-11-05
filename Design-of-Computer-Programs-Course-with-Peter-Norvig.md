@@ -2132,6 +2132,35 @@ matchset(pattern, text) => {'...', '...'} # set of remainders
 
 Now we just need to build out the two main public methods, `match` and `search`.
 
+## Building out match and search
+
+```
+def match(pattern, text):
+    "Match pattern against start of text; return longest match found or None."
+    remainders = matchset(pattern, text)
+    if remainders:
+        shortest = min(remainders, key=len)
+        # we can do the following since the match must start at the start of the
+        # text
+        return text[:len(text) - len(shortest)]
+
+
+def search(pattern, text):
+    "Match pattern anywhere in text; return longest earliest match or None."
+    for i in range(len(text)):
+        m = match(pattern, text[i:])
+        # we can't just do if m because the empty string may be the match and
+        # that's Falsey. So we need to explicitly compare against None.
+        if m is not None:
+            return m
+```
+
+
+
+
+
+
+
 
 
 
