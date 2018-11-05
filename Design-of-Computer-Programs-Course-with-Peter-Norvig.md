@@ -2068,7 +2068,33 @@ def components(pattern):
 
 ## Filling out the API
 
+Now we can create the API for all the different matchers we need:
 
+```
+def lit(string):
+    return ('lit', string)
+
+def seq(x, y):
+    return ('seq', x, y)
+
+def alt(x, y):
+    return ('alt', x, y)
+
+def star(x):
+    return ('star', x)
+
+def plus(x):
+    return seq(x, star(x))
+
+def opt(x):
+    return alt(lit(''), x)
+
+def oneof(chars):
+    return ('oneof', tuple(chars))
+
+dot = ('dot',)
+eol = ('eol',)
+```
 
 
 
