@@ -2364,4 +2364,10 @@ def lit(x): return lambda text: set([text[len(x):]]) if text.startswith(x) else 
 def seq(x, y): return lambda text: set().union(*map(y, x(text)))
 ```
 
+## Building `alt` in the compiler
 
+`alt` is fairly simple because we can write it in terms of `lit`, which we already have:
+
+```
+def alt(x, y): return lambda text: x(text) | y(text)
+```
