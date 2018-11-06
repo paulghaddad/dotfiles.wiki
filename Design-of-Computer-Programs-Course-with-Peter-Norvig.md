@@ -9,6 +9,7 @@
   * [Building a basic regular expression matcher engine](#building-a-basic-regular-expression-matcher-engine)
   * [Language](#language)
   * [Regular Expressions](#language)
+  * [Compiling](#compiling)
 
 ***
 
@@ -2155,9 +2156,100 @@ def search(pattern, text):
             return m
 ```
 
+## Compiling
 
+Summary of how a language interpreter works. 
 
+For regular expressions, we have **patterns**, such as `(a|b)+`, which define a **language**, which is a set of strings: `{a, b, ab, ba,..}`, that are defined by the pattern. Then, we have **interpreters**, such as `matchset`, that takes in a pattern and text, and returns the matched string:
 
+```
+matchset(pattern, text) => {...}
+```
+
+We say that `matchset` is an interpreter because it takes a description of the language, namely a pattern as a data structure, and operates over that pattern.
+
+Here's the current definition of `matchset`:
+
+```
+def matchset(pattern, text):
+    """
+    Match pattern at start of text; return a set of remainders of text.
+    """
+    null = frozenset()
+
+    op, x, y = components(pattern)
+    if 'lit' == op:
+        return set([text[len(x):]]) if text.startswith(x) else null
+    elif 'seq' == op:
+        return set(t2 for t1 in matchset(x, text) for t2 in matchset(y, t1))
+    elif 'alt' == op:
+        return matchset(x, text) | matchset(y, text) # union of these matched sets
+    elif 'dot' == op:
+        return set([text[1:]]) if text else null
+    elif 'oneof' == op:
+        return set([text[1:]]) if text.startswith(x) else null
+    elif 'eol' == op:
+        return set(['']) if text == '' else null
+    elif 'star' == op:
+        return (set([text]) |
+                set(t2 for t1 in matchset(x, text)
+                    for t2 in matchset(pattern, t1) if t1 != text))
+    else:
+        raise ValueError(f"unknown pattern: {pattern}")
+```
+
+There's an inefficiency here. The pattern is static, yet we're checking it against the case statement every time it's called.
+
+There's another tool we can use, a **compiler**, that will do this work all at once at the start of the program. When the pattern is first defined, we determine the components of the pattern so we don't have repeat that every time we apply the pattern to the text.
+
+Let's look at the differences. 
+
+With an interpreter, every time we want to run the program against a text, we have to call `matchset`, passing in the pattern and new text:
+
+```
+matchset(pattern, text_1) => {....}
+
+matchset(pattern, text_2) => {....}
+
+...
+```
+
+However, with a compiler, we split this work up:
+
+```
+# Step 1: Compilation
+
+# this is only done once for a pattern!
+compile(pattern) => c # c is a compiled object
+
+# Step 2: Execution
+
+c(text_1) => {...}
+c(text_2) => {...} 
+``` 
+
+We compile the pattern once and can then use the returned compiled object against any number of texts, while not having to evaluate the pattern every time.
+
+Let's focus on how to convert our interpreter to a compiler for the first `if` statement:
+
+```
+# Interpreter
+
+def matchset(pattern, text):
+    """
+    Match pattern at start of text; return a set of remainders of text.
+    """
+    op, x, y = components(pattern)
+    if 'lit' == op:
+        return set([text[len(x):]]) if text.startswith(x) else null
+
+# Compiler
+
+def lit(x):
+    return lambda text: set([text[len(x):]]) if text.startswith(x) else null
+```
+
+So instead of evaluating the text against the pattern and returning a set of matches, `lit` returns a function that does the work of evaluating text against a pattern. As soon as we construct a literal, rather than return a tuple, it returns a function from the text to the result that `matchset` _would have_ given us.
 
 
 
