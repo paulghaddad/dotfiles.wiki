@@ -10,7 +10,7 @@
   * [Language](#language)
   * [Regular Expressions](#language)
   * [Compiling](#compiling)
-  * [Building our Compiler]()
+  * [Building our Compiler](#building-our-compiler)
 
 ***
 
@@ -2310,7 +2310,58 @@ We can actually see this by importing the Python `dis` package:
 
 ## Building our Compiler
 
+**Step 1:** Make `lit` a function:
 
+```
+null = frozenset()
 
+def lit(x):
+    return lambda text: set([text[len(x):]]) if text.startswith(x) else null
+```
+
+**Step 2:** Make `seq` a function
+
+This is the original from `matchset`:
+
+```
+elif 'seq' == op:
+        return set(t2 for t1 in matchset(x, text) for t2 in matchset(y, t1))
+```
+
+We need to create a function, `seq`, that will return a function that will operate on `x` and `y`. While we could use the set comprehension from the original, we can do it in a more functional style. What we're really trying to do is form a union of sets.
+
+```
+return lambda text: set.union(set1, set2)
+```
+
+Now, what are the sets?
+
+We first apply `x` to the text, and this will give us a set of remainders. 
+
+```
+return lambda text: set.union(x(text))
+```
+
+And for each of the remainders, we want to apply `y` to it. We are _mapping* `y` to each set of remainders, and then union all those together.
+
+```
+return lambda text: set.union(map(y, x(text)))
+```
+
+But `union` does not take a collection, but rather arguments, such as `a`, `b`, and `c`. We can turn the collection into a list of arguments for `union`:
+
+```
+return lambda text: set.union(*map(y, x(text)))
+```
+
+So now we have `lit` and `seq` built!
+
+```
+null = frozenset()
+
+def lit(x): return lambda text: set([text[len(x):]]) if text.startswith(x) else null
+
+def seq(x, y): return lambda text: set().union(*map(y, x(text)))
+```
 
 
