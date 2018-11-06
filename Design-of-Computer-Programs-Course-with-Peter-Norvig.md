@@ -2251,7 +2251,61 @@ def lit(x):
 
 So instead of evaluating the text against the pattern and returning a set of matches, `lit` returns a function that does the work of evaluating text against a pattern. As soon as we construct a literal, rather than return a tuple, it returns a function from the text to the result that `matchset` _would have_ given us.
 
+## Example compiler usage
 
+To get a feel of how this works, here's a sample of using it:
+
+```
+=> pat = lit('a')
+pat # lambda function
+=> pat('a string')
+set(['a string'])
+
+=> pat2 = plus(pat)
+pat2 # lambda function
+=> pat2('aaaaab')
+set(['b', 'ab', 'aaab', 'aaaab', 'aab'])
+
+# we're now calling the pattern directly, instead of calling matchset
+matchset(pat2, 'aaaab') # interpreter style
+```
+
+Instead of passing `pat2` into `matchset`, which would require it to figure out that `plus` is the top-level pattern and `lit` is the embedded pattern.
+
+We're now calling the pattern directly when compiling. `pat2` is a composition of functions, where each function does directly what it wants to do, it doesn't have to look up what it should do.
+
+## Different styles of compilers
+
+To go back to our description of how a compiler works. While an interpreter has patterns that describe the language, in a compiler, there's two sets of descriptions to deal with.
+
+```
+# description of what the patterns look like
+compile(pat)
+
+# description of what the compiled code looks like
+=> c
+c(text)
+```
+
+In our program, the compiled code will consist of a composition of Python functions. There's other possibilities though. C-compilers often generate machine code for the machine you're running on. There's also an intermediate step between machine code and functions: virtual machines. This has its own set of instructions that are portable across different machines. Java and Python both use this approach.
+
+We can actually see this by importing the Python `dis` package:
+
+```
+>>> import dis
+>>> dis.dis(lambda x, y: sqrt(x**2 + y**2))
+  1           0 LOAD_GLOBAL              0 (sqrt)
+              2 LOAD_FAST                0 (x)
+              4 LOAD_CONST               1 (2)
+              6 BINARY_POWER
+              8 LOAD_FAST                1 (y)
+             10 LOAD_CONST               1 (2)
+             12 BINARY_POWER
+             14 BINARY_ADD
+             16 CALL_FUNCTION            1
+             18 RETURN_VALUE
+>>>
+```
 
 
 
