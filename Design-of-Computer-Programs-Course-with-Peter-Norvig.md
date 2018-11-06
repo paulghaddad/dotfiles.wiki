@@ -10,6 +10,7 @@
   * [Language](#language)
   * [Regular Expressions](#language)
   * [Compiling](#compiling)
+  * [Building our Compiler]()
 
 ***
 
@@ -2306,6 +2307,8 @@ We can actually see this by importing the Python `dis` package:
              18 RETURN_VALUE
 >>>
 ```
+
+## Building our Compiler
 
 
 
