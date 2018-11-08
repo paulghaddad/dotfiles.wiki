@@ -11,7 +11,7 @@
   * [Regular Expressions](#language)
   * [Compiling](#compiling)
   * [Building our Compiler](#building-our-compiler)
-  * [Generator Task]()
+  * [Recognizer and Generator Tasks](#recognizer-and-generator-tasks)
 
 ***
 
