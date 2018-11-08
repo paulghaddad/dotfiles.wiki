@@ -2471,9 +2471,40 @@ pat = a*
 pat({1,2,3}) => {a, aa, aaa}
 ```
 
+## Building the Compiler portion of the Generator Task
+
+The way the compiler works is that the constructor for each of the patterns takes some arguments and returns a function that matches the protocol that we've defined for the compiler.
+
+The protocol is that each compiled function will take in a set of numbers that the possible lengths we're looking for, `Ns`, and return a set of strings.
+
+```
+lambda Ns: set_of_strings
+```
+
+## Implementing the functions comprising the compiler
+
+Let's first look at `lit`:
+
+```
+def lit(s): return lambda Ns: set([s]) if len(s) in Ns else null
+```
+
+If the literal string is `hello`, and `hello` has 5 letters _and_ 5 is one of the numbers in the range `Ns`, then we'll return a set consisting of the string itself, otherwise `null`.
+
+So we can implement `lit`, `alt` and `oneof`:
+
+```
+null = frozenset([])
 
 
+def lit(s): return lambda Ns: set([s]) if len(s) in Ns else null
 
+
+def alt(x, y): return lambda Ns: x(Ns) | y(Ns)
+
+
+def oneof(chars): return lambda Ns: set(chars) if 1 in Ns else null
+```
 
 
 
