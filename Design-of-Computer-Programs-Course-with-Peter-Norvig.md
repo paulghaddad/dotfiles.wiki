@@ -2371,3 +2371,47 @@ def seq(x, y): return lambda text: set().union(*map(y, x(text)))
 ```
 def alt(x, y): return lambda text: x(text) | y(text)
 ```
+
+## Building the rest of the pattern functions
+
+Now, we can can build the rest of the functions:
+
+```
+null = frozenset()
+
+
+def lit(x): return lambda text: set([text[len(x):]]) if text.startswith(x) else null
+
+
+def seq(x, y): return lambda text: set().union(*map(y, x(text)))
+
+
+def alt(x, y): return lambda text: x(text) | y(text)
+
+
+def oneof(chars): return lambda text: set([text[1:]]) if (text and text[0] in chars) else null
+
+
+dot = lambda text: set([text[:1]]) if text else null
+
+
+eol = lambda text: set(['']) if text == '' else null
+
+
+def star(x):
+    return lambda text: (set([text]) | set(t2 for t1 in x(text) if t1 != text
+                                            for t2 in star(x)(t1)))
+```
+
+## Implementing the match function to process text with the compiler
+
+The `match` function is fairly simple. It takes in a pattern and text and calls the pattern (which are functions) with the text, returning a set of remainders. Since we want to return the longest match, we'll choose the _shortest_ remainder.
+
+```
+def match(pattern, text):
+    "Match pattern against start of text; return longest match found or None."
+    remainders = pattern(text)
+    if remainders:
+        shortest = min(remainders, key=len)
+        return text[:len(text)-len(shortest)]
+```
