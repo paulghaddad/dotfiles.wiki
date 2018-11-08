@@ -2415,3 +2415,66 @@ def match(pattern, text):
         shortest = min(remainders, key=len)
         return text[:len(text)-len(shortest)]
 ```
+
+## Recognizer and Generator Tasks
+
+Our program is a **recognizer task** in that it takes in a `pattern` and `text`, and returns a substring of `text` if it matches or `None`. It's called a recognizer because we're recognizing whether the preface of `text` is in the language defined by the pattern.
+
+```
+# Recognizer Task
+
+match(pattern, text) => substring | None
+```
+
+There's another task, called a **Generator**, in which we take in a pattern, and generate the entire language defined by that pattern:
+
+```
+# Generator Task
+
+gen(pattern) => L
+
+# Example
+
+Pattern:
+(a|b)(a|b)
+
+Defines a language of four strings:
+{aa, ab, ba, bb}
+
+gen((a|b)(a|b)) => {aa, ab, ba, bb}
+```
+
+We could also generate infinite sets with the Generator Task:
+
+```
+gen(a*) => {, a, aa, aaa, aaaa,...} 
+```
+
+How do we represent this infinite set? We could do one of two things:
+* Use a generator to iterate through an infinite set.
+* Limit the length of the sequence to `n`.
+
+We'll choose the latter approach.
+
+To build the Generator Task, we'll take the compiler approach. Rather than write a function, `generate`, we'll have the generator be compiled into the patterns:
+
+```
+# pat: compiled function, that takes in the set of
+# possible range of lengths that we want to retrieve
+
+pat({int}) => {strings}
+
+# Example:
+pat = a*
+
+pat({1,2,3}) => {a, aa, aaa}
+```
+
+
+
+
+
+
+
+
+
