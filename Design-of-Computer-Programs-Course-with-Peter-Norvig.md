@@ -2607,8 +2607,15 @@ Now taking `x(Nx)` and `y(Ny)`, there are two ways we can generate the overall t
 
 We're going to go with approach #2.
 
+So we know that `Nx` and `Ny` can be any size up to the maximum `Ns`. When we combine the two together, we in turn need to make sure this doesn't exceed the maximum either.
 
+Case when `Ns` is `0..10` inclusive.
 
+x(N0-10)    |      y(N0-10)    |    Combined resulting text  | Keep?
+------------ | ------------- | ------------- | -------------
+a | b | a+b | Yes
+abb | ab | abb + ab | Yes 
+abcdegh | abccced | No
 
 
 
