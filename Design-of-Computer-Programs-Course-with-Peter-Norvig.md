@@ -2615,7 +2615,49 @@ x(N0-10)    |      y(N0-10)    |    Combined resulting text  | Keep?
 ------------ | ------------- | ------------- | -------------
 a | b | a+b | Yes
 abb | ab | abb + ab | Yes 
-abcdegh | abccced | No
+abcdegh | abccced | abcdegh + abccced | No
+
+Here's a first implementation of `genseq` using this approach:
+
+```
+def genseq(x, y, Ns):
+    """
+    Generate all concatenated sequences of x and y in the range up Ns inclusive
+    that are within the range NS.
+    """
+    Nss = range(max(Ns) + 1)
+    return set(m1 + m2
+               for m1 in x(Nss)
+               for m2 in y(Nss)
+               if len(m1 + m2) in Ns)
+```
+
+However, upon further inspection, although its results are correct when it returns, it doesn't _always_ return.
+
+We can see if in terms of our recursive patterns:
+
+```
+x+ = xx*  seq(x, x*)
+plus(lit('a')) -> a, aa, aaa,...
+
+# But consider this case
+a = lit('a')
+pat = plus(opt(a)) -> a, aa, aaa...
+```
+
+The issue lies with `opt`. While `plus(opt(a))` could generate the possible texts `a, aa, aaa...`, it could also match on one or more of the empty strings an infinite number of times. Even though we'll call `pat` with a finite sequence of `Ns`, such as `pat({1, 2, 3})`, and won't have a problem with the non-optional part, `a, aa, aaa...`, we will have a problem with the optional part, `'', ' a', '     aaa'...`. Our algorithm could pick an infinite number of empty strings before it picks an `a`, and we'll go on forever.
+
+We want to avoid picking the empty string every time through and instead make progress and choose something each time through.
+
+
+
+
+
+
+
+
+
+
 
 
 
