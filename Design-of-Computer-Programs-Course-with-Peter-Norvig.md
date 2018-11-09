@@ -2541,5 +2541,39 @@ dot = oneof("?")
 epsilon = lit("") # The pattern that matches the empty string
 ```
 
+## Compiler Optimizations
+
+Remember there's two parts to a compiler. First, there's the part where we're defining the language. So, for example, when we call `lit` with a string, `s`, we're creating a function that will be used to do work every time we call it later on. So you can essentially break down each function into two parts:
+
+Anything on the right of the lambda is work that's done _every_ every time, while anything on the left of the lambda is stuff done only once.
+
+```
+def lit(s): return lambda Ns: set([s]) if len(s) in Ns else null
+```
+
+But notice that `set([s])` doesn't depend on the input to the lambda, `Ns`. It's the same everytime we call the lambda because `s` is always going to be the same--this is wasteful.
+
+So we can pull this out and do this work at compile time, rather than every time we call the resulting function. 
+
+Here's the resulting function after pulling out the precomputation:
+
+```
+def lit(s):
+    set_s = set([s])
+    return lambda Ns: set_s if len(s) in Ns else null
+```
+
+This is called a _lifting_ operation that prevents us from repeating unnecessary work every time we call the compiled function. This is one of the advantages of a compiler, and that you can move repeated work into a single compile step that's done once.
+
+
+
+
+
+
+
+
+
+
+
 
 
