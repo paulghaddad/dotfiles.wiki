@@ -2649,6 +2649,58 @@ The issue lies with `opt`. While `plus(opt(a))` could generate the possible text
 
 We want to avoid picking the empty string every time through and instead make progress and choose something each time through.
 
+## Induction
+
+How do we prevent our function from entering an infinite loop? We have to check all our cases where we can have recursion and eliminate any possibility for infinite recursion.
+
+There are two possible cases where regular expressions have the possibility of infinite recursion:
+
+* `star`
+* `plus`
+
+But since `star` is defined in terms of `plus`, we really just have to fix `plus` to not have infinite recursion.
+
+`plus` is defined as:
+
+```
+x+ = xx* = plus(opt(x))
+```
+
+So for example, when we choose the first `x`, if we choose the empty string, the following `x*` is also defined in terms of `x+`, so we're not making progress. We have a recursive call that's defined in terms of itself.
+
+In order to make sure that a recursion terminates, we must have some **induction** where we're reducing _something_. In this case, what we need to reduce is our set, `Ns`. One way to guarantee this happens is when we're generating the `x` followed by the `x*`, we need to make sure the initial `x` generates at least one character. Then, when we follow this by generating `x*`, we've reduced our inputs and have this inductive property: our set of `Ns` will be smaller by one each time. If we start off finite and reduce by 1 each time, we can guarantee it will eventually terminate.
+
+Here's our change to `genseq` with `startx` specified:
+
+```
+def genseq(x, y, Ns, startx=0):
+    """
+    Generate all concatenated sequences of x and y in the range up Ns inclusive
+    that are within the range NS.
+
+    Tricky part: x+ is defined as: x+ = x x*
+    To stop the recursion, the first x must generate at least 1 char,
+    and then the recursive x* has that many fewer characters. We use startx=1
+    to say that x must match at least 1 character.
+    """
+    if not Ns:
+        return null
+    xmatches = x(set(range(startx, max(Ns) + 1)))
+    Ns_x = set(len(m) for m in xmatches)
+    Ns_y = set(n-m for n in Ns for m in Ns_x if n-m >= 0)
+    ymatches = y(Ns_y)
+    return set(m1 + m2
+               for m1 in xmatches
+               for m2 in ymatches
+               if len(m1 + m2) in Ns)
+
+# we need to specify startx to avoid infinite recursion
+def plus(x): return lambda Ns: genseq(x, star(x), Ns, startx=1)
+
+# no need to specify startx because no infinite recursion is possible
+def seq(x, y): return lambda Ns: genseq(x, y, Ns)
+```
+
 
 
 
