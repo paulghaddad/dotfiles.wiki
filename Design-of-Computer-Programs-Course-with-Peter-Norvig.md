@@ -2739,7 +2739,7 @@ Before we start, we must consider all the consumers of `seq` and where it's used
 
 2. Is the change internal or external? Internal means the change is inside `seq`. In general this should be backwards-compatible because the consumers shouldn't care about the internal implementation of `seq`, it will still accept the same number of arguments and provide the same behavior. External means we're changing the interface of the function and how it interacts with the outside world. 
 
-
+![Refactoring](https://github.com/paulghaddad/dotfiles/blob/master/images/design_of_computer_programs_course/refactoring.png)
 
 
 
