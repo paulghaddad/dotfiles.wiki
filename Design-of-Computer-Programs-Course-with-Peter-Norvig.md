@@ -2717,7 +2717,27 @@ What have we learned so far?
 * Functions are more composable than other constructs. For example, expressions and statements can only be composed by the Python programmer. Functions can be composed dynamically: `f(g(x))`. Both `f` and `g` can be dynamically created and used.
 * Functions provide control over time. We can divide work between now and later. Expressions and statements are immediately executed, whereas functions allow us to package up functionality and execute it whenever we want.
 
+## Changing seq
 
+One thing to note is that functions like `seq` and `alt` are binary. This means if we want to sequence four patterns, we must do the following:
+
+```
+seq(a, seq(b, seq(c, d)))
+```
+
+It would be much easier if we could instead do:
+
+```
+seq(a, b, c, d)
+```
+
+This is an excellent opportunity to refactor.
+
+Before we start, we must consider all the consumers of `seq` and where it's used. There are two factors we'd like to break out: 
+
+1. Is the change backward-compatible? If we make a change to `seq`, do all current consumers still work without needing to be changed? This is ideal because the change to `seq` would be local and we don't have to make changes throughout our program. This is a great property to have when refactoring. The current implementation of `seq` accepts two parameters. If we maintain this while allowing for an arbitrary number of arguments, then this refactoring would be backward-compatible.
+
+2. Is the change internal or external? Internal means the change is inside `seq`. In general this should be backwards-compatible because the consumers shouldn't care about the internal implementation of `seq`, it will still accept the same number of arguments and provide the same behavior. External means we're changing the interface of the function and how it interacts with the outside world. 
 
 
 
