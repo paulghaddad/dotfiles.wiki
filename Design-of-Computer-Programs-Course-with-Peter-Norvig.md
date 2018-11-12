@@ -2701,8 +2701,21 @@ def plus(x): return lambda Ns: genseq(x, star(x), Ns, startx=1)
 def seq(x, y): return lambda Ns: genseq(x, y, Ns)
 ```
 
+## Summary: Theory and Practice
 
+What have we learned so far?
 
+**Theory:**
+
+* Pattern/grammar -> language
+* Interpreters and compilers can operate over these grammars and language (only compilers are faster)
+
+**Practice:**
+
+* Regular expressions are useful for all sorts of problems and are a concise language for getting work done
+* Interpreters, including compilers, are valuable tools. It's often more expressive and natural to describe a problem in terms of a native language that makes sense for the problem rather than in terms of Python code that may not make sense.
+* Functions are more composable than other constructs. For example, expressions and statements can only be composed by the Python programmer. Functions can be composed dynamically: `f(g(x))`. Both `f` and `g` can be dynamically created and used.
+* Functions provide control over time. We can divide work between now and later. Expressions and statements are immediately executed, whereas functions allow us to package up functionality and execute it whenever we want.
 
 
 
