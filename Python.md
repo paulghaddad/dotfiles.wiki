@@ -23,6 +23,7 @@
 * [Command Line](https://github.com/paulghaddad/dotfiles/wiki/Python#command-line)
 * [Exceptions](https://github.com/paulghaddad/dotfiles/wiki/Python#exceptions)
 * [Classes](https://github.com/paulghaddad/dotfiles/wiki/Python#classes)
+* [Object Internals and Custom Attributes](https://github.com/paulghaddad/dotfiles/wiki/Python#)
 * [Files and Resources](https://github.com/paulghaddad/dotfiles/wiki/Python#files-and-resources)
 * [Documentation](https://github.com/paulghaddad/dotfiles/wiki/Python#documentation)
 * [Python Libraries](#python-libraries)
@@ -1197,6 +1198,10 @@ Tell, Don't Ask: We tell objects what to do; we don't ask for their state.
 Polymorphism: Using objects of different types through a common interface.
 
 Duck Typing: An object's fitness for purpose is determined by the attributes the object has at the **time of use**.
+
+## Object Internals and Custom Attributes
+
+
 
 ## Files and Resources
 
