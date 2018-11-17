@@ -1201,7 +1201,14 @@ Duck Typing: An object's fitness for purpose is determined by the attributes the
 
 ## Object Internals and Custom Attributes
 
+When used on an object, the built-in [dir](https://docs.python.org/3/library/functions.html#dir) function returns a list of valid attributes for the object.
 
+One of the attributes is `__dict__`, which returns a dictionary of our object's attributes as keys. You can actually modify (create, modify or delete) the object's attributes directly with this dictionary. However, it's best to use the following methods to do this:
+
+* `getattr`
+* `hasattr`
+* `delattr`
+* `setattr`
 
 ## Files and Resources
 
