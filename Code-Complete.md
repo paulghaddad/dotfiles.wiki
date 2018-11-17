@@ -49,7 +49,16 @@ This course is about Principles Knowledge.
 * Pseudocode programming process
 * Debugging
 
+## Steve's Point of View
 
+* Construction is the only activity that's guaranteed to be done. Thus it makes sense for it to be as high-quality as possible.
+* Source code is often the only long-lasting, accurate description of the code itself. Other documentation or comments are either missing or quickly go out of date. Thus, it makes sense to make the code itself as easy to understand as possible.
+* Good source code is created through literally thousands of tiny decisions--names, detailed design, error processing, comments, layouts, etc.
+* If you don't construct the software well the first time, you won't get a chance to do it again. We tell ourselves we'll go back and fix it, but that almost never happens.
+* This applies to all software development work, including work on existing systems. None of these practices is solely for green-field work. Most work is actually done on modifying or extending existing systems. The practices in this course apply equally to both types of work.
+* If you work on any system, new or existing, strive to make it _better_ than you found it. Otherwise, entropy kicks in really fast. 
+
+**Adopt the principle of leaving a section of code you're working on the same, or in most cases, better than you found it. Doing so will make the codebase stronger over time, improves over time, and is more maintainable. This is the ideal we should strive for.**
 
 
 
