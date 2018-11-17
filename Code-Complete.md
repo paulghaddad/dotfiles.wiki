@@ -16,3 +16,40 @@
 * Principles Knowledge (essential): This knowledge allows us to wrestle with interconnected, real-world concepts. It is much longer-lived. It makes sense to make an investment in this knowledge because it will be used throughout your career. However, it is not easily acquired on the job: you might be able to learn Java on the job (technology knowledge) but not how to write good programs in Java (principles knowledge). Acquiring principles knowledge requires you to reflect on how to get better, studying materials and discussing these topics with others.
 
 This course is about Principles Knowledge.
+
+## Defensive Programming
+
+* Defensive programming is about doing practices that we would not have to do in an _ideal_ world, but since we don't live in such a world, we need to program in such a way that things don't work perfectly. Other programmers don't follow best practices or test their code, outside APIs don't work perfectly, etc.
+* It is the recognition that programs will have problems and modifications and adapting appropriate development responses.
+* It is recognizing the the shortest path from point A to point B is _not_ based on the unattainable ideal that no one will ever make mistakes. Rather, it is the recognition that mistakes will inevitably be made. And rather than pretend that we can go from A to B in a straight line, we must recognize problems early and correct them at low cost.
+* Many of the topics in this course fall into the defensive programming category:
+  * Complexity
+  * Names
+  * Pseudocode programming process
+  * Assertions
+  * Stepping through code in a debugger
+  * Optimization
+  * Error processing
+  * Anticipating change
+  * Testing
+
+## Key topics of the course
+
+* Defensive programming
+* Complexity
+* Design and complexity
+* Naming
+* Optimization
+* Error processing
+* Assertions
+* Single-stepping
+* Anticipating change
+* High-quality routines
+* Teamwork
+* Pseudocode programming process
+* Debugging
+
+
+
+
+
