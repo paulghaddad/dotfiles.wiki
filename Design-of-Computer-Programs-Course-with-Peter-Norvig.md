@@ -2837,6 +2837,8 @@ This pattern is so common in Python that it's called the **Decorator** pattern, 
 def seq(x, y): return ('seq', x, y)
 ```
 
+## Decorators and update_wrapper
+
 There is one problem with using the decorator here. If you call `help(seq)` in the REPL here, it would return information on the `n_ary_f` function, because that's what's returned by the decorated call to `seq`. We can fix this by using the [functools#update_wrapper](https://docs.python.org/2/library/functools.html#functools.update_wrapper) function.
 
 By calling `update_wrapper(n_ary_f, f)`, we're copying everything in `f` over to `n_ary_f`.
@@ -2855,7 +2857,9 @@ Now, when we call `help` on `seq`, the proper function name is returned, along w
 
 However, if we use `update_wrapper` on every decorator, we'll actually be violating the DRY principle again because we'll have to repeat it for every decorator function!
 
+One way to do this is to create a decorator function that wraps all decorators. Here's a picture of how it looks. Note the black arrows indicate where we'll need to use `update_wrapper` to update the information of the decorated functions.
 
+![Summary of Decorated Functions](https://github.com/paulghaddad/dotfiles/blob/master/images/design_of_computer_programs_course/decorators.png)
 
 
 
