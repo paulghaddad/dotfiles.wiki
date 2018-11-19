@@ -2791,5 +2791,77 @@ f(x, y)` => f'(x, ...)
 
 There are different ways we could do this (edit the bytecode of `f`; edit the source string of `f`), but the best way would be to compose functions together: `f = g(f)`.
 
+## Creating the n_ary function
+
+Our end goal is to create a function, `n_ary`, that takes in `f`, which is a binary function that takes _exactly_ two arguments. `n_ary` should return a new function, `f2`, that can take _any_ number of arguments. 
+
+```
+f2 = n_ary(f)
+
+# f2 can take in any number of arguments,
+# three in this case
+f2(a, b, c) = f(a, f(b, c))
+```
+
+Here's how we can build this composability:
+
+```
+# Write a function, n_ary(f), that takes a binary function (a function
+# that takes 2 inputs) as input and returns an n_ary function. 
+
+def n_ary(f):
+    """Given binary function f(x, y), return an n_ary function such
+    that f(x, y, z) = f(x, f(y,z)), etc. Also allow f(x) = x."""
+    def n_ary_f(x, *args):
+        return x if not args else f(x, n_ary_f(*args)
+    return n_ary_f
+```
+
+## Using n_ary()
+
+```
+def n_ary(f):
+    def n_ary_f(x, *args):
+        return x if not args else f(x, n_ary_f(*args)
+    return n_ary_f
+
+def seq(x, y): return ('seq', x, y)
+
+seq = n_ary(seq)
+```
+
+This pattern is so common in Python that it's called the **Decorator** pattern, and has a short-hand syntax:
+
+```
+@n_ary
+def seq(x, y): return ('seq', x, y)
+```
+
+There is one problem with using the decorator here. If you call `help(seq)` in the REPL here, it would return information on the `n_ary_f` function, because that's what's returned by the decorated call to `seq`. We can fix this by using the [functools#update_wrapper](https://docs.python.org/2/library/functools.html#functools.update_wrapper) function.
+
+By calling `update_wrapper(n_ary_f, f)`, we're copying everything in `f` over to `n_ary_f`.
+
+```
+def n_ary(f):
+    """Given binary function f(x, y), return an n_ary function such
+    that f(x, y, z) = f(x, f(y,z)), etc. Also allow f(x) = x."""
+    def n_ary_f(x, *args):
+        return x if not args else f(x, n_ary_f(*args))
+    update_wrapper(n_ary_f, f)
+    return n_ary_f
+```
+
+Now, when we call `help` on `seq`, the proper function name is returned, along with any documentation. While not helpful in the actual execution of the program, it is extremely helpful when we're debugging.
+
+However, if we use `update_wrapper` on every decorator, we'll actually be violating the DRY principle again because we'll have to repeat it for every decorator function!
+
+
+
+
+
+
+
+
+
 
 
