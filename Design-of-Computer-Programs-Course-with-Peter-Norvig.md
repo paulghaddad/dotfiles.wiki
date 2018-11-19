@@ -2741,6 +2741,24 @@ Before we start, we must consider all the consumers of `seq` and where it's used
 
 ![Refactoring](https://github.com/paulghaddad/dotfiles/blob/master/images/design_of_computer_programs_course/refactoring.png)
 
+**Summary of our changes:**
+
+We want the function to accept an arbitrary number of arguments. This will make it backwards-compatible, while allowing us to extend the function.
+
+```
+def seq(x, y)
+def 
+```
+
+Likewise, what it returns should be backwards-compatible:
+
+For the case of calling `seq(a, b, c, d)`, we'd prefer it to keep the return signature the same:
+
+```
+# case of matchset
+('seq', a, b, c, d)
+('seq', a, ('seq', b, ('seq', c, d))) # preferred
+```
 
 
 
