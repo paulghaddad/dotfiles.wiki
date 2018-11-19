@@ -2863,7 +2863,7 @@ One way to do this is to create a decorator function that wraps all decorators. 
 
 And here's the actual implementation of `decorator`:
 
-https://github.com/paulghaddad/dotfiles/blob/master/images/design_of_computer_programs_course/decorated_decorators.png
+![Decorated Funtion Implementations](https://github.com/paulghaddad/dotfiles/blob/master/images/design_of_computer_programs_course/decorated_decorators.png)
 
 
 
