@@ -1205,10 +1205,19 @@ When used on an object, the built-in [dir](https://docs.python.org/3/library/fun
 
 One of the attributes is `__dict__`, which returns a dictionary of our object's attributes as keys. You can actually modify (create, modify or delete) the object's attributes directly with this dictionary. However, it's best to use the following methods to do this:
 
-* `getattr`
-* `hasattr`
-* `delattr`
-* `setattr`
+* `getattr(object, name)`: Returns the value of the attribute. `getattr(x, 'foobar')` is equivalent to `x.foobar`. 
+* `hasattr(object, name)`: Returns whether the object has the attribute
+* `delattr(object, name)`: Deletes the attribute.
+* `setattr(object, name, value)`: Sets the attribute.
+
+### Customizing Attribute Access
+
+There are two methods that are invoked during attribute access, which allow for customization during attribute lookup, deletion or setting:
+
+* `__getattr__`: A fallback. Invoked after the requested attribute/property is not found by normal lookup.
+* `__getattribute__`: Preemptive. Invoked instead of normal lookup.
+* `__setattr__`: Preemptive. Invoked during normal attribute setting.
+* `__delattr__`: Preemptive. Invoked during attribute deletion.
 
 ## Files and Resources
 
