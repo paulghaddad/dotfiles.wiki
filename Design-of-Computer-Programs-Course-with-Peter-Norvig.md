@@ -2760,10 +2760,36 @@ For the case of calling `seq(a, b, c, d)`, we'd prefer it to keep the return sig
 ('seq', a, ('seq', b, ('seq', c, d))) # preferred
 ```
 
+## Changing the function
 
+Here's where we start:
 
+```
+def seq(x, y):
+  return ('seq', x, y)
+```
 
+The easiest way to change this is to change the function signature, and use a conditional to return the old case (consisting of two arguments) or the new case (more than two arguments):
 
+```
+def seq(x, *args):
+  if len(args) == 1:
+    return ('seq', x, args[0])
+  else:
+    ... recursive case
+```
+
+Although it's not hard to do, we've made a lot of destructive changes to the internals of this function. In addition, we're going to start repeating ourselves because other functions, like `alt`, will require similar changes.
+
+This violates the **Don't Repeat Yourself** Principle: DRY. We are making the same changes over and over again, and there's the possibility that we'll introduce bugs. There must be a better way.
+
+Let's back up and ask ourselves what it is we're doing: _we are taking a binary function and transforming it to an n-ary function:
+
+```
+f(x, y)` => f'(x, ...)
+```
+
+There are different ways we could do this (edit the bytecode of `f`; edit the source string of `f`), but the best way would be to compose functions together: `f = g(f)`.
 
 
 
