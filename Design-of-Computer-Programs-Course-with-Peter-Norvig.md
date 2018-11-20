@@ -12,6 +12,7 @@
   * [Compiling](#compiling)
   * [Building our Compiler](#building-our-compiler)
   * [Recognizer and Generator Tasks](#recognizer-and-generator-tasks)
+  * [Languages](#languages)
 
 ***
 
@@ -3079,3 +3080,5 @@ def f():
 
 trace = disabled
 ```
+
+## Languages
