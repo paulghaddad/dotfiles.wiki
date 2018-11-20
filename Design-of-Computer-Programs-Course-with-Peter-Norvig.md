@@ -2937,11 +2937,41 @@ Suppose we had a key: `y = [1, 2, 3]`. If we put `y` in a dictionary, Python wil
 
 Programming languages either allow or disallow the programmer mutating a key. Python takes the stance of disallowing unhashable keys from going into the dictionary in the first place. Other languages allow for this modification, and the resulting issues down the road.
 
+## Measuring the performance improvement by memoizing
 
+We'll want to measure the performance gains by introducing memoization. We'll want a baseline measured by calling the function without `memo`, and then add `memo` and measure the performance improvement. There are two things we can measure:
 
+* Speed of execution
+* Number of function calls
 
+Both are good to do, but for our purposes we'll measure the latter because it will be more dramatic. We can extract this into yet another decorator, `countcalls`:
 
+```
+@decorator
+def countcalls(f):
+    "Decorator that makes the function count calls to it, in callcounts[f]."
+    def _f(*args):
+        callcounts[_f] += 1
+        return f(*args)
+    callcounts[_f] = 0
+    return _f
 
+callcounts = {}
+```
+
+Using this memoization reduces the call counts for n = 30 from 2.6 million+ to just 59!
+
+## Types of Tools
+
+* Debugging: Doesn't end up in your final program, but allows you to develop your program faster. Example: `countcalls`; `trace`.
+* Performance: Doesn't give you more power, but makes your program faster. Example: `memo`.
+* Expressiveness: Helps you say more in your language. Example: `n_ary`.
+
+## trace
+
+`trace` is a tool to see the execution of a program. We want the output of trace to show the function calls and return values:
+
+![Trace Output](https://github.com/paulghaddad/dotfiles/blob/master/images/design_of_computer_programs_course/trace_output.png)
 
 
 
