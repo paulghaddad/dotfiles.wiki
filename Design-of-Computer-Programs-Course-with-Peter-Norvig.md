@@ -2890,8 +2890,52 @@ def memo(f):
   ...
 ```
 
+As long as the function result being stored is not trivial, using this decorator will speed up any function because a table lookup is faster than calculating a result: _you speed up 100% of the computations that you don't make!_
 
+Our implementation is below. We used a `try-except` pattern here, but in Python you always have two choices. You can first ask for permission using a conditional: _are the args in the cache?_
 
+Or you can use a `try-except` pattern to ask for forgiveness afterwards.
+
+```
+@decorator
+def memo(f):
+    """Decorator that caches the return value for each call to f(args).
+    Then when called again with same args,  we can just look it up."""
+    cache = {}
+    def _f(*args):
+        try:
+            return cache[args]
+        except KeyError:
+            cache[args] = result = f(*args)
+            return result
+        except TypeError:
+            # some element of args can't be a dict key
+            return f(args)
+
+    return _f
+```
+
+We chose the `try-except` pattern because we'd need to handle the `TypeError` anyway because some args are not hashable.
+
+**Hashable/Unhashable Objects**
+
+Consider the following program:
+
+```
+d = {}
+x = 42
+x in d => False
+y = [1, 2, 3]
+y in d => TypeError - Unhashable type list
+```
+
+The reason we get this error is because the key for a dictionary must be hashable because Python computes the hash value for `y`. But there is no hash code for a list because a list is _mutable_.
+
+The reason Python enforces unhashable keys for dicts is as follows:
+
+Suppose we had a key: `y = [1, 2, 3]`. If we put `y` in a dictionary, Python will use a hash function to store this key. For simplicity, it just sums up the numbers in the list: `10`. This will be the hashed key when looking up the value. However, since `y` is a list and is mutable, you can mutate `y`: `y[0] = 10`. Then the original hashed function's value, `6`, would not match the updated value of `y`: `[10, 1, 2]`.
+
+Programming languages either allow or disallow the programmer mutating a key. Python takes the stance of disallowing unhashable keys from going into the dictionary in the first place. Other languages allow for this modification, and the resulting issues down the road.
 
 
 
