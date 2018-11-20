@@ -2973,7 +2973,89 @@ Using this memoization reduces the call counts for n = 30 from 2.6 million+ to j
 
 ![Trace Output](https://github.com/paulghaddad/dotfiles/blob/master/images/design_of_computer_programs_course/trace_output.png)
 
+And here's the implementation:
 
+```
+@decorator
+def trace(f):
+    indent = '   '
+    def _f(*args):
+        signature = '%s(%s)' % (f.__name__, ', '.join(map(repr, args)))
+        print('%s--> %s' % (trace.level*indent, signature))
+        trace.level += 1
+        try:
+            result = f(*args)
+            print('%s<-- %s == %s' % ((trace.level-1)*indent, signature, result))
+        finally:
+            trace.level -= 1
+        return result
+    trace.level = 0
+    return _f
+
+@trace
+def fib(n):
+    if n == 0 or n == 1:
+        return 1
+    else:
+        return fib(n-1) + fib(n-2)
+
+fib(6)
+```
+
+Resulting output:
+
+```
+--> fib(6)
+   --> fib(5)
+      --> fib(4)
+         --> fib(3)
+            --> fib(2)
+               --> fib(1)
+               <-- fib(1) == 1
+               --> fib(0)
+               <-- fib(0) == 1
+            <-- fib(2) == 2
+            --> fib(1)
+            <-- fib(1) == 1
+         <-- fib(3) == 3
+         --> fib(2)
+            --> fib(1)
+            <-- fib(1) == 1
+            --> fib(0)
+            <-- fib(0) == 1
+         <-- fib(2) == 2
+      <-- fib(4) == 5
+      --> fib(3)
+         --> fib(2)
+            --> fib(1)
+            <-- fib(1) == 1
+            --> fib(0)
+            <-- fib(0) == 1
+         <-- fib(2) == 2
+         --> fib(1)
+         <-- fib(1) == 1
+      <-- fib(3) == 3
+   <-- fib(5) == 8
+   --> fib(4)
+      --> fib(3)
+         --> fib(2)
+            --> fib(1)
+            <-- fib(1) == 1
+            --> fib(0)
+            <-- fib(0) == 1
+         <-- fib(2) == 2
+         --> fib(1)
+         <-- fib(1) == 1
+      <-- fib(3) == 3
+      --> fib(2)
+         --> fib(1)
+         <-- fib(1) == 1
+         --> fib(0)
+         <-- fib(0) == 1
+      <-- fib(2) == 2
+   <-- fib(4) == 5
+<-- fib(6) == 13
+```
 
 
 
