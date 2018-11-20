@@ -3057,5 +3057,25 @@ Resulting output:
 <-- fib(6) == 13
 ```
 
+## One more debug tool: disabled
 
+We'll add one more debug tool to our kit: `disabled`. This tool will implement the Identity function: it returns the function provided to it as an argument.
 
+```
+def disabled(f):
+  return f
+```
+
+The purpose of this decorator is to allow you to selectively turn off some of your other tools when you're done using them.
+
+After you reload your program, trace will be equal to `disabled` and no longer trace.
+```
+def disabled(f):
+  return f
+
+@trace
+def f():
+  ...
+
+trace = disabled
+```
