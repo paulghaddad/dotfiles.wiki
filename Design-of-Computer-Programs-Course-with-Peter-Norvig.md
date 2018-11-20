@@ -2865,6 +2865,38 @@ And here's the actual implementation of `decorator`:
 
 ![Decorated Funtion Implementations](https://github.com/paulghaddad/dotfiles/blob/master/images/design_of_computer_programs_course/decorated_decorators.png)
 
+## Memoization
+
+When you have a function that makes repeated calls to other functions, particularly recursive functions, if the result of a function call is always the same, you should a cache to store values for faster lookup. Calculating the fibonacci sequence is a great example:
+
+```
+def fib(n):
+  if n in cache:
+    return cache[n]
+
+  cache[n] = result = ...
+  return result
+```
+
+This is the general structure of using a cache for a function. You'll first check to see if `n` is in the cache, and if so, return it. Otherwise, calculate the result and then store it in the store for future use.
+
+The only issue with our program is that many functions will likely need cached, and implementing the cache for each function would be repeating ourselves. This is a great use case for a decorator.
+
+We will implement a decorator, `memo`, for use with any function:
+
+```
+@decorator
+def memo(f):
+  ...
+```
+
+
+
+
+
+
+
+
 
 
 
