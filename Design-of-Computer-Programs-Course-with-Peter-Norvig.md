@@ -3082,3 +3082,64 @@ trace = disabled
 ```
 
 ## Languages
+
+Sometimes it's nice to program by wishing something were true, such as calling a function that you wish was implemented and proceed as if it was. In the example below, we're wishing `fib(n-1)` was implemented.
+
+```
+def fib(n): ...fib(n-1)...
+```
+
+Other times, is helpful to say, _I wish I had the language I want_, and proceed as if you did.
+
+For example, suppose we want to create a language to perform algebraic computations:
+
+```
+y + (3 + x)
+```
+
+Unfortunately, we can't use regular expressions in this case because of the problem of an arbitrary number of  balanced parentheses. We need another option: **context-free languages**. These are more general than the regular languages.
+
+## Writing Grammar
+
+The difficulty in parsing an algebraic formula is parsing it to have `m` and `x` together, and not `x` and `b`, within the parentheses:
+
+```
+(m * x) + b
+```
+
+I want to see an expression in the following format:
+
+```
+... +- ... +- ...
+```
+
+All multiplication/division should be contained inside the `...`.
+
+We need to write a grammar that defines the language of these expressions:
+
+* Grammar: A description; finite in length and easy to write.
+* Language: Set of all possible strings that the grammar describes.
+
+Our grammar could be the following:
+
+`Exp => Term[+-]Exp | Term`: Exp is reduced to `Term[+-]Exp` (the recursive case) OR `Term` (the base case), and can describe the following language:
+
+```
+a + b
+a + b + c
+a
+```
+
+In turn, we can define the grammar of `Term`, which we know encompasses multiplication and/or division.
+
+`Term => [*/]`
+
+
+
+
+
+
+
+
+
+
