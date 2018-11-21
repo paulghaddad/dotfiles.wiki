@@ -3134,8 +3134,77 @@ In turn, we can define the grammar of `Term`, which we know encompasses multipli
 
 `Term => [*/]`
 
+Here's the grammar in its entirety:
+
+```
+Exp     => Term [+-] Exp | Term
+Term    => Factor [*/] Term | Factor
+Factor  => Funcall | Var | Num | [(] Exp [)]
+Funcall => Var [(] Exps [)]
+Exps    => Exp [,] Exps | Exp
+Var     => [a-zA-Z_]\w*
+Num     => [-+]?[0-9]+([.][0-9]*)?
+```
+
+We now need something that understands this format. Let's use wishful thinking and imagine that we have a function that could take this format and turn it into something we can use in a parser.
+
+Here's the function, `grammar`, that will give us this grammar, `G`, and allow us to use it to parse expressions:
+
+```
+```
+G = grammar(r"""
+Exp     => Term [+-] Exp | Term
+Term    => Factor [*/] Term | Factor
+Factor  => Funcall | Var | Num | [(] Exp [)]
+Funcall => Var [(] Exps [)]
+Exps    => Exp [,] Exps | Exp
+Var     => [a-zA-Z_]\w*
+Num     => [-+]?[0-9]+([.][0-9]*)?
+""")
+```
+
+The first question to ask ourselves is what do we want this object, `G`, to look like? One possibility is for it to be a dictionary. The keys are the terms to the left of the arrows, and the values are object representations of the items on the right.
+
+Here's our attempt:
+
+```
+G = {
+  'Exp': (['Term'], '[+-]', 'Exp'], ['Term']),
+  'Term': (['Factor'], '[*/]', 'Term'], ['Factor'])
+}
+```
+
+Since the order of the terms matter, we won't make this a set, but rather a sequence, a tuple in this case. The right-hand side will always be a tuple of alternatives. Each element of the tuples will be a sequence, represented as lists. Each element of the list is an atom. The atoms can either be the name of a category that's defined on the left of the arrow, or a regular expression that will match actual characters.
+
+Overall, this was a good example of starting with wishful thinking and writing our grammar in an easy to understand format, _and then_ translating it to something the computer can understand.
+
+We can now write a function that will convert our grammar description into an actual dictionary:
+
+```
+def grammar(description):
+    """Convert a description to a grammar."""
+    G = {}
+    for line in split(description, '\n'):
+        lhs, rhs = split(line, ' => ', 1)
+        alternatives = split(rhs, ' | ')
+        G[lhs] = tuple(map(split, alternatives))
+    return G
 
 
+def split(text, sep=None, maxsplit=-1):
+    "Like str.split applied to text, but strips whitespace from each piece."
+    return [t.strip() for t in text.strip().split(sep, maxsplit) if t]
+
+G = grammar(r"""
+Exp     => Term [+-] Exp | Term
+Term    => Factor [*/] Term | Factor
+Factor  => Funcall | Var | Num | [(] Exp [)]
+Funcall => Var [(] Exps [)]
+Exps    => Exp [,] Exps | Exp
+Var     => [a-zA-Z_]\w*
+Num     => [-+]?[0-9]+([.][0-9]*)?
+""")
+```
 
 
 
