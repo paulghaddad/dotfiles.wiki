@@ -1,3 +1,7 @@
+* [Getting Started]()
+* [Complexity]()
+
+
 # Getting Started
 
 ## Accidental and Essential Difficulties
@@ -60,5 +64,6 @@ This course is about Principles Knowledge.
 
 **Adopt the principle of leaving a section of code you're working on the same, or in most cases, better than you found it. Doing so will make the codebase stronger over time, improves over time, and is more maintainable. This is the ideal we should strive for.**
 
+# Complexity
 
 
