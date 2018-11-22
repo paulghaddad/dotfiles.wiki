@@ -94,6 +94,47 @@ This course is about Principles Knowledge.
 * Second prong: keep **accidental complexity** from needlessly proliferating. This is complexity that we do to ourselves by adding when building our solution.
   * Many developers are attracted to thorny, complex programs which leads to accidental complexity. We need to stay disciplined and avoid this natural tendency to seek complexity.
 
+## Addressing complexity provides clarity
+
+* Complexity cuts to the heart of many thorny issues:
+  * Global data
+  * Deep nesting
+  * Coding Conventions
+  * Design Guidance
+
+### Global Data
+
+* The typical argument for global data is that everything will need this data, so we'll have to unnecessarily pass it around and include it everywhere.
+* The argument against is normally "it's just bad."
+* This isn't really an argument. The real reason is tied to complexity. The issue is that you can't focus on a chunk because that chunk will interact with global data in some way, which lives _outside_ the chunk.
+* It dramatically increases the amount of code that we have to keep in our minds when working on a chunk. It is directly counter to our goal of managing complexity. It makes the code harder to understand and thus more error-prone. Thus, we need to avoid global data.
+
+### Deep Nesting
+
+* Programmers can at best understand code nested three or less levels deep. It becomes much harder to understand when nesting extends more than three levels.
+* When we get to more than three levels deep, we do something different: we test a conditional; we use extract method; refactor to pull out the loop or conditionals.
+* The goal is not to eliminate complexity, but rather move it so we don't have to understand it all at once: _we are hiding it_.
+
+### Coding Conventions
+
+* Programmers are good at reading code that's in a style familiar to them, and bad at reading code in an unfamiliar style, _regardless_ of the details of the specific style. Those don't matter, it's the consistency in the style. The specific choices of the conventions are normally arbitrary.
+* The key point is that it's not the details of the conventions that matter, but the _consistency_.
+* It's not a good practice for developers to all code in their specific styles and then run their commits through a code beautifier to create a common style. This means no one is fluent in reading code for the overall project! This is a great example of accidental complexity.
+* The benefits flow from everyone being able to read code fluently, and not have to use brainpower to resolve differences in styles that they write vs. they read.
+
+### Design Guidance
+
+* We should choose the simplest design that actually works. It should be the one that's simplest and easiest to understand. This is really help support managing complexity.
+* Since managing complexity is our primary technical challenge, choosing the simplest design (to manage complexity) should take precedence over other technical challenges, such as elegance, scalable, addresses future needs.
+* The main objective is **simple and easy to understand**.
+* One objection is that the problem itself is so complex that the solution can't be simple. This is nonsense. The last thing we want to do is introduce yet _more_ complexity in our solution, particularly that of the accidental kind. It's even more important in an environment of great essential complexity to strive for simplicity and minimize extra accidental complexity.
+* Furthermore, there are examples of extremely difficult technical projects with a lot of code that have applied this rule, such as the space shuttle with more than 25 million lines of code.
+
+
+
+
+
+
 
 
 
