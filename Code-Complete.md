@@ -66,4 +66,38 @@ This course is about Principles Knowledge.
 
 # Complexity
 
+## The Primary Technical Imperative: Manage Complexity
+
+* Dijkstra's 1972 Turing Award Lecture, _How Big is your Skull_, observed that it's not possible for programmers to store all the details of a modern program into their heads, they are just too complex.
+* Programs have become even _more complex_ today, so this observation is even more true.
+* The scale of programs changes dramatically as you move from the academic setting to the professional setting. Most programs at school are small and easily fit into your head, while almost none do in the real world.
+* The strategy of keeping an entire program in your brain may work in school, but breaks down with real programs.
+* Real programs will have a certain amount of _essential_ complexity that we will not be able to reduce.
+* Thus, the goal is not to _eliminate_ complexity, but to _minimize the amount you have to deal with at any time_, especially the accidental kind.
+* Accidental complexity is not the essential kind, which is inherent to the problem. Instead, it is not essential to the problem we're solving, and is part of the solution that we are adding above and beyond the essential complexity.
+
+## Managing Complexity
+
+* The number one cause of project failure is not the difficulty of the technical problem. Instead, it's poor requirements: poorly defined; ever-changing; ambiguous; missing. This is not a hard technical reason.
+* The second cause is poor project planning and management. This is also not a hard technical reason.
+* In those cases where a project struggles due to a hard technical reason, it's almost always complexity. The codebase is so complicated and so intertwined, that when someone makes a change in one part of the code, they cannot predict the side effects that will occur in other sections of the code. This is called **infinite defects mode**: making any change causes a number of defects in other parts of the codebase; for any defect we fix, we create at least one additional defect.
+* Such code is called spaghetti code, brittle or fragile: they all mean complexity has gotten out of control, no one understands the codebase and progress will eventually come to a halt.
+* **The single most important thing you do at the software construction level is managing complexity.**
+
+## Using a two-pronged approach
+
+* First prong: manage **essential complexity**, especially through design.
+  * Divide program into manageable size chunks. Each chunk can be understood in its entirety by a programmer.
+  * Divide the chunks so that we can safely _ignore_ other chunks when working on a particular chunk.
+  * When working on a chunk, if we have to understand it and _then_ also be aware of side effects in other chunks, then we're going to lose the battle against complexity.
+  * We typically do a better job of dividing programs into chunks, but not so well isolating them.
+* Second prong: keep **accidental complexity** from needlessly proliferating. This is complexity that we do to ourselves by adding when building our solution.
+  * Many developers are attracted to thorny, complex programs which leads to accidental complexity. We need to stay disciplined and avoid this natural tendency to seek complexity.
+
+
+
+
+
+
+
 
