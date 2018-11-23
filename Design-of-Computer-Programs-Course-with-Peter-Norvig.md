@@ -3289,6 +3289,33 @@ So this is different from our regex functions from earlier. Those are known as *
 
 ![Parser Tree Structure](https://github.com/paulghaddad/dotfiles/blob/master/images/design_of_computer_programs_course/parser_trees.png)
 
+So instead of returning a single remainder, we actually want our `parse` function to return both the **tree** and the **remainder**.
+
+```
+parse(symbol, text, G) => (tree, remainder)
+```
+
+So for example:
+
+```
+parse('Exp', 'a * x', G) =>
+(['Exp', ['Term', ['Factor', ['Var', 'a']],
+  '*',
+ ['Term', ['Factor', ['Var', 'x']]]]], '')
+```
+
+All this is really saying is we have an `a` in the first element, followed by the `*` sign, and ending with an `x` in the third element. Also, there's no remainder as we've parsed the whole string. There's a bunch of intermediate parts, but that's just the way the grammar is defined. 
+
+The other thing we have to consider is the case where the parser fails. We can go with the convention of returning `(None, None)`.
+
+## Building the Parser Function
+
+Now we move to implementing the `parser` function. There's four cases we need to consider:
+
+* Parse a symbol: Such as the `Exp` keyword. To do this, we have to look at the symbol in the grammar, `G`. We'll write a subroutine, `parse_atom` to handle this.
+* Parse a regular expression: Such as `[+-]`. A regular expression is a type of atom, so we'll write a subroutine, `tokenizer`, to handle this (inside `parse_atom`), along with the built-in `re.match` to recognize these regular expressions.
+* Parse a tuple of alternatives: Such as `([...], [...])`. A tuple of alternatives is what you get when you look up the symbol in the grammar. Because this is simple, we can just make it part of `parse_atom`.
+* Parse a list of atoms representing a sequence: Such as `[.., .., ..]`. We'll create a subroutine, `parse_sequence`, to handle this.
 
 
 
