@@ -13,6 +13,7 @@
   * [Building our Compiler](#building-our-compiler)
   * [Recognizer and Generator Tasks](#recognizer-and-generator-tasks)
   * [Languages](#languages)
+  * [Summary](#languages)
 
 ***
 
@@ -3374,6 +3375,9 @@ def parse(start_symbol, text, grammar):
 
 Fail = (None, None)
 ```
+
+## Lesson 3 Summary
+
 
 
 
