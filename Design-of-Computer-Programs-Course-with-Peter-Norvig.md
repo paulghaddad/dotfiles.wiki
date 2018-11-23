@@ -3410,9 +3410,47 @@ We already built a tool to handle this: `@memo`! And it's super easy to implemen
 
 We only have to decorate `parse_atom` with our `@memo` decorator, a tool we already built!
 
+This is another reason why `parse_sequence` and `parse_atom` are internal functions to `parse`. If there we're internal to `parse`, we couldn't memoize anything because `parse` take three arguments, the last of which is a dictionary, which is not hashable and thus wouldn't work with `@memo`. However, `parse_atom` takes two strings, both of which are hashable and can be memoized. We get around this by making the dictionary a variable that `parse_atom` knows about but doesn't take in as an argument.
+
+## Verifying our grammar
+
+Finally, here's a function that verifies our grammar:
+
+```
+def verify(G):
+    """Verify the grammar is correct."""
+    lhstokens = set(G) - set([' '])
+    rhstokens = set(t for alts in G.values() for alt in alts for t in alt)
+    def show(title, tokens): print(title, '=', ' '.join(sorted(tokens)))
+    show('Non-Terms', G)
+    show('Terminals', rhstokens - lhstokens)
+    show('Suspects', [t for t in (rhstokens -lhstokens) if t.isalnum()])
+    show('Orphans', lhstokens - rhstokens)
+```
+
+It shows us:
+* Non-terminals: things on lhs
+* Terminals: on rhs but not on lhs; these should be the regular expressions
+* Suspects: looks like it's the name and _should_ appear on lhs but doesn't. Likely a spelling issue.
+* Orphans: Appear on lhs but not on rhs. They are useless because they are defined but not used anywhere.
+
 ## Lesson 3 Summary
 
 The goal of this lesson was to teach a little about **language theory** but even more than this was to give you a tool, and to show how these tools are built and how to use them.
+
+Other important points of the lesson:
+
+* **Tools:** how to build useful tools; how to recognize what they are and how to apply them to _components_ of a domain.
+  * **Language:** The ability to define the language you want and not have to settle for the language Python gives you.
+    * **Grammars** that describe a language.
+    * **Interpreters** that interpret them.
+    * **Compilers** that interpret but do it faster.
+  * **Functions:** Much more powerful than statements because functions are composable. If you want to reuse a statement, you can only copy and paste.
+    * Composing functions: a function is a single object used in multiple places. When you change it, it's updated every location it's used.
+    * Decorators
+    * Functions as objects
+    * Patterns of using functions
+
 
 
 
