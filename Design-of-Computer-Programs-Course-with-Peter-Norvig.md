@@ -3151,7 +3151,6 @@ We now need something that understands this format. Let's use wishful thinking a
 Here's the function, `grammar`, that will give us this grammar, `G`, and allow us to use it to parse expressions:
 
 ```
-```
 G = grammar(r"""
 Exp     => Term [+-] Exp | Term
 Term    => Factor [*/] Term | Factor
