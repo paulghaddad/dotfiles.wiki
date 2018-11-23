@@ -13,7 +13,7 @@
   * [Building our Compiler](#building-our-compiler)
   * [Recognizer and Generator Tasks](#recognizer-and-generator-tasks)
   * [Languages](#languages)
-  * [Summary](#languages)
+  * [Summary](#lesson-3-summary)
 
 ***
 
@@ -3376,9 +3376,43 @@ def parse(start_symbol, text, grammar):
 Fail = (None, None)
 ```
 
+## Speeding up the parser
+
+One issue is that we're actually doubling the work when evaluating alternatives, such as `Exp => Term [+-] Exp | Term`. If we have a long single expression, we'll first evaluate it against `Term [+-] Exp`. We'll parse `Term` as part of this. But if this alternative eventually fails, we'll move on to the second alternative, `Term`, and have to parse the long expression all over again. We've doubled the amount of work. It's even worse than this as other smaller pieces will be evaluated over and over again. So this is really inefficient.
+
+What we'd like to do is fix our parser so that when we've done the work of evaluating an atom, say `Term`, we don't have to do it a second time.
+
+We already built a tool to handle this: `@memo`! And it's super easy to implement:
+
+```
+    def parse_sequence(sequence, text):
+        result = []
+        for atom in sequence:
+            # Here's the spot of our inefficient code
+            tree, text = parse_atom(atom, text)
+            if text is None: return Fail
+            result.append(tree)
+        return result, text
+
+    # Thus, we just have to decorate this function
+    @memo
+    def parse_atom(atom, text):
+        if atom in grammar: # Non-terminal: tuple of alternatives
+            for alternative in grammar[atom]:
+                tree, rem = parse_sequence(alternative, text)
+                if rem is not None: return [atom]+tree, rem
+            return Fail
+
+        else: # Terminal: match characters against start of text
+            m = re.match(tokenizer % atom, text)
+            return Fail if (not m) else (m.group(1), text[m.end():])
+```
+
+We only have to decorate `parse_atom` with our `@memo` decorator, a tool we already built!
+
 ## Lesson 3 Summary
 
-
+The goal of this lesson was to teach a little about **language theory** but even more than this was to give you a tool, and to show how these tools are built and how to use them.
 
 
 
