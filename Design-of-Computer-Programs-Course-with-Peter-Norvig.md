@@ -3204,7 +3204,65 @@ Exps    => Exp [,] Exps | Exp
 Var     => [a-zA-Z_]\w*
 Num     => [-+]?[0-9]+([.][0-9]*)?
 """)
+
+# Result of G
+G =>
+{'Exp': (['Term', '[+-]', 'Exp'], ['Term']),
+ 'Exps': (['Exp', '[,]', 'Exps'], ['Exp']),
+ 'Factor': (['Funcall'], ['Var'], ['Num'], ['[(]', 'Exp', '[)]']),
+ 'Funcall': (['Var', '[(]', 'Exps', '[)]'],),
+ 'Num': (['[-+]?[0-9]+([.][0-9]*)?'],),
+ 'Term': (['Factor', '[*/]', 'Term'], ['Factor']),
+ 'Var': (['[a-zA-Z_]\\w*'],)}
 ```
+
+One thing to note is while we can easily parse an expression like `m*x+b`, we don't deal with whitespaces properly. So `m * x + b` would not work for us. Our grammar, `G`, above, did not factor in or allow spaces anywhere. Some grammars allow whitespace while others do not. Our function would be more useful if we can specify whether or not we allow whitespace.
+
+```
+def grammar(description, whitespace=r'\s*'):
+    """
+    Convert a description to a grammar. Each line is a rule for a non-terminal
+    symbol; it looks like this:
+        Symbol => A1 A2 ... | B1 B2 ... | C1 C2 ...
+        where the right-hand side is one or more alternatives, separated by the
+        '|' sign. Each alternative is a sequence of atoms, separated by spaces.
+        An atom is either a symbol on some left-hand side, or it is a regular
+        expression that will be passed to re.match to match a token. Notation
+        for *, +, or ? not allowed in a rule alternative (but ok within a
+        token). Use '\' to continue long lines. You must include spaces or tabs
+        around '=>' and '|'. That's within the grammar description itself. The
+        grammar that gets defined allows whitespace between tokens by default,
+        specify '' as the second argument to grammar() to disallow this (or
+        supply any regular expression to describe allowable whitespace between
+        tokens).
+    """
+    G = {' ': whitespace}
+    description = description.replace('\t', ' ') # no tabs
+    for line in split(description, '\n'):
+        lhs, rhs = split(line, ' => ', 1)
+        alternatives = split(rhs, ' | ')
+        G[lhs] = tuple(map(split, alternatives))
+    return G
+
+
+def split(text, sep=None, maxsplit=-1):
+    "Like str.split applied to text, but strips whitespace from each piece."
+    return [t.strip() for t in text.strip().split(sep, maxsplit) if t]
+
+G = grammar(r"""
+Exp     => Term [+-] Exp | Term
+Term    => Factor [*/] Term | Factor
+Factor  => Funcall | Var | Num | [(] Exp [)]
+Funcall => Var [(] Exps [)]
+Exps    => Exp [,] Exps | Exp
+Var     => [a-zA-Z_]\w*
+Num     => [-+]?[0-9]+([.][0-9]*)?
+""")
+```
+
+
+
+
 
 
 
