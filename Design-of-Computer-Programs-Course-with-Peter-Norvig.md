@@ -3260,8 +3260,35 @@ Num     => [-+]?[0-9]+([.][0-9]*)?
 """)
 ```
 
+## Defining the Parser
 
+Here's the function signature we desire for the function handling the parsing of the expressions, using our grammar:
 
+```
+parse(symbol, text, G) => return a single remainder
+```
+
+We want it to return a single remainder, not a set like we did for the regular expression matcher. The author of the grammar, `G`, should make it non-ambiguous so there's a single result returned from evaluating each symbol.
+For example, say our `exp` is as follows:
+
+```
+Exp => Term [+-] Exp | Term
+```
+
+For our symbol `Exp`, we'll evaluate `Term [+-] Exp | Term` as alternatives in left to right order. If we can parse the first alternative `Term [+-] Exp`, then we'll commit to that and not explore the other alternative, `Term`. This will be the single remainder that we'll return. 
+
+Consider the following example. If we wanted to parse the expression, `a + 3`, we could write our grammar one of two ways:
+
+```
+Term [+-] Exp | Term
+Term | Term [+-] Exp
+```
+
+However, only the first one will allow us to parse this correctly since we're committing to a single result. The second version would only return `a`, and then we'd stop. We wouldn't even consider parsing the term + the expression. So it's up to the author of the grammar to write rules in the correct order so the longest terms are returned first. 
+
+So this is different from our regex functions from earlier. Those are known as **recognizers**; they told us yes or no whether a string was part of a language. Our **parser** is different. In addition to telling you if a string is part of the language, it also gives us an internal tree structure of the expression.  
+
+![Parser Tree Structure](https://github.com/paulghaddad/dotfiles/blob/master/images/design_of_computer_programs_course/parser_trees.png)
 
 
 
