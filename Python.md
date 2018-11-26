@@ -288,6 +288,23 @@ data.decode('utf-8')
 
 Remember that the byte type is important because Files, Network Resources and HTTP Responses are in the byte format, not unicode strings.
 
+### Formatting Strings
+
+There are three ways to format strings:
+* `format` method
+* `%` operator
+* String interpolation with `f` strings
+
+```
+# format method with positional arguments
+"The {0} is {1}".format("sky", "blue)
+
+# format method with named parameters
+"My name is {name} and my city is {city}".format(name="Paul", city="Boston")
+``` 
+
+To gain more precision over the formatting, you can use [string format specifiers](https://docs.python.org/3/library/string.html#format-specification-mini-language).
+
 ## Loops
 
 ### For Loops
