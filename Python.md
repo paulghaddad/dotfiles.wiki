@@ -266,7 +266,7 @@ str(16.0) => '16.0'
 
 ### Bytes
 
-Similar to strings, except they are not immutable sequences of unicode codepoints, they are sequences of immutable bytes.
+Similar to strings, except they are not immutable sequences of unicode characters as strings are. Instead, they are sequences of integers with values from 0 to 256.
 
 ```
 # Byte literals:
@@ -292,7 +292,7 @@ Remember that the byte type is important because Files, Network Resources and HT
 
 There are three ways to format strings:
 * `format` method
-* `%` operator
+* `%` operator - will be deprecated in future
 * String interpolation with `f` strings
 
 ```
@@ -301,6 +301,13 @@ There are three ways to format strings:
 
 # format method with named parameters
 "My name is {name} and my city is {city}".format(name="Paul", city="Boston")
+
+# Formatting strings with %
+"My name is %s" % ("Paul")
+
+# f-strings
+name = "Paul"
+f"My name is {name}"
 ``` 
 
 To gain more precision over the formatting, you can use [string format specifiers](https://docs.python.org/3/library/string.html#format-specification-mini-language).
