@@ -2,8 +2,9 @@
 * [Complexity](#complexity)
 * [Design Tools for Managing Complexity](#design-tools-for-managing-complexity)
   * [The Importance of Design](#the-importance-of-design)
-  * [Hierarchies]()
+  * [Hierarchies](#hierarchies)
 
+***
 
 # Getting Started
 
@@ -169,7 +170,18 @@ Design benefits from an iterative process where you go through multiple approach
 
 ## Hierarchies
 
+* A hierarchy is a tiered information structure with the most general, abstract representation of the information at the top of the hierarchy and we work our way down to more detailed, specified representations at lower levels.
+* Hierarchies are an effective way to model or organize complex information. 
+* Us humans are naturally inclined to use hierarchies. When asked to draw a house, we'll start with the most abstract, general representation and progressively add details.
 
+There are several different hierarchies we can use:
+
+* Module hierarchy: Structured programming through the use of function/method/routine calls (routines -> subroutines). We start with the most general purpose routines at the top of our hierarchy, and we work our way down to more specific, specialized routines at the lower levels of the hierarchy.
+* Class hierarchy: We start with the most general, abstract representations at the top of the hierarchy, and work our way down to more detailed, specific classes at the lower levels of the hierarchy.
+
+A hierarchy is doing its job when we can focus on a particular level of the hierarchy, while ignoring the details of lower levels. The complexity is still there, but the hierarchy allows us to ignore it at that moment in time. It works in the other direction as well. An effective hierarchy will allow us to work on a lower-level layer while ignoring all layers above it. 
+
+You should constantly ask yourself whether a hierarchy is doing it job of managing complexity. When you are working on any layer, you should be able to totally focus on it without having details of other layers creep into your mind. 
 
 
 
