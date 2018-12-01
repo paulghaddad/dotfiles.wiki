@@ -1,5 +1,6 @@
 * [Getting Started](#getting-started)
 * [Complexity](#complexity)
+* [Design Tools for Managing Complexity]()
 
 
 # Getting Started
@@ -129,6 +130,8 @@ This course is about Principles Knowledge.
 * The main objective is **simple and easy to understand**.
 * One objection is that the problem itself is so complex that the solution can't be simple. This is nonsense. The last thing we want to do is introduce yet _more_ complexity in our solution, particularly that of the accidental kind. It's even more important in an environment of great essential complexity to strive for simplicity and minimize extra accidental complexity.
 * Furthermore, there are examples of extremely difficult technical projects with a lot of code that have applied this rule, such as the space shuttle with more than 25 million lines of code.
+
+# Design Tools for Managing Complexity
 
 
 
