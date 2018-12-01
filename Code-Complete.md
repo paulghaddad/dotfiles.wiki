@@ -1,7 +1,7 @@
 * [Getting Started](#getting-started)
 * [Complexity](#complexity)
 * [Design Tools for Managing Complexity](#design-tools-for-managing-complexity)
-  * [The Importance of Design]()
+  * [The Importance of Design](#the-importance-of-design)
   * [Hierarchies]()
 
 
