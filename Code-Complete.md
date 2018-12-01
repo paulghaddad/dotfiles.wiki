@@ -1,6 +1,8 @@
 * [Getting Started](#getting-started)
 * [Complexity](#complexity)
 * [Design Tools for Managing Complexity](#design-tools-for-managing-complexity)
+  * [The Importance of Design]()
+  * [Hierarchies]()
 
 
 # Getting Started
@@ -165,7 +167,7 @@ There is a huge distinction between programming _in_ a language versus programmi
 
 Design benefits from an iterative process where you go through multiple approaches.
 
-
+## Hierarchies
 
 
 
