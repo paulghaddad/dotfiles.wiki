@@ -1,6 +1,6 @@
 * [Getting Started](#getting-started)
 * [Complexity](#complexity)
-* [Design Tools for Managing Complexity]()
+* [Design Tools for Managing Complexity](#design-tools-for-managing-complexity)
 
 
 # Getting Started
@@ -133,6 +133,37 @@ This course is about Principles Knowledge.
 
 # Design Tools for Managing Complexity
 
+## The Importance of Design
+
+Design is the primary tool to combat essential complexity, and is comprised of:
+
+* Hierarchies
+* Information hiding
+* Modularization
+* Encapsulation
+* Abstraction
+* Cohesion
+* Separation of concerns
+
+Since design is non-deterministic for a particular problem, different designers will come up with wildly different designs. Research has shown that the amount of code to implement these different design can vary by a factor of 10! And the average programmer considers 1 design before coding. This is a scary combination because the first solution a person comes up with is not likely to be anywhere near the best design.
+
+There is value is trying out multiple design approaches until you find one that is reasonably good. The key takeaway is to explore alternatives.
+
+**Great designers try out and discard more design alternatives than average designers.**
+
+Exploring different design approaches is even more important when you're facing a tight schedule. Ultimately implementing a design approach requiring 1x or 2x code volume vs. 10x will take _far_ less time in the long run. You can't afford to not take the time to consider different approaches.
+
+### Importance of Heuristics
+
+To come up with a good idea, it's helpful to come up with a lot of ideas. Furthermore, it's better to come up with multiple designs and _informally_ evaluate them instead of _rigorously_ evaluating a single design (which frequently occurs!).
+
+## What is Design?
+
+> Object-oriented design has been tied to a variety of complex languages. Instead of teaching people that OO is a type of design, and giving them design principles, people have taught that OO is the use of a particular tool. We can write good or bad programs with any tool. Unless we teach people how to design, the languages matter very little. The result is that people do bad designs with these languages and get very little value from them.
+
+There is a huge distinction between programming _in_ a language versus programming _into_ a language. When a programmer is programming in a language, they are allowing the language to dictate what they do (usually whatever is obvious in that language or the path of least resistance). In contrast, when programming into a language, the person first designs in a language-independent way (how do I want to accomplish what I need to accomplish?), and then looks at the language mechanisms available, and finds a way to sensibly implement their design. You are not allowing the language to dictate your design, it is just a tool to implement your design.
+
+Design benefits from an iterative process where you go through multiple approaches.
 
 
 
