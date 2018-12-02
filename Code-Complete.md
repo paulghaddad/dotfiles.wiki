@@ -3,7 +3,7 @@
 * [Design Tools for Managing Complexity](#design-tools-for-managing-complexity)
   * [The Importance of Design](#the-importance-of-design)
   * [Hierarchies](#hierarchies)
-  * [Information Hiding]()
+  * [Information Hiding](#information-hiding)
 
 ***
 
@@ -185,6 +185,72 @@ A hierarchy is doing its job when we can focus on a particular level of the hier
 You should constantly ask yourself whether a hierarchy is doing it job of managing complexity. When you are working on any layer, you should be able to totally focus on it without having details of other layers creep into your mind. 
 
 ## Information Hiding
+
+The premise behind Information Hiding is not that we're _eliminating_ complexity, it's that we're _hiding_ it so we're not dealing with it all at once. 
+
+When implementing Information Hiding, we use a specific procedure:
+
+1. List design decisions that are likely to change. 
+2. Design modules (class; module; function; etc) to hide those design decisions.
+3. Design the interface to the module to be insensitive to changes inside the module. 
+
+This isolates likely changes so they don't propagate outside the interface. **The goal is to hide complexity by only concerning ourselves with the interface, and not what lies behind the interface.** We are **localizing** changes, and even if there's a lot of changes that occur, they are much easier to implement because they don't affect the entire program. What makes a change expensive is when they affect the entire program, particularly ripple effects. By building stable interfaces, we are essentially building firebreaks where any potential ripple effects will stop.
+
+Information Hiding is one of the few techniques that has indisputably proven its value in practice, _especially_ in evolutionary environments like agile, where the code is _expected_ to change. In these environments, we must proactively use Information Hiding to insert these firebreaks in our code.
+
+Information Hiding is such a seminal idea, that the creators of structured programming and object-oriented programming pointed to Information Hiding as the basis of their ideas. They were created for the purpose of implementing this idea in practice.
+
+### Information Hiding Example
+
+In this example, we'll derive schemes for allocating unique object ids.
+
+Scheme 1: Emphasis on convenience instead of information hiding (global variable):
+
+```
+int newId = ++g_MaxID;
+```
+
+There are several issues and limitations with this scheme:
+
+* What if you want to reserve ranges of IDs for special purposes?
+* What if you want to add an assertion that fires when you allocate more IDs than the maximum number you've anticipated?
+* What if you want to log each ID as it's allocated to aid debugging?
+* What if someone wants to change the class type to a string?
+* What if someone wants to know which of two objects was created earlier (semantic coupling)? Someone trying to determine this will probably make the assumption that the object with the lower ID was created first and make use of this information. They are not making use of the intended allocation scheme (simply of unique IDs) and also using an unintended semantics that IDs are allocated semantically and make use of this while new functionality that _depends_ on this. If future work on the IDs invalidates this unintended assumption, then the code will break and be extremely hard to fix. Also note that the code doesn't break where the change is made (allocation of IDs) and instead breaks in a distant part of the codebase. 
+
+Accesses to this global variable throughout our program will make these requirements difficult to implement.
+
+Scheme 2:
+
+* The design decision about how new IDs are allocated should be _hidden_:
+
+```
+newId = NewUniqueId();
+
+....
+// create a new function that hides this
+// also, the global variable can only be accessed through the function
+// and not throughout the program
+TYPE_ID NewUniqueId() {
+  return ++g_MaxId;
+}
+```
+
+Since the IDs are allocated in one place, any of the limitations of the first scheme (logging; fire an assertion) are easily handled because allocation happens in _one_ place.
+
+* The data type should also be hidden.
+
+Otherwise, programmers will rely on the data type in making use of the ID, such as using comparison operators to compare two IDs that are integers. Using `TYPE_ID` hides this behind a custom type. Now, we're not encouraging programmers to use operations on the ID.
+
+Also note that we are still using ONE line of code while hiding the implementation, having a simple implementation and allowing for ease of change and managing complexity!
+
+
+
+
+
+
+
+
 
 
 
