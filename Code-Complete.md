@@ -272,5 +272,54 @@ Also note that we are still using ONE line of code while hiding the implementati
 * Encapsulation is actually a more powerful concept than abstraction. Whereas abstraction says you are allowed to ignore details, encapsulation _prevents_ you from even looking at the details, even if you think you have a good reason to.
 * We can't properly implement encapsulation in modern programming languages unfortunately because we can't actually prevent you from looking at the details.
 
+### Encapsulation Example
+
+You want to use `FunctionA` in the following class:
+
+```
+class Foo {
+ // call initialize() before calling other functions
+ int initialize()
+ int FunctionA()
+ int FunctionB()
+ int FunctionC()
+}
+```
+
+If you're unsure of how to use `FunctionA` from the documentation, your next likely step is to look at its details:
+
+```
+int FunctionA() {
+  // check whether Initialize() has been called
+  if (not AlreadyInitialized()) {
+    Initialize()
+  }
+
+  // perform rest of FunctionA
+}
+```
+
+Doing this has violated Encapsulation! Modern programming languages don't have support for properly implementing encapsulation (and preventing the behavior above). We should not be able to do this.
+
+Despite the fact that the documentation in class `Foo` says we must call `Initialize` before calling `FunctionA`, our detailed reading of `FunctionA` supports the opposite. Thus, we start writing client code that doesn't call `Initialize` before `FunctionA` before we read that `FunctionA` does that for me.
+
+```
+// client code
+Initialize()
+FunctionA()
+
+vs.
+
+// client code
+FunctionA()
+```
+
+This is called **programming through the interface**. Instead we want to **program to the interface**.
+
+
+
+
+
+
 
 
