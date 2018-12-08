@@ -252,6 +252,10 @@ Also note that we are still using ONE line of code while hiding the implementati
 
 ## Modularization
 
+* This idea is related to and based on information hiding.
+* We should design our system as a set of black boxes. Modules should be well-defined, black boxes that can be easily replaced (plug and play units).
+* If one component has been swapped out, other components of the system should be unaffected.
+* The benefit of this principle is that you can consider _one_ component at a time, in isolation. This reduces the complexity you have to deal with.
 
 
 
