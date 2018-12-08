@@ -5,6 +5,8 @@
   * [Hierarchies](#hierarchies)
   * [Information Hiding](#information-hiding)
   * [Modularization](#modularization)
+  * [Abstraction](#abstraction)
+  * [Encapsulation](#encapsulation)
 
 ***
 
@@ -145,8 +147,8 @@ Design is the primary tool to combat essential complexity, and is comprised of:
 * Hierarchies
 * Information hiding
 * Modularization
-* Encapsulation
 * Abstraction
+* Encapsulation
 * Cohesion
 * Separation of concerns
 
@@ -257,11 +259,18 @@ Also note that we are still using ONE line of code while hiding the implementati
 * If one component has been swapped out, other components of the system should be unaffected.
 * The benefit of this principle is that you can consider _one_ component at a time, in isolation. This reduces the complexity you have to deal with.
 
+## Abstraction
 
+* First, understand that abstraction _is not the same_ as encapsulation!
+* Abstraction allows you to look at a complex information structure in a simpler way, which is a powerful tool for managing complexity by ignoring details.
+* Abstraction is present everywhere in real life. A house is an abstraction of many details and subcomponents. If we saw a house as a collection of nails, wood, etc, we'd be overwhelmed.
+* The goal is the same in software: we should be able to create higher-level assemblages so we can ignore details when working with them. Programs should be written at the door and doorknob level, not the wood fiber and screw level.
+* As yourself: "What is the real-world entity that's being represented here?". Try to push the concepts you're working with as close to their real-world counterparts as you can.
 
+## Encapsulation
 
-
-
+* Encapsulation is actually a more powerful concept than abstraction. Whereas abstraction says you are allowed to ignore details, encapsulation _prevents_ you from even looking at the details, even if you think you have a good reason to.
+* We can't properly implement encapsulation in modern programming languages unfortunately because we can't actually prevent you from looking at the details.
 
 
 
