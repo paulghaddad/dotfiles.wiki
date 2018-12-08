@@ -4,6 +4,7 @@
   * [The Importance of Design](#the-importance-of-design)
   * [Hierarchies](#hierarchies)
   * [Information Hiding](#information-hiding)
+  * [Modularization](#modularization)
 
 ***
 
@@ -249,6 +250,7 @@ Also note that we are still using ONE line of code while hiding the implementati
 * Code is read _many_ more times than it is written, from fixing defects, reading it for context on other work that their doing to modifying it.
 * Consider whether write-time convenience is a false economy. Anytime we're justifying a practice where we're trading off read-time convenience for write-time convenience, it's almost always a bad idea. We need to favor read-time convenience.
 
+## Modularization
 
 
 
