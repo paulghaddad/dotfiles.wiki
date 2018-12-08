@@ -318,6 +318,35 @@ This is called **programming through the interface**. Instead we want to **progr
 
 ![Programming through vs. to the interface](https://github.com/paulghaddad/dotfiles/blob/master/images/code_complete/encapsulation.png)
 
+This is very problematic. If you write code by ignoring the published interface (which should be more stable) and instead based on the details behind the interface, on the underlying implementation, then I'm writing code that is targeting to an implementation that is by definition able to change. The entire purpose of the interface is to allow us to change the underlying implementation without the interface changing.
+
+Because the underlying code will likely change, this will break our client code's use of the interface. This pattern is quite common. Normally an interface we call doesn't explicitly comment on not doing something, but the underlying pattern remains the same: code that is written based on detailed knowledge of the underlying implementation is being written to a target that by definition is supposed to evolve and change. Thus, the writer of the client code is expected their code to eventually break.
+
+### Without encapsulation, abstraction breaks down
+
+* If we can't fully hide the implementation details through encapsulation, then people will make use of those details and as a result violate the assumptions of the interface. This means the real "interface" is no longer the documented interface.
+* Instead, the de facto current (temporary) implementation is the interface.
+* This is a recipe for future problems in the code.
+* This introduces subtle **semantic coupling** between the client code and the implementation, which increases complexity.
+* In our example above, someone in the future removes the `Initialize` functionality from `FunctionA` because it's clearly documented in the interface and thus _shouldn't_ introduce problems. But we've seen by programming through an interface, client code dependent on this implementation will break.
+* Rule: It isn't abstract if you have to look at the underlying implementation to understand what's going on.
+* This is actually business as usual in most projects. If the interface doesn't tell us how to use a class, a natural response is to read the implementation to learn how the class works.
+* Instead, we need to do a much better job of focusing on creating interfaces other programmers can actually use without looking at their implementation. This will make our abstractions stronger and reduce semantic coupling.
+
+### Focus more on interfaces
+
+* While implementation clearly affects code quality, it is interfaces that affect the longevity, extendability, scalability, of a system.
+* It is much better to have excellent interfaces, even more so than great implementation. Most programmers focus more on implementation code, and it would be much better for them to focus on great interfaces followed by great implementation behind those interfaces.
+
+
+
+
+
+
+
+
+
+
 
 
 
