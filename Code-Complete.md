@@ -244,7 +244,9 @@ Otherwise, programmers will rely on the data type in making use of the ID, such 
 
 Also note that we are still using ONE line of code while hiding the implementation, having a simple implementation and allowing for ease of change and managing complexity!
 
+### Favor read-time convenience over write-time convenience
 
+* Code is read _many_ more times than it is written, from fixing defects, reading it for context on other work that their doing to modifying it.
 
 
 
