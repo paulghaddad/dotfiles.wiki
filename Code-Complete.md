@@ -316,7 +316,7 @@ FunctionA()
 
 This is called **programming through the interface**. Instead we want to **program to the interface**.
 
-
+![Programming through vs. to the interface](https://github.com/paulghaddad/dotfiles/blob/master/images/code_complete/encapsulation.png)
 
 
 
