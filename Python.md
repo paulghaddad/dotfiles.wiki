@@ -1178,6 +1178,32 @@ flight = Flight("BA796", aircraft)
 flight.aircraft_model => "Boeing 777"
 ```
 
+### Class Variables
+
+A class variable is associated with a class. To create one, you place it in the class body and refer to it by `ClassName.variable_name`.
+
+```
+class Circle:
+    pi = 3.14159
+    def __init__(self, radius):
+        self.radius = radius
+    def area(self):
+        return self.radius * self.radius * Circle.pi
+```
+
+Better yet, you can make use of the special `__class__` attribute:
+
+```
+class Circle:
+    pi = 3.14159
+    def __init__(self, radius):
+        self.radius = radius
+    def area(self):
+        return self.radius * self.radius * self.__class__.pi
+```
+
+However, note an oddity with class variables. If an instance variable is called, but doesn't exist, Python will attempt to find class variables with the same name. Some people make use of this to avoid using default values. Python will then create an _instance variable_ for the object, which will differ between objects.
+
 ### Static Methods and Class Methods
 
 These methods are invoked on the class itself. The primary difference is class methods implicitly pass along the class they belong to, so you don't have to hardcode it. This is nice so subclasses can refer to themselves and not their parents.
