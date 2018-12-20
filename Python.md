@@ -1178,6 +1178,77 @@ flight = Flight("BA796", aircraft)
 flight.aircraft_model => "Boeing 777"
 ```
 
+### Static Methods and Class Methods
+
+These methods are invoked on the class itself. The primary difference is class methods implicitly pass along the class they belong to, so you don't have to hardcode it. This is nice so subclasses can refer to themselves and not their parents.
+
+**Example of a static method**
+
+```
+"""circle module: contains the Circle class."""
+class Circle:
+    """Circle class"""
+    all_circles = []
+    pi = 3.14159
+    def __init__(self, r=1):
+        """Create a Circle with the given radius"""
+        self.radius = r
+        self.__class__.all_circles.append(self)
+    def area(self):
+        """determine the area of the Circle"""
+        return self.__class__.pi * self.radius * self.radius
+
+    @staticmethod
+    def total_area():
+        """Static method to total the areas of all Circles """
+        total = 0
+        for c in Circle.all_circles:
+            total = total + c.area()
+        return total
+
+
+>>> import circle
+>>> c1 = circle.Circle(1)
+>>> c2 = circle.Circle(2)
+>>> circle.Circle.total_area()
+15.70795
+>>> c2.radius = 3
+>>> circle.Circle.total_area()
+31.415899999999997
+```
+
+**Example of a class method**
+
+```
+"""circle_cm module: contains the Circle class."""
+class Circle:
+    """Circle class"""
+    all_circles = []
+    pi = 3.14159
+    def __init__(self, r=1):
+        """Create a Circle with the given radius"""
+        self.radius = r
+        self.__class__.all_circles.append(self)
+    def area(self):
+        """determine the area of the Circle"""
+        return self.__class__.pi * self.radius * self.radius
+
+    @classmethod
+    def total_area(cls):
+        total = 0
+        for c in cls.all_circles:
+            total = total + c.area()
+        return total
+>>> import circle_cm
+>>> c1 = circle_cm.Circle(1)
+>>> c2 = circle_cm.Circle(2)
+>>> circle_cm.Circle.total_area()
+15.70795
+>>> c2.radius = 3
+>>> circle_cm.Circle.total_area()
+31.415899999999997
+```
+
 ### Inheritance
 
 ```
