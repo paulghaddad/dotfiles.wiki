@@ -5,6 +5,10 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 * [Clean Code](https://github.com/paulghaddad/dotfiles/wiki/Clean-Code)
 * [Design of Computer Programs Course with Peter Norvig](https://github.com/paulghaddad/dotfiles/wiki/Design-of-Computer-Programs-Course-with-Peter-Norvig)
 
+## Bradfield CS
+
+* [Programming](https://github.com/paulghaddad/dotfiles/wiki/Programming)
+
 ## Languages
 
 * [JavaScript](https://github.com/paulghaddad/dotfiles/wiki/JavaScript)
