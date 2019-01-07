@@ -1,6 +1,13 @@
+* [Overview](#overview)
 * [Functions](#functions)
 
 ***
+
+# Overview
+
+This course is about mastering complexity:
+* Mastering Abstraction is our biggest tool: it's when you take a complex system and think of it as one whole thing, give it a name, and don't worry about the underlying details.
+* Programming Paradigms: Broad ideas about how to organize whole programs in order to take advantage of our abstractions.
 
 # Functions
 
