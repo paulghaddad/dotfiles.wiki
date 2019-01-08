@@ -74,6 +74,15 @@ Function notation has three principal advantages over the mathematical conventio
 ```
 3. mathematical notation has a great variety of forms. But all of this complexity can be unified via the notation of call expressions. While Python supports common mathematical operators using infix notation (like + and -), any operator can be expressed as a function with a name.
 
+### Evaluation procedure for call expressions
+
+To evaluate a call expression, Python will do the following:
+
+1. Evaluate the operator and operand subexpressions, then
+2. Apply the function that is the value of the operator subexpression to the arguments that are the values of the operand subexpressions.
+
+Even this simple procedure illustrates some important points about processes in general. The first step dictates that in order to accomplish the evaluation process for a call expression we must first evaluate other expressions. Thus, the evaluation procedure is **recursive** in nature; that is, it includes, as one of its steps, the need to invoke the rule itself.
+
 ## Names and the Environment
 
 A critical aspect of a programming language is the means it provides for using names to refer to computational objects. If a value has been given a name, we say that the name binds to the value.
