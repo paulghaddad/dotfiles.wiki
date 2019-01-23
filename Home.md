@@ -24,6 +24,7 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 
 * [Shell Operators](https://github.com/paulghaddad/dotfiles/wiki/Shell-Operators)
 * [screen](https://github.com/paulghaddad/dotfiles/wiki/screen)
+* [Command Line Tools]()
 
 ## Linux
 
