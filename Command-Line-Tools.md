@@ -32,7 +32,9 @@ Connects the standard output of one program to the standard input of another:
 tr-d’.,;:"\!\[]()’|tr’ ’’’|tr’’’\n’\
 | tr ’[A-Z]’ ’[a-z]’ | sort | uniq | join -v1 - words
 
-Note: The minus sign (-) as the second argument to join tells it to take its first database input from its standard input rather than from a named file. 
+Note: The minus sign (-) as the second argument to join tells
+it to take its first database input from its standard input rather
+than from a named file. 
 ```
 
 # Redirection
