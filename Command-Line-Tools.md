@@ -1,7 +1,7 @@
 * [chmod](#chmod)
 * [join](#join)
 * [Pipes](#pipes)
-* [Redirection]*#redirection)
+* [Redirection](#redirection)
 * [sort](#sort)
 * [tr](#tr)
 * [uniq](#uniq)
