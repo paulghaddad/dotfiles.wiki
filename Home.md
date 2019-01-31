@@ -20,15 +20,11 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 * [Events and the Event Loop](https://github.com/paulghaddad/dotfiles/wiki/Events-and-the-Event-Loop)
 * [HTTP](https://github.com/paulghaddad/dotfiles/wiki/HTTP)
 
-## Unix Command Line
+## Linux and the Command Line
 
-* [Shell Operators](https://github.com/paulghaddad/dotfiles/wiki/Shell-Operators)
+* [Linux](https://github.com/paulghaddad/dotfiles/wiki/linux)
 * [screen](https://github.com/paulghaddad/dotfiles/wiki/screen)
 * [Command Line Tools](https://github.com/paulghaddad/dotfiles/wiki/Command-Line-Tools)
-
-## Linux
-
-* [Ubuntu](https://github.com/paulghaddad/dotfiles/wiki/ubuntu)
 * [Nginx](https://github.com/paulghaddad/dotfiles/wiki/nginx)
 
 ## Networking
