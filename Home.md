@@ -23,7 +23,6 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 ## Linux and the Command Line
 
 * [Linux](https://github.com/paulghaddad/dotfiles/wiki/linux)
-* [screen](https://github.com/paulghaddad/dotfiles/wiki/screen)
 * [Command Line Tools](https://github.com/paulghaddad/dotfiles/wiki/Command-Line-Tools)
 * [Nginx](https://github.com/paulghaddad/dotfiles/wiki/nginx)
 
