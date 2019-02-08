@@ -41,3 +41,16 @@ List all containers: docker container ls --all
 List all container in quiet mode: docker container ls -aq
 Stop a running container: docker container stop container_id
 ```
+
+## Docker Engine
+
+This is the lightweight containerization technology that has three components:
+
+* Server: The server is a long-running daemon called dockerd. Its job is to create and manage Docker objects such as – but not limited to –containers, images, networks, swarms, and volumes. The server listens to requests that are sent to the Docker socket. This can be mapped to another port or another Unix socket.
+* Client: The client is a command-line interface called docker, which sends commands to the server via the API.
+* API: The glue behind the client and server; it exposes the functionality of the server. Issuing a simple client command such as `docker run` will cause the API in turn create, start and then attach the container. 
+
+The Docker Engine has many capabilities:
+
+* Container: A container houses all the required libraries and dependencies for it to run in isolation. In doing so, the container isolates its contents from its surroundings, which allows us to manage the container on multiple platforms. A container shares the host operating system's kernel, allowing it to start instantly and use less RAM.
+
