@@ -53,4 +53,12 @@ This is the lightweight containerization technology that has three components:
 The Docker Engine has many capabilities:
 
 * Container: A container houses all the required libraries and dependencies for it to run in isolation. In doing so, the container isolates its contents from its surroundings, which allows us to manage the container on multiple platforms. A container shares the host operating system's kernel, allowing it to start instantly and use less RAM.
-
+* Hub: cloud-based registry service that offers public and private code repositories, workflows, pipelines, and collaboration tools. You can get images from it as well as store your own.
+* Compose: Configuration management to configure multiple services making up your application.
+* Image: a set of layers that create instances of containers. These are immutable and isolated.
+* Log: standard output and standard error streams for a container can be accessed.
+* Networking: By default, Docker will create a network between running containers. This network is configured to behave like a bridge between the host and the containers. New containers are automatically connected to this default bridge when they are ran. The default bridge supports port mapping to allow communication between Docker containers.
+* Volume: A data volume is a means of sharing and storing persistent storage.
+* Swarm: A cluster of Docker Engines that are configured on remote Docker machines. This allows us to manage multiple Docker Engines and therefore control multiple services that have been deployed. Features include Replication, load balancing, rolling image, and configuration updates, multi-host networking, and cluster management.
+* Registry: application for storing and distributing Docker images. 
+* Machine: a virtual host that is set up to run the Docker Engine. If you think of it like a virtual machine in which you have an isolated machine which has its own Docker Engine, and therefore its own set of Docker containers. 
