@@ -23,6 +23,7 @@ In a virtual environment, the host machine has its own hardware and OS, and on t
 ```
 # List Docker CLI commands
 docker
+Inspect Docker objects, such as images and container: docker inspect NAME|ID
 docker container --help
 
 # Display Docker version and info
@@ -33,6 +34,9 @@ docker info
 # Docker images
 List Docker images: docker images
 Remove Docker image: docker rmi image_name
+Pull an image: docker pull image_name
+Pull a specific images: docker pull image_name:tag
+Image history: docker history image_name
 
 # Docker containers
 Run a container in the background: docker run -d -p 8081:80 nginx
@@ -40,6 +44,9 @@ List all running containers: docker container ls
 List all containers: docker container ls --all
 List all container in quiet mode: docker container ls -aq
 Stop a running container: docker container stop container_id
+
+# Docker registries
+Log into the registry: docker login -u username -p password server_address
 ```
 
 ## Docker Engine
@@ -62,3 +69,20 @@ The Docker Engine has many capabilities:
 * Swarm: A cluster of Docker Engines that are configured on remote Docker machines. This allows us to manage multiple Docker Engines and therefore control multiple services that have been deployed. Features include Replication, load balancing, rolling image, and configuration updates, multi-host networking, and cluster management.
 * Registry: application for storing and distributing Docker images. 
 * Machine: a virtual host that is set up to run the Docker Engine. If you think of it like a virtual machine in which you have an isolated machine which has its own Docker Engine, and therefore its own set of Docker containers. 
+
+## Images
+
+* Every Docker container is built from a Docker image.
+* A Docker image is made from one or more layers. Each layer creates a container that includes everything built from that layer. Once the layer is created, the next layer is built. Each layer results in a container, which is the difference between the previous layer and the layer being built. This process continues until all the layers have been created. The end result is the complete image, and the final container is what is used when required.
+* The containerization technology is what builds up the layers.
+* In addition, an image can extend other images, including the configuration and contents of its parent image.
+* Images have tags associated with them, which function like source control tags.
+* `docker pull` first checks for the image locally, and then searches the registry you're currently logged into.
+* An image consists of one or more layers, similar to an onion. Each layer has a unique SHA, which are used to determine which layers already exist on a system. Each layer except the very last one is read-only. And, as they build up, each layer is the difference of the one before it. This keeps the layers nice and light and simple, and reduces unnecessary layer downloads.
+* The contents of an image are defined in a `Dockerfile`. It consists of instructions on how to build each layer, and thus, the entire image.
+
+## Registries
+
+* Images are stored and distributed in public or private registries.
+* A private registry can use client- and server-based certificates to ensure who can access your images.
+* When you download the `latest` tag, you're not actually getting the latest version of that image. It's really the "default" tag. This doesn't mean it's the latest version of the image.
