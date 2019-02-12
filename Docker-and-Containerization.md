@@ -34,6 +34,7 @@ docker info
 # Docker images
 List Docker images: docker images
 Remove Docker image: docker rmi image_name
+Prune Docker images: docker image prune -a
 Pull an image: docker pull image_name
 Pull a specific images: docker pull image_name:tag
 Image history: docker history image_name
@@ -80,6 +81,7 @@ The Docker Engine has many capabilities:
 * `docker pull` first checks for the image locally, and then searches the registry you're currently logged into.
 * An image consists of one or more layers, similar to an onion. Each layer has a unique SHA, which are used to determine which layers already exist on a system. Each layer except the very last one is read-only. And, as they build up, each layer is the difference of the one before it. This keeps the layers nice and light and simple, and reduces unnecessary layer downloads.
 * The contents of an image are defined in a `Dockerfile`. It consists of instructions on how to build each layer, and thus, the entire image.
+* Consider removing "dangling" images, an intermediate image which is no longer used or referenced by another image, with `prune` command.
 
 ## Registries
 
