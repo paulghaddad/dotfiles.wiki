@@ -2,6 +2,16 @@
 
 In a virtual environment, the host machine has its own hardware and OS, and on top of this sits a Hypervisor. The Hypervisor allows us to create virtual machines with virtual hardware and software. A virtual machine will run its own guest OS separate from the host OS. A virtual machine is a software-based environment that simulates a hardware-based environment.
 
+There are two approaches to virtualization:
+
+* Hypervisors: Controls host system hardware in some way, providing each guest OS the resources it needs. Guest machines are run as system processes, but with virtualized access to hardware resources.
+
+![Hypervisors](https://github.com/paulghaddad/dotfiles/blob/master/images/linux/hypervisor.png)
+
+* Containers: Share the underlying kernel of their host OS. 
+
+![LXC](https://github.com/paulghaddad/dotfiles/blob/master/images/linux/lxc.png)
+
 # Docker
 
 * In a Docker environment, the Docker Engine creates and manages containers via a set of daemons connected to the host machine's kernal.
