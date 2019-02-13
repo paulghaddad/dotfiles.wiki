@@ -1,5 +1,6 @@
 * [Basics](#basics)
 * [Basic Commands](#basic-commands)
+* [Package Managers](#package-managers)
 
 ***
 
@@ -25,8 +26,42 @@
   * `-R`: recursively list all files of the directory and its subdirectories.
 * `stat`: provides a lot more information about a file than `ls`, including its inode information.
 * Globbing:
-  * `*`: matches everything to no limit
+  * `*`: matches everything to no limit.
   * `?`: matches any single character, such as `file*` -> `file1`, `file2`.
 * `man`: useful tricks
-  * Use `/` to search and then `n` to cycle through the results
+  * Use `/` to search and then `n` to cycle through the results.
 * `journalctl`: access all system logs (by likely using `grep`.
+* `arch`: Determine the architecture of your system, ie 32 or 64 bit system.
+
+# Package Managers
+
+`apt` commands:
+* `apt install`
+* `apt update`
+* `apt search`: search available packages
+* `apt show`: show package information
+
+* Maintains a local index to track repositories and their contents
+* Tracks the status of all the software that’s installed on your local machine
+* Ensures that all available updates are applied to installed software
+* Ensures that software dependencies (other software packages or configuration parameters required by the package you’re installing) are met for new applications before they’re installed
+* Handles installing and removing software packages
+
+Your package manager will differ depending on the distro you're on:
+
+* Debian/Ubuntu: apt
+* Red Hat: RPM/yum
+
+Some package managers aren't as easy to use as `apt` and require separate steps (some of which `apt` does under the hood):
+* Add repo
+* Update index
+* Install dependencies
+* Install package
+
+You can alternatively download a DEB or RPM package separately and then install it with `dpkg`:
+
+```
+dpkg -i filename-64.deb
+```
+
+Before installing a package, it's good practice to update the index. The `apt update` command also checks the local repository index against its online counterparts to see whether there’s anything new you’ll want to know about.
