@@ -17,6 +17,8 @@ There are two approaches to virtualization:
 [Documentation](https://linuxcontainers.org/lxc/getting-started)
 
 * Create a container (and choose a image template): `sudo lxc-create -n container_name -t download`
+* Check status of containers: `sudo lxc-ls --fancy`
+* Start a container in detached mode: `sudo lxc-start -d -n container_name`
 
 # Docker
 
