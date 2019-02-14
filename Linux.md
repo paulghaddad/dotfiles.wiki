@@ -32,6 +32,7 @@
   * Use `/` to search and then `n` to cycle through the results.
 * `journalctl`: access all system logs (by likely using `grep`.
 * `arch`: Determine the architecture of your system, ie 32 or 64 bit system.
+* `passwd`: change your password
 
 # Package Managers
 
