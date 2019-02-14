@@ -12,6 +12,12 @@ There are two approaches to virtualization:
 
 ![LXC](https://github.com/paulghaddad/dotfiles/blob/master/images/linux/lxc.png)
 
+# LXC
+
+[Documentation](https://linuxcontainers.org/lxc/getting-started)
+
+* Create a container (and choose a image template): `sudo lxc-create -n container_name -t download`
+
 # Docker
 
 * In a Docker environment, the Docker Engine creates and manages containers via a set of daemons connected to the host machine's kernal.
