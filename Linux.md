@@ -34,6 +34,7 @@
 * `journalctl`: access all system logs (by likely using `grep`.
 * `arch`: Determine the architecture of your system, ie 32 or 64 bit system.
 * `passwd`: change your password
+* `wget https://example.com/document-to-download`: download a file
 
 # Package Managers
 
