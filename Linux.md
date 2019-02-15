@@ -1,6 +1,7 @@
 * [Basics](#basics)
 * [Basic Commands](#basic-commands)
 * [Package Managers](#package-managers)
+* [Networking](#networking)
 
 ***
 
@@ -66,3 +67,7 @@ dpkg -i filename-64.deb
 ```
 
 Before installing a package, it's good practice to update the index. The `apt update` command also checks the local repository index against its online counterparts to see whether there’s anything new you’ll want to know about.
+
+# Networking
+
+* List network interfaces: `ip addr`
