@@ -21,6 +21,26 @@ There are two approaches to virtualization:
 * Start a container in detached mode: `sudo lxc-start -d -n container_name`
 * Attach to the container as root: `sudo lxc-attach -n container_name`
 
+If you're logged into the container, you can reboot or halt:
+
+* Halt container: shutdown -h now
+* Reload container: shutdown -r now
+
+You can even access the container's filesystem on the root machine, even if it's not running:
+
+As root:
+
+```
+ls /var/lib/lxc
+
+=> container_name
+
+cd /var/lib/lxc/container_name
+
+ls rootfs # this directory contain's the container's root
+
+```
+
 # Docker
 
 * In a Docker environment, the Docker Engine creates and manages containers via a set of daemons connected to the host machine's kernal.
