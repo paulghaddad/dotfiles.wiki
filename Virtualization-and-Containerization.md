@@ -78,6 +78,7 @@ Pull an image: docker pull image_name
 Pull a specific images: docker pull image_name:tag
 Image history: docker history image_name
 Build an image: docker build ./Dockerfile
+List the image history: docker history image_id
 
 # Docker containers
 Run a container in the background: docker run -d -p 8081:80 nginx
@@ -133,3 +134,10 @@ The Docker Engine has many capabilities:
 
 * A `Dockerfile` describes how an image should be built.
 * There are three main commands in a `Dockerfile`: `FROM`, `LABEL` and `RUN`. The `FROM` and `RUN` commands create new intermediate layers for this image.
+* Best practices:
+  * Try to merge commands into a single `RUN` declaration. This reduces the intermediate layers and prevent caching issues (each layer is cached independently).
+  * Consider pinning packages to certain versions. If you don't a package may unexpectedly update.
+  * If the image gets large, it may be because of the app's cache that gets built when updating packages. Some distros automatically clear the cache (ie Ubuntu), and others don't. You can do this by adding `rm -rf /var/lib/apt/lists/*` to the end of our `RUN` declaration.
+  * Each container should have _one_ concern, so the image it's built from should only have packages necessary for that concern.
+* The `COPY` command will copy files to the image's filesystem.
+* The `ADD` command does the same thing as the `COPY` command, but also have a URL as a source and extract compressed files.
