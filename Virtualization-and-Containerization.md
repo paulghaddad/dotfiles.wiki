@@ -77,6 +77,7 @@ Prune Docker images: docker image prune -a
 Pull an image: docker pull image_name
 Pull a specific images: docker pull image_name:tag
 Image history: docker history image_name
+Build an image: docker build ./Dockerfile
 
 # Docker containers
 Run a container in the background: docker run -d -p 8081:80 nginx
@@ -127,3 +128,8 @@ The Docker Engine has many capabilities:
 * Images are stored and distributed in public or private registries.
 * A private registry can use client- and server-based certificates to ensure who can access your images.
 * When you download the `latest` tag, you're not actually getting the latest version of that image. It's really the "default" tag. This doesn't mean it's the latest version of the image.
+
+## Creating Images
+
+* A `Dockerfile` describes how an image should be built.
+* There are three main commands in a `Dockerfile`: `FROM`, `LABEL` and `RUN`. The `FROM` and `RUN` commands create new intermediate layers for this image.
