@@ -141,3 +141,5 @@ The Docker Engine has many capabilities:
   * Each container should have _one_ concern, so the image it's built from should only have packages necessary for that concern.
 * The `COPY` command will copy files to the image's filesystem.
 * The `ADD` command does the same thing as the `COPY` command, but also have a URL as a source and extract compressed files.
+* The `ENV` command allows you to pass in environment variables.
+* You can also pass in environment variables with the `ARG` instruction.
