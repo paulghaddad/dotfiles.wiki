@@ -143,3 +143,6 @@ The Docker Engine has many capabilities:
 * The `ADD` command does the same thing as the `COPY` command, but also have a URL as a source and extract compressed files.
 * The `ENV` command allows you to pass in environment variables.
 * You can also pass in environment variables with the `ARG` instruction.
+
+## Image Management
+
