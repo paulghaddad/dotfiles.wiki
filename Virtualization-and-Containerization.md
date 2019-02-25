@@ -71,8 +71,10 @@ docker version
 docker info
 
 # Docker images
-List Docker images: docker images
-Remove Docker image: docker rmi image_name
+List Docker images: docker images 
+- use the -a flag to show all images, including intermediates
+- use the -q flag to only show the IDs
+Remove Docker image: docker rmi image_name or docker image rm image_id
 Prune Docker images: docker image prune -a
 Pull an image: docker pull image_name
 Pull a specific images: docker pull image_name:tag
