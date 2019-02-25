@@ -80,7 +80,11 @@ Pull an image: docker pull image_name
 Pull a specific images: docker pull image_name:tag
 Image history: docker history image_name
 Build an image: docker build ./Dockerfile
+Build an image and tag: docker build -t name:tag .
 List the image history: docker history image_id
+Tag an image: docker tag source target_repo_name:target_repo_tag
+Login to a remote repository: docker login
+Push an image: docker push image_id
 
 # Docker containers
 Run a container in the background: docker run -d -p 8081:80 nginx
