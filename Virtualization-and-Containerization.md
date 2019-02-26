@@ -87,7 +87,12 @@ Login to a remote repository: docker login
 Push an image: docker push image_id
 
 # Docker containers
-Run a container in the background: docker run -d -p 8081:80 nginx
+Run a container in the background: docker run [options] image [command to run in container] [Image arguments]
+  Ex. docker run -d -p 8081:80 nginx
+  Useful options:
+    * -i: run in interactive mode (keep STDIN open even if not attached)
+    * -d: run in detached mode (in the background)
+    * -t: run an interactive shell (must be run in conjunction with -i)
 List all running containers: docker container ls
 List all containers: docker container ls --all
 List all container in quiet mode: docker container ls -aq
@@ -130,7 +135,7 @@ The Docker Engine has many capabilities:
 * The contents of an image are defined in a `Dockerfile`. It consists of instructions on how to build each layer, and thus, the entire image.
 * Consider removing "dangling" images, an intermediate image which is no longer used or referenced by another image, with `prune` command.
 
-## Registries
+## Registries and Image Management
 
 * Images are stored and distributed in public or private registries.
 * A private registry can use client- and server-based certificates to ensure who can access your images.
@@ -150,5 +155,8 @@ The Docker Engine has many capabilities:
 * The `ENV` command allows you to pass in environment variables.
 * You can also pass in environment variables with the `ARG` instruction.
 
-## Image Management
+## Docker Containers
+
+* To create a container, you first have to specify the command that will be run from within it, using the `docker run` command.
+
 
