@@ -70,6 +70,9 @@ docker --version
 docker version
 docker info
 
+# General commands
+* Rename an object: docker rename old new
+
 # Docker images
 List Docker images: docker images 
 - use the -a flag to show all images, including intermediates
@@ -93,10 +96,13 @@ Run a container in the background: docker run [options] image [command to run in
     * -i: run in interactive mode (keep STDIN open even if not attached)
     * -d: run in detached mode (in the background)
     * -t: run an interactive shell (must be run in conjunction with -i)
+# Note that docker run is equivalent to docker pull + docker run
 List all running containers: docker container ls
 List all containers: docker container ls --all
 List all container in quiet mode: docker container ls -aq
 Stop a running container: docker container stop container_id
+Rename/name a container: docker rename or add --name to the run command
+Restart a container: docker restart container_id
 
 # Docker registries
 Log into the registry: docker login -u username -p password server_address
