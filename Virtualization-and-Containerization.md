@@ -103,6 +103,14 @@ List all container in quiet mode: docker container ls -aq
 Stop a running container: docker container stop container_id
 Rename/name a container: docker rename or add --name to the run command
 Restart a container: docker restart container_id
+Start a container: docker start container_id (takes the -i and -a flags)
+Run a command inside a running container: docker exec -it name bash
+  Useful options:
+    * -i: run in interactive mode (keep STDIN open even if not attached)
+    * -t: run an interactive shell (must be run in conjunction with -i)
+    * -u: execute as a particular user
+    * -e: supply environment variables
+    * -p: publish ports, for example, `80:80` means the host port is 80 and we're listening on the container port 80.
 
 # Docker registries
 Log into the registry: docker login -u username -p password server_address
@@ -159,7 +167,11 @@ The Docker Engine has many capabilities:
 * The `COPY` command will copy files to the image's filesystem.
 * The `ADD` command does the same thing as the `COPY` command, but also have a URL as a source and extract compressed files.
 * The `ENV` command allows you to pass in environment variables.
+* The `WORKDIR` command allows you to specify the working directory
+* The `USER` command runs subsequent commands as that user
 * You can also pass in environment variables with the `ARG` instruction.
+* The `EXPOSE` command exposes ports on the container. For example, if we use `EXPOSE 80 443`, we're telling Docker to listen on ports 80 and 443.
+* The `CMD` command tells Docker to run a command when the container is running.
 
 ## Docker Containers
 
