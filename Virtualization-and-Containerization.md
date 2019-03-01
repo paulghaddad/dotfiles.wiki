@@ -114,6 +114,12 @@ Run a command inside a running container: docker exec -it name bash
 
 # Docker registries
 Log into the registry: docker login -u username -p password server_address
+
+# Docker Networks
+Create a network: docker network create -d bridge name
+List networks: docker network ls
+Connect a container to a network: docker network connect network_name container_name
+Inspect a network: docker network inspect
 ```
 
 ## Docker Engine
@@ -176,5 +182,3 @@ The Docker Engine has many capabilities:
 ## Docker Containers
 
 * To create a container, you first have to specify the command that will be run from within it, using the `docker run` command.
-
-
