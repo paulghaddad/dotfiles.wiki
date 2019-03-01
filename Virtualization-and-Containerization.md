@@ -58,7 +58,6 @@ ls rootfs # this directory contain's the container's root
 
 ## Docker CLI
 
-
 ```
 # List Docker CLI commands
 docker
@@ -120,6 +119,11 @@ Create a network: docker network create -d bridge name
 List networks: docker network ls
 Connect a container to a network: docker network connect network_name container_name
 Inspect a network: docker network inspect
+
+## Storage options
+Bind mount a local folder to a container: docker run --name bind-test -v ~/learning:/var/www/project -d web-test
+Create a Docker Volume: docker volume create name
+and then mount it with a container: docker run --name vol-test -v test-vol:/var/www/test-vol -d image_name
 ```
 
 ## Docker Engine
@@ -182,3 +186,12 @@ The Docker Engine has many capabilities:
 ## Docker Containers
 
 * To create a container, you first have to specify the command that will be run from within it, using the `docker run` command.
+
+## Docker storage
+
+* Storing data within a container is not recommended. Even if you do, it is difficult to share this data with other containers. Instead, there are three ways to mount data within a container:
+  * Docker Volumes: the data is stored in the Docker area of the host machine's filesystem
+  * Bind mount: the data is stored in the host machine's filesystem (can't be shared across containers)
+  * tmpfs: stored in the host machine's memory
+* All three methods decouple the storage from a container.
+
