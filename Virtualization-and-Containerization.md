@@ -125,6 +125,11 @@ Inspect a network: docker network inspect
 Bind mount a local folder to a container: docker run --name bind-test -v ~/learning:/var/www/project -d web-test
 Create a Docker Volume: docker volume create name
 and then mount it with a container: docker run --name vol-test -v test-vol:/var/www/test-vol -d image_name
+
+## Docker Compose
+Bring all services up in detached mode: docker-compose up
+Bring all services down: docker-compose down
+Update all images: docker-compose build
 ```
 
 ## Docker Engine
@@ -196,3 +201,6 @@ The Docker Engine has many capabilities:
   * tmpfs: stored in the host machine's memory
 * All three methods decouple the storage from a container.
 
+## Docker Compose
+
+* Allows you to define all your services in a single file.
