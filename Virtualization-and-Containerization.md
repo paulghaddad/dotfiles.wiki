@@ -71,6 +71,7 @@ docker info
 
 # General commands
 * Rename an object: docker rename old new
+* Copy files: docker cp
 
 # Docker images
 List Docker images: docker images 
