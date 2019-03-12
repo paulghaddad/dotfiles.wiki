@@ -2,6 +2,8 @@
 * [Basic Commands](#basic-commands)
 * [Package Managers](#package-managers)
 * [Networking](#networking)
+* [SSH](#ssh)
+* [System and Service Managers]()
 
 ***
 
@@ -69,6 +71,16 @@ dpkg -i filename-64.deb
 
 Before installing a package, it's good practice to update the index. The `apt update` command also checks the local repository index against its online counterparts to see whether there’s anything new you’ll want to know about.
 
+You can also use `dpkg` to manage packages that are part of `apt`:
+
+```
+dpkg -s openssh-server 
+```
+
 # Networking
 
 * List network interfaces: `ip addr`
+
+# SSH
+
+* The client will use the `openssh-client` package to log into the remote server, which will in turn use the `openssh-server` package to host the session.
