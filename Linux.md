@@ -86,3 +86,5 @@ dpkg -s openssh-server
 * The client will use the `openssh-client` package to log into the remote server, which will in turn use the `openssh-server` package to host the session.
 
 # System and Service Managers
+
+* You can use `systemctl` to automatically load (or not) on system startup: `systemctl enable ssh` or `systemctl disable ssh`
