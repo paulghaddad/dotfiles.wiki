@@ -87,6 +87,10 @@ dpkg -s openssh-server
 * You want to copy the public half of your SSH key to the remote host.
 * Use `ssh-keygen` to generate a new SSH key. It will create a private key, `id_rsa`, and a public key, `id_rsa.pub`.
 
+Overview of SSH mechanism:
+
+![SSH Process](https://github.com/paulghaddad/dotfiles/blob/master/images/linux/ssh.png)
+
 # Process Management
 
 * You can use `systemctl` to automatically load (or not) on system startup: `systemctl enable ssh` or `systemctl disable ssh`
