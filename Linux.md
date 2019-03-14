@@ -87,9 +87,13 @@ dpkg -s openssh-server
 * You want to copy the public half of your SSH key to the remote host.
 * Use `ssh-keygen` to generate a new SSH key. It will create a private key, `id_rsa`, and a public key, `id_rsa.pub`.
 
-Overview of SSH mechanism:
+Overview of SSH mechanism for passwordless access; you first must add the public key to the host.
 
 ![SSH Process](https://github.com/paulghaddad/dotfiles/blob/master/images/linux/ssh.png)
+
+* The host will store authorized keys in `~/.ssh/authorized_keys`.  the OpenSSH software running on the host will be able to verify the authenticity of a cryptographic message created by the private key on the client. Once the message is verified, the SSH session will be allowed to begin.
+* You can even run single commands via SSH without opening a full SSH session: `ssh ubuntu@10.0.3.142 mkdir -p .ssh`
+* When you have multiple SSH keys on the client, you can specify which key to use with the `-i` flag: `ssh -i .ssh/mykey.pem ubuntu@10.0.3.142`
 
 # Process Management
 
