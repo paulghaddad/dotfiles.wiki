@@ -84,6 +84,8 @@ dpkg -s openssh-server
 # SSH
 
 * The client will use the `openssh-client` package to log into the remote server, which will in turn use the `openssh-server` package to host the session.
+* You want to copy the public half of your SSH key to the remote host.
+* Use `ssh-keygen` to generate a new SSH key. It will create a private key, `id_rsa`, and a public key, `id_rsa.pub`.
 
 # Process Management
 
