@@ -94,7 +94,11 @@ Overview of SSH mechanism for passwordless access; you first must add the public
 * The host will store authorized keys in `~/.ssh/authorized_keys`.  the OpenSSH software running on the host will be able to verify the authenticity of a cryptographic message created by the private key on the client. Once the message is verified, the SSH session will be allowed to begin.
 * You can even run single commands via SSH without opening a full SSH session: `ssh ubuntu@10.0.3.142 mkdir -p .ssh`
 * When you have multiple SSH keys on the client, you can specify which key to use with the `-i` flag: `ssh -i .ssh/mykey.pem ubuntu@10.0.3.142`
+* You can use the program `ssh-copy-id` to copy keys to a host.
 
 # Process Management
 
+* A process is an instance of a running software program.
 * You can use `systemctl` to automatically load (or not) on system startup: `systemctl enable ssh` or `systemctl disable ssh`
+
+![systemd's systemctl process manager manages the various system services](https://github.com/paulghaddad/dotfiles/blob/master/images/linux/system_processes.png)
