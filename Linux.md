@@ -4,6 +4,7 @@
 * [Networking](#networking)
 * [SSH](#ssh)
 * [Process Management](#process-management)
+* [File Systems](#file-systems)
 
 ***
 
@@ -39,6 +40,7 @@
 * `passwd`: change your password
 * `wget https://example.com/document-to-download`: download a file
 * `&`: run a command in the background.
+* `df -h`: displays partitions, their location on the filesystem and the space they take up. 
 
 # Package Managers
 
@@ -97,6 +99,7 @@ Overview of SSH mechanism for passwordless access; you first must add the public
 * You can even run single commands via SSH without opening a full SSH session: `ssh ubuntu@10.0.3.142 mkdir -p .ssh`
 * When you have multiple SSH keys on the client, you can specify which key to use with the `-i` flag: `ssh -i .ssh/mykey.pem ubuntu@10.0.3.142`
 * You can use the program `ssh-copy-id` to copy keys to a host.
+* The ssh config is located in: `/etc/ssh/sshd_config`
 
 # Process Management
 
@@ -118,3 +121,24 @@ Overview of SSH mechanism for passwordless access; you first must add the public
 * `pstree -p` lists processes and their parents as a tree structure.
 * `systemctl`: 
   * load programs(or not) on system startup: `systemctl enable ssh` or `systemctl disable ssh`
+
+# File Systems
+
+* An archive is simply a single file that contains a collection of files and directories.
+* The two primary reasons to create an archive is to build file images and backup data.
+* There is a difference between real and pseudo file systems. The latter are ephemeral and and destroyed by the OS when the machine shuts down and are stored in memory instead of disk. If you use `df -h`, these have the designation `tmpfs`.
+
+![An Archive](https://github.com/paulghaddad/dotfiles/blob/master/images/linux/archive.png)
+
+* There are two tools to work manage archives:
+  * `tar`: create copies of directories and their contents so you can easily share or back them up.
+    * `tar cvf archivename.tar *`: `c` creates a new archive; `v` is verbose; `f` specifies the filename.
+    * Other flags:
+      * `z`: zip
+      * `--one-file-system`
+      * `--exclude`
+    * `split` will split large archives into smaller chunks: `split -b 1G archivename.tar.gz "archivename.tar.gz.part"`; you can re-create it with `cat archivename.tar.gz.part* > archivename.tar.gz
+`.
+  * `dd`: you need an exact copy of a partition or even an entire hard disk.
+  * `rsync`: you need ongoing backups.
+
