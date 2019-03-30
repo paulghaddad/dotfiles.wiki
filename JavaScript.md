@@ -241,10 +241,23 @@ Object.defineProperty(Ninja.prototype, "constructor", {
 We can destructure both arrays and objects.
 
 ```
+// Examples
+
+// Basic
 const [a, b] = [10, 20]; // a -> 10; b -> 20
 
 const o = {p: 42, q: true};
 const {p, q} = o; // p -> 42; q -> true
+
+// Omit certain values
+const [a, ,c] = [1, 2, 3] // a -> 1; c -> 3
+
+// Spread operator
+const [a, ...b] = [1, 2, 3] // a -> 1; b -> [2, 3]
+
+// Swap variables without a temporary variable
+let g = 1, h = 2
+[h, g] = [g, h] // h -> 1; g -> 2
 ```
 
 ## LambdaCS JavaScript Notes
