@@ -67,7 +67,8 @@
 
 ## Loops
 
-* `for-in` loops iterate over an object
+* `for-in` loops iterate over an object.
+* The `for-of` loop iterates through an array.
 
 ## Generators and Promises
 
