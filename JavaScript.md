@@ -241,8 +241,10 @@ Object.defineProperty(Ninja.prototype, "constructor", {
 We can destructure both arrays and objects.
 
 ```
-const [a, b] = [10, 20];
+const [a, b] = [10, 20]; // a -> 10; b -> 20
+
 const o = {p: 42, q: true};
+const {p, q} = o; // p -> 42; q -> true
 ```
 
 ## LambdaCS JavaScript Notes
