@@ -238,6 +238,13 @@ Object.defineProperty(Ninja.prototype, "constructor", {
 
 * [MDN Reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment)
 
+We can destructure both arrays and objects.
+
+```
+const [a, b] = [10, 20];
+const o = {p: 42, q: true};
+```
+
 ## LambdaCS JavaScript Notes
 
 [JS I](https://github.com/paulghaddad/Precourse/tree/master/Lesson4-JS-I)
