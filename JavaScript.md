@@ -1,6 +1,7 @@
 # JavaScript
 * [Grammar and Types](#grammar-and-types)
 * [Functions](#functions)
+* [Loops](#loops)
 * [Generators and Promises](#generators-and-promises)
 * [Objects](#objects)
   * [Prototypes](#prototypes)
@@ -63,6 +64,10 @@
   * [#call](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/call)
   * [#apply](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/apply)
   * [Why parentheses are needed after return statements](http://jamesknelson.com/javascript-return-parenthesis/)
+
+## Loops
+
+* `for-in` loops iterate over an object
 
 ## Generators and Promises
 
