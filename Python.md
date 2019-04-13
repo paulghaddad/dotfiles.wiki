@@ -268,6 +268,11 @@ str(16.0) => '16.0'
 
 Similar to strings, except they are not immutable sequences of unicode characters as strings are. Instead, they are sequences of bytes (integers) with values from 0 to 256.
 
+It is crucial to understand the differences between bytes and strings because bytes are used in many cases:
+* File resources
+* Network resources
+* HTTP responses
+
 ```
 # Byte literals:
 byte_literal = b'data'
