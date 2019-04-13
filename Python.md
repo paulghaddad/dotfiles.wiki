@@ -1477,10 +1477,36 @@ source test-env/bin/activate
 # Inside the environment, you can use pip to manage packages as a standalone command
 pip install requests
 
-# Deactivate virtual environment
+# Deactivate virtual environment* 
 deactivate
 ```
 
 ### Useful Standard Library Modules and other libraries
 
 * argparse and docopt: parsing command line arguments
+* atexit: allows you to register functions for your program to call when it exits
+* bisect: provides bisection algorithms for sorting lists
+* calendar: date-related functions
+* codecs: encoding and decoding data
+* collections
+* copy: copying data
+* csv
+* datetime
+* fnmatch: matching unix-style filename patterns
+* concurrent: async computation
+* glob: matching unix-style path patterns
+* io: io streams; also includes StringIO
+* json
+* logging
+* multi-processing: allows you to run multiple sub-processes from your application, while providing an API that makes them look like threads
+* operator: functions implementing basic Python operators to use as lambda functions
+* os
+* random
+* re
+* sched: event scheduler without using multi-threading
+* select: access to the `select()` and `poll()` functions for creating event loops
+* shutil: high-level file functions
+* signal: handling POSIX signals
+* tempfile: creating temporary files and directories
+* threading: high-level threading functionality
+* uuid
