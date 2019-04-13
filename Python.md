@@ -1454,6 +1454,11 @@ Guidelines:
 ```
 # Basic syntax
 pip install requests
+pip uninstall requests
+
+# Install from a repository; for example to
+# test an unreleased version of a package
+pip install -e git+http://github.com/package_name/#egg-packagename
 
 # Upgrading
 pip install --upgrade requests
@@ -1461,6 +1466,15 @@ pip install --upgrade requests
 # Use a specific version
 python3.6 -m pip install requests==2.11.1
 python3.6 -m pip install requests>=2.9
+
+# Install the package in your home directory
+# to avoid polluting the entire OS
+pip install --user requests
+
+# List packages you've already installed
+pip freeze
+
+
 ```
 
 ### Virtual Environments
