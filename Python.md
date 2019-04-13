@@ -20,7 +20,7 @@
 * [Generator Functions](https://github.com/paulghaddad/dotfiles/wiki/Python#generator-functions)
 * [Generator Expressions](https://github.com/paulghaddad/dotfiles/wiki/Python#generator-expressions)
 * [Modules and the Import System](#modules-and-the-import-system)
-* [sys Module]()
+* [sys Module](#sys-module)
 * [Command Line](https://github.com/paulghaddad/dotfiles/wiki/Python#command-line)
 * [Exceptions](https://github.com/paulghaddad/dotfiles/wiki/Python#exceptions)
 * [Classes](https://github.com/paulghaddad/dotfiles/wiki/Python#classes)
@@ -967,8 +967,47 @@ it = __import__("itertools")
 it => <module 'itertools' (built-in)>
 ```
 
+When importing modules, Python relies on a list of paths to look in. It is stored in the `sys.path` variable:
+
+```
+>>> sys.path
+['', '/usr/local/Cellar/python/3.7.3/Frameworks/Python.framework/Versions/3.7/lib/python37.zip', '/usr/local/Cellar/python/3.7.3/Frameworks/Python.framework/Versions/3.7/lib/python3.7', '/usr/local/Cellar/python/3.7.3/Frameworks/Python.framework/Versions/3.7/lib/python3.7/lib-dynload', '/usr/local/lib/python3.7/site-packages']
+```
+
+You can change this list as necessary, either through modifying the `sys.paths` list or using the `PYTHONPATH` environment variable:
+
+```
+# Method 1
+>>> sys.path.append('/foo/bar')
+>>> sys.path
+['', '/usr/local/Cellar/python/3.7.3/Frameworks/Python.framework/Versions/3.7/lib/python37.zip', '/usr/local/Cellar/python/3.7.3/Frameworks/Python.framework/Versions/3.7/lib/python3.7', '/usr/local/Cellar/python/3.7.3/Frameworks/Python.framework/Versions/3.7/lib/python3.7/lib-dynload', '/usr/local/lib/python3.7/site-packages', '/foo/bar']
+
+# Method 2
+PYTHONPATH=/foo/bar python3
+>>> sys.path
+['', '/foo/bar', '/usr/local/Cellar/python/3.7.3/Frameworks/Python.framework/Versions/3.7/lib/python37.zip', '/usr/local/Cellar/python/3.7.3/Frameworks/Python.framework/Versions/3.7/lib/python3.7', '/usr/local/Cellar/python/3.7.3/Frameworks/Python.framework/Versions/3.7/lib/python3.7/lib-dynload', '/usr/local/lib/python3.7/site-packages']
+```
+
+Python will iterate over this list to find the requested module.
+
 ## sys Module
 
+The `sys` module provides access to variables and functions related to Python itself and the operating system, in addition to information on the import system. `sys.modules` is a dictionary that contains all loaded modules.
+
+```
+# Retrieve the list of currently imported modules
+>>> import sys
+>>> import os
+>>> sys.modules['os']
+<module 'os' from '/usr/local/Cellar/python/3.7.3/Frameworks/Python.framework/Versions/3.7/lib/python3.7/os.py'>
+```
+
+To retrieve the list of built-in modules:
+
+```
+>>> sys.builtin_module_names
+('_abc', '_ast', '_codecs', '_collections', '_functools', '_imp', '_io', '_locale', '_operator', '_signal', '_sre', '_stat', '_string', '_symtable', '_thread', '_tracemalloc', '_warnings', '_weakref', 'atexit', 'builtins', 'errno', 'faulthandler', 'gc', 'itertools', 'marshal', 'posix', 'pwd', 'sys', 'time', 'xxsubtype', 'zipimport')
+```
 ## Command Line
 
 To access arguments from the command line, use the sys module:
