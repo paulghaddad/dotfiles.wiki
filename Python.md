@@ -19,7 +19,7 @@
 * [Lambdas](https://github.com/paulghaddad/dotfiles/wiki/Python#lamdas)
 * [Generator Functions](https://github.com/paulghaddad/dotfiles/wiki/Python#generator-functions)
 * [Generator Expressions](https://github.com/paulghaddad/dotfiles/wiki/Python#generator-expressions)
-* [Modules](https://github.com/paulghaddad/dotfiles/wiki/Python#modules)
+* [Modules and the Import System](https://github.com/paulghaddad/dotfiles/wiki/Python#modules)
 * [Command Line](https://github.com/paulghaddad/dotfiles/wiki/Python#command-line)
 * [Exceptions](https://github.com/paulghaddad/dotfiles/wiki/Python#exceptions)
 * [Classes](https://github.com/paulghaddad/dotfiles/wiki/Python#classes)
@@ -883,7 +883,7 @@ Useful functions:
 * `islice()`
 * `chain()`
 
-## Modules
+## Modules and the Import System
 
 Importing modules:
 
