@@ -9,6 +9,7 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 ## Languages
 
 * [JavaScript](https://github.com/paulghaddad/dotfiles/wiki/JavaScript)
+* [Python to Javascript Cheatsheet](https://github.com/LambdaSchool/CS-Wiki/wiki/Javascript-Python-cheatsheet)
 
 ## Python
 
