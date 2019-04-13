@@ -1480,3 +1480,7 @@ pip install requests
 # Deactivate virtual environment
 deactivate
 ```
+
+### Useful Standard Library Modules and other libraries
+
+* argparse and docopt: parsing command line arguments
