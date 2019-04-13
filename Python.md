@@ -20,6 +20,7 @@
 * [Generator Functions](https://github.com/paulghaddad/dotfiles/wiki/Python#generator-functions)
 * [Generator Expressions](https://github.com/paulghaddad/dotfiles/wiki/Python#generator-expressions)
 * [Modules and the Import System](#modules-and-the-import-system)
+* [sys Module]()
 * [Command Line](https://github.com/paulghaddad/dotfiles/wiki/Python#command-line)
 * [Exceptions](https://github.com/paulghaddad/dotfiles/wiki/Python#exceptions)
 * [Classes](https://github.com/paulghaddad/dotfiles/wiki/Python#classes)
@@ -941,13 +942,32 @@ def my_function(x)"
 
 Then you can access this from the REPL using `help(my_function)`. You can also get help for an entire module with `help(my_module)`.
 
-### Shebangs
+### The Import System
 
-Allows the interpreter to identify the intepreter to execute the file. 
+* The `import` keyword is actually a wrapper around the `__import__` function:
 
 ```
-#!/usr/bin/env python3
+# These are equivalent:
+
+import itertools => <module 'itertools' (built-in)>
+
+itertools = __import__("itertools")
+itertools => <module 'itertools' (built-in)>
 ```
+
+* You can also imitate the `as` keyword with `__import__`:
+
+```
+# Also equivalent
+
+import itertools as it
+it => <module 'itertools' (built-in)>
+
+it = __import__("itertools")
+it => <module 'itertools' (built-in)>
+```
+
+## sys Module
 
 ## Command Line
 
