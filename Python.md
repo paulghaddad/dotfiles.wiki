@@ -266,7 +266,7 @@ str(16.0) => '16.0'
 
 ### Bytes
 
-Similar to strings, except they are not immutable sequences of unicode characters as strings are. Instead, they are sequences of integers with values from 0 to 256.
+Similar to strings, except they are not immutable sequences of unicode characters as strings are. Instead, they are sequences of bytes (integers) with values from 0 to 256.
 
 ```
 # Byte literals:
