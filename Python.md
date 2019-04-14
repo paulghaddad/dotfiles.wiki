@@ -6,6 +6,7 @@
 * [Objects](https://github.com/paulghaddad/dotfiles/wiki/Python#objects)
 * [Functions](https://github.com/paulghaddad/dotfiles/wiki/Python#functions)
 * [Scopes](https://github.com/paulghaddad/dotfiles/wiki/Python#scopes)
+* [Collection Protocol]()
 * [Strings](https://github.com/paulghaddad/dotfiles/wiki/Python#strings)
 * [Loops](https://github.com/paulghaddad/dotfiles/wiki/Python#loops)
 * [Lists](https://github.com/paulghaddad/dotfiles/wiki/Python#lists)
@@ -219,6 +220,8 @@ There are four name scopes in Python:
 4. Built-in: Provided by the built-ins module.
 
 Names are looked up in the narrowest relevant context and go up if not found (from Local to Built-in).
+
+## Collection Protocol
 
 ## Strings
 
