@@ -1524,6 +1524,7 @@ deactivate
 * multi-processing: allows you to run multiple sub-processes from your application, while providing an API that makes them look like threads
 * operator: functions implementing basic Python operators to use as lambda functions
 * os
+* pprint
 * random
 * re
 * sched: event scheduler without using multi-threading
