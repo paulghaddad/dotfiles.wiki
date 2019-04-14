@@ -494,6 +494,7 @@ tuple([1, 2, 3, 4])
 
 ## Range
 
+* Represents an arithmetic progression of integers.
 * To construct: `range(5, 10) => 5, 6, 7, 8, 9`
 * To create a list: `list(range(5, 10) => [5, 6, 7, 8, 9]`
 * You can provide a step argument: `list(range(0, 2, 10)) => [0, 2, 4, 6, 8]`
