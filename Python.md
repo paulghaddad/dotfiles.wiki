@@ -508,6 +508,14 @@ for i, v in t:
   ...
 ```
 
+Range arguments:
+
+```
+range(5)            stop                0,1,2,3,4
+range(5, 10)        start, stop         5,6,7,8,9
+range(10, 20, 2)    start, stop,step    10,12,14,16,18
+```
+
 ## Enumerate
 
 `enumerate` provides concise syntax for looping over an iterator and getting the index of each item from the iterator as you go. It's better than looping over a range and indexing into a sequence.
