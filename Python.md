@@ -6,7 +6,7 @@
 * [Objects](https://github.com/paulghaddad/dotfiles/wiki/Python#objects)
 * [Functions](https://github.com/paulghaddad/dotfiles/wiki/Python#functions)
 * [Scopes](https://github.com/paulghaddad/dotfiles/wiki/Python#scopes)
-* [Collection Protocol]()
+* [Collection Protocols](#collection-protocols)
 * [Strings](https://github.com/paulghaddad/dotfiles/wiki/Python#strings)
 * [Loops](https://github.com/paulghaddad/dotfiles/wiki/Python#loops)
 * [Lists](https://github.com/paulghaddad/dotfiles/wiki/Python#lists)
@@ -221,7 +221,17 @@ There are four name scopes in Python:
 
 Names are looked up in the narrowest relevant context and go up if not found (from Local to Built-in).
 
-## Collection Protocol
+## Collection Protocols
+
+* To implement a protocol, objects must support certain operations. For example, the container protocol requires the implementation of membership testing using `in` and `not in`.
+* There are 7 collection protocols that are implemented by a subset of types:
+  * Container: str, list, range, tuple, bytes, set, dict
+  * Sized: str, list, range, tuple, bytes, set, dict
+  * Iterable: str, list, range, tuple, bytes, set, dict
+  * Sequence: str, list, range, tuple, bytes
+  * Mutable Sequence: list
+  * Mutable Set: set
+  * Mutable Mapping: dict
 
 ## Strings
 
