@@ -186,6 +186,19 @@ replace(f)
 print(f) => [14, 23, 27] # Although f was passed in and g initially referenced this object, g was reassigned in the function and pointed to a separate object. g was rebound to another value. 
 ```
 
+To accept an arbitrary number of arguments:
+
+```
+def f2(*nums):
+    return sum(nums)
+
+f2(7, 9, 1, 3, 4, 9, 0)  # 33
+
+# And to destructure an array to pass into a function as arguments:
+f2(*a) # 22
+
+```
+
 ### Default arguments
 
 Default arguments are evaluated and referenced when the function is defined. Therefore, if they are a mutable object such as a list, they can change on 
