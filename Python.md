@@ -208,6 +208,25 @@ def message(title, punctuation='!'):
 message('My message', '*') # by position
 message(punctuation='.', message='My message') # by keyword argument
 message(message='My message', punctuation='.') # by keyword argument, but in different order
+
+To accept an arbitrary number of arguments:
+def f4(**kwargs):
+    for key, value in kwargs.items():
+        print(f"key: {key}, value: {value}")
+
+f4(a=12, b=30)
+# key: a, value: 12
+# key: b, value: 30
+
+
+and to destructure a dictionary into keyword arguments:
+
+d = {
+    "monster": "goblin",
+    "hp": 3
+}
+
+f4(**d)
 ```
 
 ## Scopes
