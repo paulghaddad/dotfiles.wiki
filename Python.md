@@ -253,6 +253,52 @@ There are four name scopes in Python:
 
 Names are looked up in the narrowest relevant context and go up if not found (from Local to Built-in).
 
+If a variable is declared outside a function, it is global. You can look up its value without an error. But if you try to modify it, you'll get an error unless you use the `global` keyword. This essentially reminds you that you're modifying the variable outside the current function scope. The same pattern holds for nested functions. You can read a variable declared in the outer function from the inner function, but not modify it, unless you use the `nonlocal` keyword.
+
+[Reference documentation 1](https://docs.python.org/3/faq/programming.html#why-am-i-getting-an-unboundlocalerror-when-the-variable-has-a-value)
+[Reference documentation 2](https://docs.python.org/3/faq/programming.html#what-are-the-rules-for-local-and-global-variables-in-python)
+
+```
+# You can read a global variable
+>>> x = 10
+>>> def bar():
+...     print(x)
+>>> bar()
+10
+
+# But you can't modify it
+>>> x = 10
+>>> def foo():
+...     print(x)
+...     x += 1 # the compiler recognizes x as a local variable, not the global variable x
+>>> UnboundLocalError: local variable 'x' referenced before assignment
+
+# unless you use the global keyword
+>>> x = 10
+>>> def foobar():
+...     global x
+...     print(x)
+...     x += 1
+>>> foobar()
+10
+
+>>> print(x)
+11 # this has modified the global variable x, a side effect
+
+# the same pattern applies in nested functions
+>>> def foo():
+...    x = 10
+...    def bar():
+...        nonlocal x
+...        print(x)
+...        x += 1
+...    bar()
+...    print(x)
+>>> foo()
+10
+11
+```
+
 ## Collection Protocols
 
 * To implement a protocol, objects must support certain operations. For example, the container protocol requires the implementation of membership testing using `in` and `not in`.
@@ -1100,7 +1146,7 @@ try:
     # do stuff
 except ValueError:
     # handling code
-    raise
+    raise # re-raises the original exception
 ```
 
 More fine-grained exception-handling:
@@ -1576,6 +1622,7 @@ deactivate
 * select: access to the `select()` and `poll()` functions for creating event loops
 * shutil: high-level file functions
 * signal: handling POSIX signals
+* sys, tty, termios: system and platform-specific modules
 * tempfile: creating temporary files and directories
 * threading: high-level threading functionality
 * uuid
