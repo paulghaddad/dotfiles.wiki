@@ -29,6 +29,7 @@
 * [Files and Resources](https://github.com/paulghaddad/dotfiles/wiki/Python#files-and-resources)
 * [Documentation](https://github.com/paulghaddad/dotfiles/wiki/Python#documentation)
 * [Python Libraries](#python-libraries)
+* [Pytest](#pytest)
 
 ***
 
@@ -1626,3 +1627,64 @@ deactivate
 * tempfile: creating temporary files and directories
 * threading: high-level threading functionality
 * uuid
+
+## Pytest
+
+Good options:
+* `-v` flag for verbose output
+
+### Skipping tests
+
+Skipping tests unconditionally and conditionally:
+
+```
+@pytest.mark.skip("Do not run this")
+def test_false():
+    assert False
+
+# skip based on a condition
+@pytest.mark.skipif(mylib is None, reason="mylib is not available")
+def test_mylib():
+    assert mylib.foobar() == 42
+
+# you can even skip at runtime
+def test_skip_at_runtime():
+    if True:
+        pytest.skip("Finally I don't want to run it.")
+
+```
+
+### Filtering tests
+
+There are a few ways to filter tests:
+
+* Simply passing the filename or directory as a command line argument to pytest
+* `-k` flag to filter for a specific test: `pytest -v -k test_fail`
+* Using the `pytest.mark` decorator
+
+```
+@pytest.mark.dicttest
+def test_something():
+    a = ['a', 'b']
+    assert a == a
+
+# To filter for tests marked as dicttest
+pytest -v -m dicttest
+
+# and even do more complex queries, including booleans such as and, or and not
+pytest -v -m 'not dicttest'
+```
+
+### Running tests in parallel
+
+The `pytest-xdist` plugin allows you to run tests in parallel. You can pass in the number of processes:
+
+```
+pytest --numprocesses=4
+```
+
+or simply let it determine how many CPUs your machine has:
+
+```
+pytest --numprocesses=auto
+```
