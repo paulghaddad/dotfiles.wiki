@@ -255,8 +255,8 @@ Names are looked up in the narrowest relevant context and go up if not found (fr
 
 If a variable is declared outside a function, it is global. You can look up its value without an error. But if you try to modify it, you'll get an error unless you use the `global` keyword. This essentially reminds you that you're modifying the variable outside the current function scope. The same pattern holds for nested functions. You can read a variable declared in the outer function from the inner function, but not modify it, unless you use the `nonlocal` keyword.
 
-[Reference documentation 1](https://docs.python.org/3/faq/programming.html#why-am-i-getting-an-unboundlocalerror-when-the-variable-has-a-value)
-[Reference documentation 2](https://docs.python.org/3/faq/programming.html#what-are-the-rules-for-local-and-global-variables-in-python)
+* [Reference documentation 1](https://docs.python.org/3/faq/programming.html#why-am-i-getting-an-unboundlocalerror-when-the-variable-has-a-value)
+* [Reference documentation 2](https://docs.python.org/3/faq/programming.html#what-are-the-rules-for-local-and-global-variables-in-python)
 
 ```
 # You can read a global variable
