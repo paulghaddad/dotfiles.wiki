@@ -1605,6 +1605,7 @@ deactivate
 * codecs: encoding and decoding data
 * collections
 * copy: copying data
+* coverage: determine the % of code paths executed in your tests
 * csv
 * datetime
 * fnmatch: matching unix-style filename patterns
@@ -1627,6 +1628,42 @@ deactivate
 * tempfile: creating temporary files and directories
 * threading: high-level threading functionality
 * uuid
+
+### tox
+
+Runs unit tests in a clean virtual environment under multiple Python versions.
+
+A typical `tox.ini` file:
+
+```
+[testenv]
+deps=pytest # if a package not installed is needed to run the command
+commands=pytest
+```
+
+`tox` will re-create the environment, install the new dependency and run the command.
+
+To install many dependencies, use the `rfile` syntax.
+
+Managing environments:
+
+```
+[tox]
+envlist=py35,py36,pypy # specify the environments you want tox to run; this file will run these three envs plus testenv:py36-coverage
+
+[testenv] # defines parameters for all venvs managed by tox
+deps=pytest
+commands=pytest
+
+# you can define new environments with [testenv:_envname_]
+[testenv:py36-coverage]
+# this is using string interpolation to read any value in the tox file with {[env_name]variable_name
+deps={[testenv]deps}
+     pytest-cov
+commands=pytest --cov=myproject
+```
+
+Finally, if you install the `detox` package, tox will run all environments in parallel instead of sequentially.
 
 ## Pytest
 
@@ -1880,3 +1917,8 @@ def test_ioerror():
   with pytest.raises(IOError):
     is_python_still_a_programming_language()
 ```
+
+Testing tips:
+* Separate out concerns and don't do multiple things in one place; this makes code reuse natural and makes it easier to put test double in place.
+* Take a purely functional approach when possible: ie, a single method should either be a pure function or change some state, but never do both. Then it's much easier to test the specific thing the function is doing. You can replace the calculation logic for test to provoke corner case behavior and use mocks and test doubles to check the expected state propagation occurs.
+* For deeply layered stacks with complex cross-behavioral dependencies, you want to evolve the code so the contract between layers is simple, predictable and replaceable (particularly for testing).
