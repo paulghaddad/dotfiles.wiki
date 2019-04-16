@@ -1688,3 +1688,68 @@ or simply let it determine how many CPUs your machine has:
 ```
 pytest --numprocesses=auto
 ```
+
+### Fixtures: Creating Objects for Tests
+
+Fixtures are created before a test starts and deleted after it's complete. They are simple functions that return the desired objects.
+
+```
+# Simple fixture
+
+@pytest.fixture
+def database():
+  return <database connection>
+
+def test_insert(database):
+  database.insert(123)
+
+# Use generator in a fixture to tear down the fixture
+
+@pytest.fixture
+def database():
+  db = <database connection>
+  yield db
+  db.close()
+
+def test_insert(database):
+  database.insert(123)
+
+# Specify the scope the fixture should persist
+# this fixture will be used for all test functions in the module
+
+@pytest.fixture(scope='module')
+def database():
+  db = <database connection>
+  yield db
+  db.close()
+
+# Mark some fixtures as automatically used before running tests
+# in a module or class
+
+@pytest.fixture(autouse=true)
+def change_user_env():
+  curuser = os.environ.get('USER')
+  os.environ["USER"] = "foobar"
+  yield
+  os.environ["USER"] = curuser
+
+def test_user(): # you don't need to pass the fixture in
+  assert os.getenv("USER") == "foobar"
+
+def test_insert(database):
+  database.insert(123)
+```
+
+### Parameterized Test Scenarios
+
+```
+@pytest.fixture(params=["mysql", "postgresql"])
+def database(request):
+  d = myapp.driver(request.param)
+  d.start()
+  yield d
+  d.stop()
+
+def test_insert(database):
+  database.insert("somedata")
+```
