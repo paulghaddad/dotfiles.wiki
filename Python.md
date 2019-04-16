@@ -1753,3 +1753,130 @@ def database(request):
 def test_insert(database):
   database.insert("somedata")
 ```
+
+## Controlling Tests Using Mocking
+
+Any attribute accessed on a `mock.Mock` object is dynamically created at runtime; any value can be set to such an attribute.
+
+```
+from unittest import mock
+m = mock.Mock()
+m.some_attribute = "hello world"
+m.some_attribute => "hello world"
+```
+
+You can dynamically create a method on a mock object as well.
+
+```
+from unittest import mock
+m = mock.Mock()
+m.some_method.return_value = 42
+m.some_method() => 42
+
+# it can also take in any arguments
+m.some_method("with", "arguments") => 42
+```
+
+You can define mocks to have side effects as well
+
+```
+from unittest import mock
+m = mock.Mock()
+
+def print_hello():
+  print("hello world")
+  return 42
+
+# The some_method function will have a side effect of calling print_hello
+m.some_method.side_effect = print_hello
+m.some_method()
+  => "hello world"
+  => 42
+
+# we can also inspect how many times it was called
+m.some_method.call_count => 1
+```
+
+Asserting methods were called with the action/assertion pattern
+
+```
+from unittest import mock
+m = mock.Mock()
+
+m.some_method('foo', 'bar')
+m.some_method.assert_called_once_with('foo', 'bar') => True
+
+# Use mock.ANY if you don't know the arguments to be passed
+m.some_method.assert_called_once_with('foo', mock.ANY) => True
+m.some_method.assert_called_once_with('foo', 'baz') => False
+```
+
+Patching a function, method or object from an external module
+
+
+Context manager version: This replaces the target function with the function we provide so the code executed inside the context uses that patched method.
+
+```
+from unittest import mock
+import os
+def fake_os_unlink(path):
+  raise IOError("testing")
+
+with mock.patch('os.unlink', fake_os_unlink):
+  os.unlink('foobar') => raises IOError with testing message
+```
+
+Decorator version: Replaces the target function within the context of an entire test function.
+
+```
+from unittest import mock
+
+import pytest
+import requests
+
+class WhereIsPythonError(Exception):
+  pass
+
+def is_python_still_a_programming_language():
+  try:
+    r = requests.get("http://python.org")
+  except IOError:
+    pass
+  else:
+    if r.status_code == 200:
+        return "PYthon is a programming language" in r.content
+  raise WhereIsPythonError("Something bad happened")
+
+def get_fake_get(status_code, content):
+  m = mock.Mock()
+  m.status_code = status_code
+  m.content = content
+
+  def fake_get(url):
+    return m
+
+  return fake_get
+
+def raise_get(url):
+  raise IOError("Unable to fetch url %s" % url)
+
+@mock.patch('requests.get', get_fake_get(
+  200, 'Python is a programming language for sure"))
+def test_python_is():
+  assert is_python_still_a_programming_language() is True
+
+@mock.patch('requests.get', get_fake_get(
+  200, 'Python is no more a programming language for sure"))
+def test_python_is_not():
+  assert is_python_still_a_programming_language() is False
+
+@mock.patch('requests.get', get_fake_get(404, 'blah"))
+def test_bad_status_code():
+  with pytest.raises(WhereIsPythonError):
+    is_python_still_a_programming_language()
+
+@mock.patch('requests.get', raise_get)
+def test_ioerror():
+  with pytest.raises(IOError):
+    is_python_still_a_programming_language()
+```
