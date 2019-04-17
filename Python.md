@@ -1012,7 +1012,7 @@ form math import *
 The `__name__` idiom. When run as a script on the command line instead of being imported as a module, `__name__` will evaluate to `__main__`. The below idiom will execute the `run` method when executed on the command line. This allows you to run the functions in a module yourself from the REPL or when testing.
 
 ```
-if __name__ == __main__:
+if __name__ == '__main__':
     run()
 ```
 
