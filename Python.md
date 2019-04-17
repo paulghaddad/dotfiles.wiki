@@ -756,8 +756,10 @@ All the comprehensions support a filtering predicate:
 
 ### Iteration Protocols
 
-* **Iterable Protocol**: Iterable objects can be passed to the built-in `iter()` function to get an iterator: `iterator = iter(iterable)`
+* **Iterable Protocol**: Iterable objects can be passed to the built-in `iter()` function to get an _iterator_: `iterator = iter(iterable)`
 * **Iterator Protocol**: Iterator objects can be passed to the built-in `next()` function to fetch the next item: `item = next(iterator)`
+
+In short, these two protocols work in tandem. You first create an iterator using the iterable protocol. In turn, items in this iterator can be fetched with the iterator protocol with `next`. High-level iteration constructs such as for loops and comprehensions are built on top of the iteration protocols.
 
 ```
 iterable = ['Spring', 'Summer', 'Autumn', 'Winter']
@@ -805,14 +807,14 @@ t2['FtoK'](32)
 => 273.15
 ```
 
-## Generator Functions
+## Generator Functions and Objects
 
 * Specify iterable sequences: all generators are iterators.
 * Generators are lazily evaluated; the next value in the sequence is computed on demand.
 * Can model infinite sequences
 
 ```
-def gen123():
+def gen123(): # this is a generator function since it has at least one yield
     yield 1
     yield 2
     yield 3
@@ -837,6 +839,12 @@ for v in gen123():
 => 3
 ```
 
+Generators are also stateful.
+* They resume execution.
+* They maintain state with local variables
+* They can have complex control flow
+* They are lazily evaluated
+
 Another example:
 
 ```
@@ -848,6 +856,41 @@ def ints(start, end):
   while i <= end:
     yield i
     i += 1
+```
+
+Here's an example of using two generators in a pipeline to take the first three unique items in a collection:
+
+```
+def take(count, iterable):
+  counter = 0
+  for item in iterable:
+    if counter = count:
+      return
+    counter += 1
+    yield item
+
+def run_take():
+  items = [2, 4, 6, 8, 10]
+  for item in take(3, items):
+    print(item) # 2 4 6
+
+def distinct(iterable):
+  seen = set()
+  for item in iterable:
+    if item in seen:
+      continue
+    yield item
+    seen.add(item)
+
+def run_distinct():
+  items = [5, 7, 7, 6, 5, 5]
+  for item in distinct(items):
+    print(item) # 5 7 6
+
+def run_pipeline():
+  items = [3, 6, 6, 2, 1, 1]
+  for item in take(3, distinct(items)):
+    print(item) # 3 6 2
 ```
 
 Another benefit of generator functions is that we can use it to create infinite sequences:
