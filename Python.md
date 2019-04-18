@@ -1581,7 +1581,7 @@ with open('filename.txt', mode='rt', encoding='utf-8') as f:
     ## process file
 ```
 
-`with` blocks work with any object that supports the context manager protocol.
+`with` blocks work with any object that supports the context manager protocol. Context managers are actually syntactic sugar for a complex try-except-finally implementation.
 
 ## Documentation
 
