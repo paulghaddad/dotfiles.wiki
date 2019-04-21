@@ -30,6 +30,7 @@
 * [Documentation](https://github.com/paulghaddad/dotfiles/wiki/Python#documentation)
 * [Python Libraries](#python-libraries)
 * [Pytest](#pytest)
+* [Organizing Large Programs]()
 
 ***
 
@@ -1968,3 +1969,5 @@ Testing tips:
 * Separate out concerns and don't do multiple things in one place; this makes code reuse natural and makes it easier to put test double in place.
 * Take a purely functional approach when possible: ie, a single method should either be a pure function or change some state, but never do both. Then it's much easier to test the specific thing the function is doing. You can replace the calculation logic for test to provoke corner case behavior and use mocks and test doubles to check the expected state propagation occurs.
 * For deeply layered stacks with complex cross-behavioral dependencies, you want to evolve the code so the contract between layers is simple, predictable and replaceable (particularly for testing).
+
+## Organizing Large Programs
