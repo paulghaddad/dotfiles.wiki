@@ -30,7 +30,7 @@
 * [Documentation](https://github.com/paulghaddad/dotfiles/wiki/Python#documentation)
 * [Python Libraries](#python-libraries)
 * [Pytest](#pytest)
-* [Organizing Large Programs]()
+* [Organizing Large Programs](#organizing-large-programs)
 
 ***
 
@@ -1971,3 +1971,14 @@ Testing tips:
 * For deeply layered stacks with complex cross-behavioral dependencies, you want to evolve the code so the contract between layers is simple, predictable and replaceable (particularly for testing).
 
 ## Organizing Large Programs
+
+### Modules
+
+* Normally a single file
+* Loaded with `import`
+* Represented with `module` objects
+
+### Packages
+
+* Just a special module that can contain other modules, and allow you to define hierarchies
+
