@@ -1977,9 +1977,13 @@ Testing tips:
 * Normally a single file
 * Loaded with `import`
 * Represented with `module` objects
+* Python locates modules in two ways:
+  * From the list of paths is the `sys.path` module. This is a list of directories that Python searches through in order.
+  * From the `PYTHONPATH` environment variable. This is a list of paths added to `sys.path` when Python starts.
 
 ### Packages
 
-* Just a special module that can contain other modules, and allow you to define hierarchies
+* Just a special module that can contain other modules, and allow you to define hierarchies of nested modules.
+* Packages have a special `__path__` method that is a list of search paths of nested modules.
 
 ![Packages vs. Modules](https://github.com/paulghaddad/dotfiles/blob/master/images/python/modules_v_packages.png)
