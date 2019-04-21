@@ -1982,3 +1982,4 @@ Testing tips:
 
 * Just a special module that can contain other modules, and allow you to define hierarchies
 
+![Packages vs. Modules](https://github.com/paulghaddad/dotfiles/blob/master/images/python/modules_v_packages.png)
