@@ -1985,5 +1985,8 @@ Testing tips:
 
 * Just a special module that can contain other modules, and allow you to define hierarchies of nested modules.
 * Packages have a special `__path__` method that is a list of search paths of nested modules.
+* A package is nothing more than a directory that contains a `__init__.py` file.
+  * `__init__.py` files, which establish a module, are technically not needed for Python 3.3+. But they do provide a powerful tool for package initialization.
+* By importing a package, and then calling the `.__file__` attribute on the package, it will return the `__init__.py` file for the package.
 
 ![Packages vs. Modules](https://github.com/paulghaddad/dotfiles/blob/master/images/python/modules_v_packages.png)
