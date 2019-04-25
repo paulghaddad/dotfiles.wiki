@@ -1,5 +1,5 @@
 * [What is Design?](#what-is-design)
-* [Measuring Design Complexity]()
+* [Measuring Design Complexity](#measuring-design-complexity)
 
 
 ***
@@ -43,3 +43,15 @@
 * Code cannot be self-documenting because it only tells you what it _does_, not _what_ it was **intended** to do. It also answers the question of why does the code look the way it does. "Has to be" vs "happens to be". These answers are pertinent for long-term maintenance, we want to know the **why**.
 
 # Measuring Design Complexity
+
+* To measure complexity, we must be able to measure it.
+* There are four measures we will consider:
+  * Cyclomatric complexity
+  * Depth of decision making
+  * Number of parameters
+  * Fan out
+
+## Cyclomatric complexity
+
+* The number of pathways or decisions through a section of code.
+* COrrelation of complexity to defects is strongest at the function level, not at the class or package level. At the package level and above, it is no better than using lines of code to correlate with defect rate.
