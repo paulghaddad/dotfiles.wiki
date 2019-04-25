@@ -2,6 +2,10 @@
 
 ## Design
 
+* Design has many perspectives:
+  * Activity (verb) view: What are we doing?
+  * Product (noun) view: What is the result of having done the design?
+  * Tool view: For managing complexity and short and long-term communication
 * Design is one activity of what we do, along with requirements, construction and testing.
   * Requirements are decisions that someone else made, ie stakeholders.
   * Design is decisions developers make.
