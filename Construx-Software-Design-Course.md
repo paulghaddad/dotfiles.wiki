@@ -1,4 +1,5 @@
-[What is Design?]()
+* [What is Design?](#what-is-design)
+* [Measuring Design Complexity]()
 
 
 ***
@@ -41,3 +42,4 @@
 * A resource for all testing
 * Code cannot be self-documenting because it only tells you what it _does_, not _what_ it was **intended** to do. It also answers the question of why does the code look the way it does. "Has to be" vs "happens to be". These answers are pertinent for long-term maintenance, we want to know the **why**.
 
+# Measuring Design Complexity
