@@ -1,3 +1,9 @@
+[What is Design?]()
+
+
+***
+
+
 # What is Design?
 
 ## Design
@@ -14,6 +20,7 @@
     * Identify the significant elements of the internal structure.
     * Explain the important relationships between those elements.
     * Provide sufficient detail to construct the elements.
+* Good design should lead both to effective code as well as effectiveness in _building_ the code.
 
 ## Complexity
 
@@ -33,3 +40,4 @@
 * Use as the basis for construction
 * A resource for all testing
 * Code cannot be self-documenting because it only tells you what it _does_, not _what_ it was **intended** to do. It also answers the question of why does the code look the way it does. "Has to be" vs "happens to be". These answers are pertinent for long-term maintenance, we want to know the **why**.
+
