@@ -79,4 +79,7 @@
 
 # Fundamental Design Principles
 
+## Syntax vs. Semantics
 
+* Syntax is about structure; semantics is about meaning.
+* The last section was all about syntax; this section is all about semantics. We're going to look at _what the code means_. Bugs or defects are all about semantic inconsistency: what the code should do vs what it's actually doing.
