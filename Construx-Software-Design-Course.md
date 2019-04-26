@@ -55,3 +55,9 @@
 
 * The number of pathways or decisions through a section of code.
 * COrrelation of complexity to defects is strongest at the function level, not at the class or package level. At the package level and above, it is no better than using lines of code to correlate with defect rate.
+
+## Depth of Decision Nesting
+
+* The amount of decisions we are nesting in a function. It is the amount of _dependent_ decisions that need to be made. This is worse than decisions that are made independently.
+
+
