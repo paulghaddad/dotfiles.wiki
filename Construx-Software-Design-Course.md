@@ -132,3 +132,48 @@ def is_language_installed(lang_code):
 
   * Without design by contract, there can be no encapsulation because the caller will have to read the underlying code of the interface function. What this can lead to is a developer writing code based on the underlying implementation, and then that implementation changes. Encapsulation is broken; violations of encapsulation often cause defects.
   * All semantic decisions need to be communicated by the programmer implementing the interface. With the syntactic description of the interface, along with the contract providing semantic decisions, a caller does not need to see anything else in the code.
+
+## Principle: Maximize Cohesion; Minimize Coupling
+
+* To solve a problem, we first decompose a problem into smaller elements, and then use recomposition to use these smaller elements together.
+* Cohesion and coupling help you assess different decompositions and choose among them.
+* Cohesion: Indivisibility of a given part. We want all elements of a decomposition to solve exactly one problem, not multiple problems.
+
+```
+Example: The above code is violating cohesion because it's doing two things. querying for a language as well as deleting a language
+
+def is_language_installed(lang_code, keep):
+  # purpose
+  #  tells whether or not a given language package is present on a device
+  # requires
+  #  lang_code is a valid language code
+  # guarantees
+  #   When keep is true:
+  #     returns True only when language package lang_code is present; otherwise returns false
+  #   When keep is false:
+  #     then deletes the language package for lang_code and returns false
+```
+
+* Coupling Flavor 1: Do not connect things that shouldn't be connected. We do not want unnecessary connections.
+  * This is manifested in the Law of Demeter, the Principle of Least Knowledge
+    * Method `M` of Object `O` may only invoke methods of:
+      * `O` itself
+      * `O`'s direct component objects (its member objects)
+      * `M`'s parameters (parameters it became aware of by being passed them)
+      * Objects created/instantiated within `M`
+    * Otherwise, do not talk talk to the objects.
+    * Avoid invoking methods of objects returned by other methods:
+      * `a.b().c()` breaks law; `a.b()` does not
+    * Breaking this law creates coupling between objects that shouldn't be connected.
+* Coupling Flavor 2: If things need to be connected, make the connection as loose as possible.
+  * Example: A tv accepting different connections by way of HDMI or RGA cords instead of solder connections.
+
+* We want to examine the cohesion and coupling of the software together:
+  * What is the decomposition represented by the software?
+  * Is it highly cohesive, or can the cohesion be improved?
+  * Is it loosely coupled, or can the coupling be improved?
+
+* Remember that some coupling must exist in a system--things must be connected--to do any work. The key distinction is whether there's loose or tight coupling.
+* Coupling and cohesion apply at the method level--methods should be highly cohesive and loosely coupled.
+* The same thing applies at the class level. The methods of a class should be highly cohesive and classes should be loosely coupled with each other.
+* Indeed, this applies at all levels of a system: individual lines of code -> methods/functions -> classes -> packages -> system. 
