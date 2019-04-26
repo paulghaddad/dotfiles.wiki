@@ -1,5 +1,6 @@
 * [What is Design?](#what-is-design)
 * [Measuring Design Complexity](#measuring-design-complexity)
+* [Fundamental Design Principles]()
 
 
 ***
@@ -76,6 +77,6 @@
 * We can trade local complexity for global complexity. We want to have a good balance of local and global complexity; we want to _minimize_ the total complexity of the codebase, which is local complexity + global complexity.
 * Strive for the minimum of total complexity and be willing to trade local and global complexity for one another (ie by extracting a method or inlining code instead of calling an inline method). And it's also possible to reduce local and global complexity at the same time in some circumstances.
 
-
+# Fundamental Design Principles
 
 
