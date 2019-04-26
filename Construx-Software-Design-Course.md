@@ -74,7 +74,7 @@
 * Understand the difference between local and global complexity. High local complexity is illustrated by a program consisting of a single function; it's cyclomatic complexity would be extremely high and the complexity of the local function very high. Designs with high cyclomatic complexity and depth of decision making are too locally complex.
 * Global complexity is illustrated by 50,000 one line methods. Fan out would be extremely high and the global complexity is very high. A high number of parameters also indicates high global complexity.
 * We can trade local complexity for global complexity. We want to have a good balance of local and global complexity; we want to _minimize_ the total complexity of the codebase, which is local complexity + global complexity.
-* Strive for the minimum of total complexity and be willing to trade local and global complexity for one another (ie by extracting a method).
+* Strive for the minimum of total complexity and be willing to trade local and global complexity for one another (ie by extracting a method or inlining code instead of calling an inline method). And it's also possible to reduce local and global complexity at the same time in some circumstances.
 
 
 
