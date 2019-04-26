@@ -83,3 +83,52 @@
 
 * Syntax is about structure; semantics is about meaning.
 * The last section was all about syntax; this section is all about semantics. We're going to look at _what the code means_. Bugs or defects are all about semantic inconsistency: what the code should do vs what it's actually doing.
+
+## Principle: Use Abstraction
+
+* The principal of ignoring those aspects of a subject that are not relevant to the current purpose in order to concentrate solely on those that are. It is permission to ignore.
+* It's our best tool against complexity.
+* Abstraction at the cost of performance has always been a point of discussion. Better hardware performance has nullified the performance arguments and allowed us to move up in levels of abstraction.
+* A great illustration of abstraction is what lies beneath `print`. There are many lines of code to perform this function, but we do not care about it when using `print`.
+* A great test of abstraction is taking four pictures and identifying the abstractions to isolate one of the items from the rest.
+* **Those who are good at abstracting write the smallest, cleanest code that covers the problem space; they are the best coders.**
+
+## Principle: Encapsulate Design Decisions
+
+* Abstraction and encapsulation are related, but different.
+* Abstraction is permission to ignore. Encapsulation takes this one step further and hides the details from you altogether. Encapsulating design decisions means you are hiding those decisions; modules should be "black boxes."
+* External access to a module is restricted to an interface. You should program _to_ an interface, hot _through_ an interface.
+* Large programs that use encapsulation effectively are much easier to change, by a factor of 4, than those that don't.
+* It is the basis of structured and object-oriented design.
+
+## Design by Contract
+
+* Functions need to be understood-and specified-in terms of a contract:
+  * What it requires beforehand.
+  * What it guarantees afterwards.
+* In addition to the syntactics of calling a function, the semantics must match the interface of the function. This is the cause of many defects: a semantic mismatch. The interface should define what it requires and guarantees both syntactically and semantically.
+* The elements of a contact:
+  * requires:
+    * Constraints on input parameters
+    * Constraints on state
+  * guarantees:
+    * Constraints on output parameters (including meaning): ie, returns True only when successful, otherwise...
+    * Constraints on state: log file is no longer open for write
+    * Errors/exceptions
+    * Possibly performance limitations
+  * Do not include elements already enforced by the language.
+
+```
+Example:
+
+def is_language_installed(lang_code):
+  # purpose
+  #  tells whether or not a given language package is present on a device
+  # requires
+  #  lang_code is a valid language code
+  # guarantees
+  #  returns True only when language package lang_code is present
+```
+
+  * Without design by contract, there can be no encapsulation because the caller will have to read the underlying code of the interface function. What this can lead to is a developer writing code based on the underlying implementation, and then that implementation changes. Encapsulation is broken; violations of encapsulation often cause defects.
+  * All semantic decisions need to be communicated by the programmer implementing the interface. With the syntactic description of the interface, along with the contract providing semantic decisions, a caller does not need to see anything else in the code.
