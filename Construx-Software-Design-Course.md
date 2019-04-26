@@ -58,6 +58,24 @@
 
 ## Depth of Decision Nesting
 
-* The amount of decisions we are nesting in a function. It is the amount of _dependent_ decisions that need to be made. This is worse than decisions that are made independently.
+* The amount of decisions we are nesting in a function. It is the amount of _dependent_ decisions that need to be made. This is worse than decisions that are made independently. We want to limit the depth of decision making.
+
+## Restrict the number of parameters
+
+* Do not allow a function's interface to have more than 4 parameters.
+
+## Fan Out
+
+* Measures the numbers of unique child functions are called by a function.
+* You want to limit the degree of fan out.
+
+## Local vs. Global Complexity
+
+* Understand the difference between local and global complexity. High local complexity is illustrated by a program consisting of a single function; it's cyclomatic complexity would be extremely high and the complexity of the local function very high. Designs with high cyclomatic complexity and depth of decision making are too locally complex.
+* Global complexity is illustrated by 50,000 one line methods. Fan out would be extremely high and the global complexity is very high. A high number of parameters also indicates high global complexity.
+* We can trade local complexity for global complexity. We want to have a good balance of local and global complexity; we want to _minimize_ the total complexity of the codebase, which is local complexity + global complexity.
+* Strive for the minimum of total complexity and be willing to trade local and global complexity for one another (ie by extracting a method).
+
+
 
 
