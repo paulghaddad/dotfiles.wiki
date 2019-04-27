@@ -176,7 +176,8 @@ def is_language_installed(lang_code, keep):
 * Remember that some coupling must exist in a system--things must be connected--to do any work. The key distinction is whether there's loose or tight coupling.
 * Coupling and cohesion apply at the method level--methods should be highly cohesive and loosely coupled.
 * The same thing applies at the class level. The methods of a class should be highly cohesive and classes should be loosely coupled with each other.
-* Indeed, this applies at all levels of a system: individual lines of code -> methods/functions -> classes -> packages -> system. Cohesion and coupling are pervasive properties that should apply at all levels of the decomposition. 
+* Indeed, this applies at all levels of a system: individual lines of code -> methods/functions -> classes -> packages -> system. Cohesion and coupling are pervasive properties that should apply at all levels of the decomposition.
+* **Cohesion measures single-purposeness; coupling measures independence.**
 
 ## Principle: Design to Invariants
 
