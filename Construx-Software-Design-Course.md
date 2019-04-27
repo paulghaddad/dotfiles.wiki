@@ -1,7 +1,7 @@
 * [What is Design?](#what-is-design)
 * [Measuring Design Complexity](#measuring-design-complexity)
 * [Fundamental Design Principles](#fundamental-design-principles)
-* [Design Creativity]()
+* [Design Creativity](#design-creativity)
 
 
 ***
@@ -231,3 +231,30 @@ def is_language_installed(lang_code, keep):
 * Performance and portability is a fundamental tradeoff.
 
 # Design Creativity
+
+## Solving the right problem
+
+* Solve the problem that needs to be solved, not necessarily the problem you were told to solve.
+* Sometimes requirements are solutions in disguise, not requirements to solve but a solution to implement.
+* Use Toyoda's Five Whys technique if you've been given a solution to implement:
+  * Ask "why is this a requirements?" If the reason is not "Otherwise the business won't work", analyze the reason to get closer to the real problem until you ask the question and the answer is, Otherwise the business won't work".
+  * We want a solution at the ideal balance of effectiveness and cost to implement. Solve the problem that needs to be solved.
+
+## Attributes of great designers
+
+* Nestor's seven attributes:
+  * A large set of standard patterns (paradigms)
+  * Lived through failure and learned from it
+  * Mastery of tools
+  * No fear of essential complexity in the problem space
+  * A strong preference for simplicity and reduction of accidental complexity in the solution space
+  * An innate ability to anticipate change
+  * An appreciation for the user's perspective
+
+## Satisficing: A common design technique
+
+* Based on establishing an acceptable range of values for different criteria related to the decision.
+* Any alternative with one or more attributes outside this range is discarded.
+* The process stops when the first acceptable solution is proposed, not necessarily the best one. This is appropriate when satisfactory performance, rather than optimal performance, is sufficient.
+* When optimal performance is necessary, always identify several valid alternatives because satisficing will not guarantee an optimal solution.
+* A decision that considers several alternatives is almost certain to yield a more optimal choice than one that stops at the first acceptable one.
