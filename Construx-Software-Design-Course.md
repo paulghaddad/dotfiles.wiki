@@ -1,6 +1,7 @@
 * [What is Design?](#what-is-design)
 * [Measuring Design Complexity](#measuring-design-complexity)
 * [Fundamental Design Principles](#fundamental-design-principles)
+* [Design Creativity]()
 
 
 ***
@@ -229,3 +230,4 @@ def is_language_installed(lang_code, keep):
 * The more highly adapted an organism is to a specific environment, the better it can survive and perform in that environment but the worse it can survive and perform in others.
 * Performance and portability is a fundamental tradeoff.
 
+# Design Creativity
