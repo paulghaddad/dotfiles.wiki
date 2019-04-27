@@ -210,6 +210,7 @@ def is_language_installed(lang_code, keep):
   2. How much will it cost later to make the product do more than the simplest possible thing?
   3. HOw much does it cost now to build something that's expandable in the future?
 * You must consider the benefit/cost tradeoffs of these questions.
+* Stable designs are built on invariants.
 
 ## Principal: Avoid Premature Optimization
 
