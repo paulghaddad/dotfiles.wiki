@@ -177,3 +177,30 @@ def is_language_installed(lang_code, keep):
 * Coupling and cohesion apply at the method level--methods should be highly cohesive and loosely coupled.
 * The same thing applies at the class level. The methods of a class should be highly cohesive and classes should be loosely coupled with each other.
 * Indeed, this applies at all levels of a system: individual lines of code -> methods/functions -> classes -> packages -> system. Cohesion and coupling are pervasive properties that should apply at all levels of the decomposition. 
+
+## Principle: Design to Invariants
+
+* Product Families: A good example is cars. Although the F-150 and Expedition look like different cars serving different consumers with different value propositions, they are actually the same car to Ford. The are built at the same plant off the same platform.
+* Designing to invariants:
+  1. First, from a requirements perspective, perform a commonality analysis. What are the requirements that are in common across all possible _instances_ of the product family? This list is the invariant requirements.
+  2. Second, from a requirements perspective, perform a variability analysis. In what ways are the possible instances of the product family different?
+* Designing to invariants helps provide you with your software platform.
+
+## Principle: Design for Change
+
+* Used in conjunction with Design to Invariants.
+* Separate common functionality from variable functionality. 
+* Strategies:
+  * Conditional compilation: something like `ifdef` blocks in C.
+  * Inheritance: The base class contains the common functionality and the subclasses contain variant functionality. 
+  * Architectural layering: ie, A transport layer in the client code to hide communication protocol variability through an abstract interface.
+  * Design patterns: Hide variability behind an abstract interface with the adapter, bridge, strategy, factory method, abstract factory, template method, iterator, decoratory, proxy, etc, patterns.
+  * Multiple approaches exist to delay binding variant value(s):
+    * Named constants instead of magic numbers
+    * Configuration/preference registry files
+    * Dependency injection
+    * Inversion of control
+    * Data-driven design
+    * Self-configuration
+* An excellent example is Turbotax. There is the federal taxes in the US and CA; the states and provinces have a variety of variances and commonalities. This is an example of data-driven design.
+* One of the challenges is that requirements change. Understand the analogy of half-lives. Some requirements have long half-lives, ie billions of years, and others have half-lives measured in hours. Requirements that will remain relevant as long as the product's lifecycle are invariants: make those part of the product platform. OThers will change multiple times during the product's lifecycle: design for change. 
