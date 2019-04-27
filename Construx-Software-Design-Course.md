@@ -204,3 +204,26 @@ def is_language_installed(lang_code, keep):
     * Self-configuration
 * An excellent example is Turbotax. There is the federal taxes in the US and CA; the states and provinces have a variety of variances and commonalities. This is an example of data-driven design.
 * One of the challenges is that requirements change. Understand the analogy of half-lives. Some requirements have long half-lives, ie billions of years, and others have half-lives measured in hours. Requirements that will remain relevant as long as the product's lifecycle are invariants: make those part of the product platform. OThers will change multiple times during the product's lifecycle: design for change. 
+* When designing to invariants and for change, consider these economic questions:
+  1. How much does it cost now to build the simplest possible thing that could work (the Agile approach)?
+  2. How much will it cost later to make the product do more than the simplest possible thing?
+  3. HOw much does it cost now to build something that's expandable in the future?
+* You must consider the benefit/cost tradeoffs of these questions.
+
+## Principal: Avoid Premature Optimization
+
+* Make sure we're getting the right answer first (the code works correctly with a simple approach) before worrying about getting the right answer quickly.
+* Strategy:
+  * Develop an initial design and code emphasizing simplicity, readability, maintainability, modularity, etc. Get rid of all accidental complexity.
+  * If and only if performance is not satisfactory, then repeat above until it is.
+  * If and only if performance is not satisfactory: 
+    * _Measure_ to find the performance bottlenecks; don't just guess.
+    * Identify a candidate optimization: Revise data structures and algorithms in critical modules; use semantics preserving transformations; work at a lower level, ie tune the OS and environment, use higher-performance technology, hand-assemble critical code, etc.
+    * Measure the result of the change you made:  Undo the 2/3 that didn't help or didn't help enough; solidify the 1/3 that did help enough; document what/why/how. Make sure the return on the optimization is worth the change.
+
+## Principal: Fisher's Fundamental Theorem
+
+* The rate of increase in fitness of any organism at any time is equal to its genetic variance in fitness at that time.
+* The more highly adapted an organism is to a specific environment, the better it can survive and perform in that environment but the worse it can survive and perform in others.
+* Performance and portability is a fundamental tradeoff.
+
