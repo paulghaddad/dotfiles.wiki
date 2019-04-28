@@ -299,3 +299,15 @@ The process is:
 * Edward de Bono
 * Roger von Oech
 
+## Design Criteria
+
+Possible criteria include: 
+* Complexity
+* Execution speed
+* Memory usage
+* Reusability/Portability
+* Synchronization/Multithread/Multitask
+* Scalability
+* Clarity
+* Testability
+
