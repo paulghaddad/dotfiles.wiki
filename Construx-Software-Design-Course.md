@@ -258,3 +258,44 @@ def is_language_installed(lang_code, keep):
 * The process stops when the first acceptable solution is proposed, not necessarily the best one. This is appropriate when satisfactory performance, rather than optimal performance, is sufficient.
 * When optimal performance is necessary, always identify several valid alternatives because satisficing will not guarantee an optimal solution.
 * A decision that considers several alternatives is almost certain to yield a more optimal choice than one that stops at the first acceptable one.
+
+## The Design Process
+
+1. Build a mental model of the proposed solution.
+2. Mentally subject the model to a set of test scenarios to see if it behaves correctly.
+  * If incorrect, revise to correct deficiencies
+  * If correct, subject to more test scenarios
+3. When a sufficient set of test scenarios have been passed, the model is assumed to be suitable. You can translate it to an external representation (paper, whiteboard, etc).
+
+The process is:
+* entirely cognitive
+* Is iterative
+* Is at risk of satisficing
+* Requires creativity
+
+## Defining and pursuing creativity
+
+* Creativity is a solution that's useful, novel and non-obvious.
+* "It requires me to reject or modify previously-held beliefs.
+* Fudd's first law of creativity: To come up with a good idea, come up with as many ideas as you can and then throw out the bad ones.
+* McBreen's Rule of Three:
+  * If it's an important design decision, always have at least three viable designs.
+  * This forces consideration of different choices, forces more careful evaluation of choices, and illuminates the design criteria you should use.
+  * Make sure there's always three solutions. If one is eliminated, another needs to be created.
+
+## Creativity Techniques
+
+* Assumption busting: list and then try to bust assumptions.
+* Brainstorming
+* SCAMMPERR
+* Brainsketching
+* Brutethink
+* Forcefit Game
+* Problem Reversal: IF I can't solve problem X, can I solve problem NOT X.
+* Three Strikes
+
+## Resources:
+
+* Edward de Bono
+* Roger von Oech
+
