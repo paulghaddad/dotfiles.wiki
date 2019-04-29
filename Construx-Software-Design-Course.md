@@ -484,8 +484,4 @@ Disadvantages:
 * Optimizing wrong code still gives you wrong code. Make sure it's correct before you optimize.
 * The optimized code is probably less portable.
 
-
-* 
-
- 
-
+Be very careful before optimizing, this is the importance of avoiding premature optimization. We want to write the simplest code possible to give our interpreter/compiler the chance to optimize for us. We also want to be deliberate about measuring performance, identifying bottlenecks, applying optimizations and then re-measuring to ensure we're getting the value from the optimization that we think we're getting.
