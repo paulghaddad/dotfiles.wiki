@@ -348,3 +348,66 @@ Disadvantages:
 ### Network
 
 * Similar to hierarchical, but with a relaxed constraint: any record can have more than one parent
+
+Advantages:
+* Generally more applicable than hierarchical
+* Proven in practice
+* Good performance but slightly less predicable
+
+Disadvantages:
+* More complex than hierarchical
+* Child to parent accesses are still clumsy
+* Inserting and deleting records still tricky
+* Inherently rigid data structure can reduce maintainability
+
+* Note: object-oriented programming is a network structure internally
+
+### Relational
+
+* Data is represented by a collection of relations (tables)
+* Each relation contains a set of identically-structured records (rows)
+* The records contain one or more attributes (columns)
+* Record-to-record links are visible data values, not hidden pointers
+
+Advantages:
+* Simplicity
+* Navigation in all directions is equally easy
+* Strong theoretical foundation and proven in practice
+
+Disadvantages:
+* Difficult without an RDBMS engine; very complex under the hood
+* Generally slower performance
+
+## Normalization
+
+Cohesion and Coupling for Data Structures
+* Fields should be highly cohesive about entities they describe
+* Entities should be loosely coupled with other entities
+
+### Domain Key Normal Form
+
+[Domain Key Normal Form screenshot]
+
+If you express all of your business constraints on the information entirely in the form of domain and key constraints, your data model is DK/NF and will be free of insertion and deletion anomalies:
+
+* Insertion anomaly: Adding an instance can violate a constraint.
+* Deletion anomaly: Deleting an instance can lose information or violate a constraint.
+
+If you work exclusively in DK/NF, not only will you be in compliance with this normalization, but also in _all_ normalizations from first to fifth and above.
+
+### Access Path Mapping
+
+Start with identifying the access paths between your entities, such as a customer places an order. Once done, this will give you hints about the relationships and pointer structures between them, but also which paradigm is best.
+
+## Denomalization
+
+* Denomalization is the approach, and optimization is the goal.
+* If you start in the relational model, you can push it in many directions; they same is not true of the other models. Start with the most general form and push it in the direction you need.
+* You first must identify opportunities for optimization: you can use a usage matrix as an analytical way to identify optimization leverage, instead of building it and identifying through use and empirical analysis the bottlenecks.
+
+[insert usage matrix description]
+[insert usage matrix example]
+
+
+
+
