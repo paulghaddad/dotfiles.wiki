@@ -2,6 +2,7 @@
 * [Measuring Design Complexity](#measuring-design-complexity)
 * [Fundamental Design Principles](#fundamental-design-principles)
 * [Design Creativity](#design-creativity)
+* [Data Structure Design]()
 
 
 ***
@@ -311,3 +312,4 @@ Possible criteria include:
 * Clarity
 * Testability
 
+# Data Structure Design
