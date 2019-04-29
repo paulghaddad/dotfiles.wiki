@@ -434,3 +434,21 @@ Each can improve performance but at the cost of reducing cohesion, increasing co
 
 # Detailed Design
 
+We are shifting our focus from Data Structure paradigms to functional paradigms:
+
+1. Detailed design: The design inside a function.
+2. High-level design: Design in which there's a one-to-one correspondence between things on the design diagram and units of source code in a source control management system.
+3. Architectural design: One item in the design diagram stands for many units of source code.
+
+Detailed design is a description of the internal structure and behavior of a high-level design element. The description is sufficiently detailed to support both the construction and maintenance of the element.
+
+## The Refactoring Process
+
+Restructuring the design and code in a disciplined way to improve the structure without changing its behavior (semantics). Make these improvements slowly over time, and use an iterative approach.
+
+1. Find code that warrants refactoring: it smells: check out the code smells from _Refactoring_.
+2. If that code doesn't have tests, introduce them. Make sure the code worked before the refactoring and that it still works afterwards.
+3. Choose the refactoring
+4. Apply the refactoring
+5. Test that the refactored code behaves properly
+
