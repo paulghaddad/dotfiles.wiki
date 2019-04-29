@@ -408,6 +408,30 @@ Start with identifying the access paths between your entities, such as a custome
 [insert usage matrix description]
 [insert usage matrix example]
 
+## Data Structure Optimization Techniques
+
+Four methods:
+* Horizontal split
+* Vertical split
+* Horizontal merge
+* Vertical merge
+
+Each can improve performance but at the cost of reducing cohesion, increasing coupling, adding accidental complexity and reducing portability.
+
+[insert horizontal split 1]
+[insert horizontal split 2]
+[insert horizontal split 3
+
+[insert vertical split 1]
+[insert vertical split 2]
+
+[insert vertical merge 1]
+[insert vertical merge 2]
+
+[insert horizontal merge 1]
+[insert horizontal merge 2]
+
+
 
 
 
