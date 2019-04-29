@@ -2,8 +2,7 @@
 * [Measuring Design Complexity](#measuring-design-complexity)
 * [Fundamental Design Principles](#fundamental-design-principles)
 * [Design Creativity](#design-creativity)
-* [Data Structure Design]()
-
+* [Data Structure Design](#data-structure-design)
 
 ***
 
@@ -313,3 +312,39 @@ Possible criteria include:
 * Testability
 
 # Data Structure Design
+
+## Importance of Data Structure Design
+
+Data dominates. If you choose the right data structures, the algorithms will be almost self-evident. Data structures, not algorithms, are central to programming.
+
+If you choose the right data structures, the algorithms will be easy to implement; if you don't they will be hard. Thus, write stupid code that uses smart data.
+
+## Data Structure Design Paradigms
+
+There are three paradigms:
+* Hierarchical
+* Network
+* Relational
+
+### Hierarchical
+
+Data is structured in the form of a tree:
+
+* One parent entry point: the root
+* The root is followed by a set of subordinate records, each of which can be the parent of further subordinates.
+* Subordinate records have exactly one parent. Only the root has no parent.
+* The records are linked by pointers.
+
+Advantages:
+* Fairly simple and intuitive
+* Proven in practice
+* Good and predictable performance
+
+Disadvantages:
+* Child to parent accesses are clumsy
+* Inserting and deleting records can be tricky
+* Inherently rigid data structure can reduce maintainability
+
+### Network
+
+* Similar to hierarchical, but with a relaxed constraint: any record can have more than one parent
