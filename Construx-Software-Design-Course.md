@@ -485,3 +485,55 @@ Disadvantages:
 * The optimized code is probably less portable.
 
 Be very careful before optimizing, this is the importance of avoiding premature optimization. We want to write the simplest code possible to give our interpreter/compiler the chance to optimize for us. We also want to be deliberate about measuring performance, identifying bottlenecks, applying optimizations and then re-measuring to ensure we're getting the value from the optimization that we think we're getting.
+
+## Error Handling
+
+Principle: What you do about an error you recognize should be proportional to what's the worst thing that could happen if you do nothing.
+
+Situations calling for error handling:
+* Invalid input parameters to a function
+* Inappropriate initial state
+* Resource not available
+* Security violation
+* Mathematical overflow/underflow
+* and many more
+
+### Error handling decisions
+
+[insert error handling decisions text]
+
+### Correctness vs. Robustness
+
+[insert correctness robustness text]
+
+Think of correctness and robustness on a spectrum
+
+[insert correctness robustness spectrum text]
+
+## Dimensions of Error Handling
+
+There are three dimensions:
+* Error processing: What to do, if anything?
+* Error notification: Who to tell, if anyone?
+* Continue or stop: Accept and move on, or quit? If quitting, what's the scope of the quit?
+
+Error processing strategies, from correct to robust:
+* Prevent the error in the first place: Use strong typing
+* Buy information: pre-query
+* Restore: do a rollback
+* Recover: Contain damage; alternative; reserve
+
+Error notification strategies:
+
+[insert error notification strategies]
+
+Error notification principles:
+
+[insert error notification principles]
+
+On error handling: The much bigger problem in software reliability is not how we communicate errors, it's the state we are in after the error happens. "Now what" is more important than just notifying that something went wrong.
+
+## The Importance of Error Handling
+
+[insert importance of error handling]
+
