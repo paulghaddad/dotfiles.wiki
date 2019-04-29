@@ -3,6 +3,7 @@
 * [Fundamental Design Principles](#fundamental-design-principles)
 * [Design Creativity](#design-creativity)
 * [Data Structure Design](#data-structure-design)
+* [Detailed Design](#detailed-design)
 
 ***
 
@@ -431,7 +432,5 @@ Each can improve performance but at the cost of reducing cohesion, increasing co
 [insert horizontal merge 1]
 [insert horizontal merge 2]
 
-
-
-
+# Detailed Design
 
