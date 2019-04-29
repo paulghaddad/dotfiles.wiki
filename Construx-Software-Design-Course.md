@@ -452,3 +452,40 @@ Restructuring the design and code in a disciplined way to improve the structure 
 4. Apply the refactoring
 5. Test that the refactored code behaves properly
 
+When to analyze refactorings: to better understand a refactorings value, make sure to examine it both syntactically and semantically:
+* What did this refactoring do to cyclomatic complexity, decision nesting, number of parameters and fan out?
+* What did this refactoring do to cohesion, coupling, abstraction, design to invariants, and change for design?
+
+Advantages of refactoring:
+* It's a systematic process for improving the quality of the code base, which extends product lifetime and development speed.
+* It's a developer learning experience.
+* Low-risk if done with a test-first approach.
+
+Disadvantages:
+* Refactoring wrong code still gives you wrong code.
+* Higher risk without test-first.
+* Maybe you really need a high-level or architectural refactoring instead of a local one.
+
+## Semantics-Preserving Transformations
+
+In contrast to refactoring:
+* Refactoring: We're examining code that is accidentally (unnecessarily) too complex and we're decreasing that complexity.
+* Semantics-Preserving Transformations: We're starting with code that is correct and gets the job done, and we're transforming it (while preserving its semantics) so that it uses less of a critical resource.
+
+[insert semantics preserving samples]
+
+[insert semantics preserving process text]
+
+Advantages:
+* It's a systematic process for improving performance.
+
+Disadvantages:
+* It increases complexity and decreases maintainability
+* Optimizing wrong code still gives you wrong code. Make sure it's correct before you optimize.
+* The optimized code is probably less portable.
+
+
+* 
+
+ 
+
