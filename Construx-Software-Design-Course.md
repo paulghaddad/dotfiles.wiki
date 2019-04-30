@@ -4,7 +4,7 @@
 * [Design Creativity](#design-creativity)
 * [Data Structure Design](#data-structure-design)
 * [Detailed Design](#detailed-design)
-* [High Level Design]()
+* [High Level Design](#high-level-design)
 
 ***
 
@@ -539,3 +539,57 @@ On error handling: The much bigger problem in software reliability is not how we
 [insert importance of error handling]
 
 # High Level Design
+
+High level design is a description of the primary design elements and the significant relationships between them:
+* One to one correspondence with identifiable source code modules
+* Typically focuses on existence, role and interface
+
+This design should encapsulate design details so a consumer can use another's code without having to read it.
+
+## Paradigm: Structured Design
+
+Structured design preceded and was replaced by the OO paradigm, but there's a lot of existing legacy code that uses it.
+
+[insert structured design]
+
+Advantages:
+* Generally a well known approach
+* The structured chart diagram helps improve design quality
+* Compatible with most legacy code
+
+Disadvantages:
+* Doesn't scale well to large applications
+* The focus on function typically ignores data complexity
+
+## Data Flow is not the same as Control Flow
+
+Data flow is all about where information is created and where information is consumed, and unfortunately most programmers are taught control flow without a concern for data flow. Data flow is determined by the business. and we have to overlay the data flow on top of the control flow.
+
+[insert data flow is not control flow text]
+
+We first must understand the data flow, and must first get the information from the source to the destination. Notice the push/pull of data in the chart below. Our control flow needs to work with this.
+
+[insert data flow example]
+
+We are given the data flow, but choose the control flow. So we must first strive to understand the data flow needs, and then overlay the control flow to implement it. It is much harder to implement control flow, be wrong about the push/pull direction, and then adjust it later.
+
+## Paradigm: Object-Oriented Design
+
+[insert class diagram]
+
+[insert sequence diagram]
+
+### Principle: Liskov Substitutability
+
+If T is a superclass of S, then objects of class T in the program must be replaceable with objects of class S without altering any desirable properties of the program--ie, its correctness.
+
+Subclasses should be substitutable for one another. It is safe for a subclass to require less or the same for a method that is also implemented in the parent; it is not safe to require more than the superclass method. And for the guarantees, the subclass method must guarantee more or the same as the superclass method, but not less.
+
+[insert liskov 1]
+
+[insert liskov text]
+
+A subclass must require no more and promise no less than its superclass.
+
+Most literature presents Liskov Substitutability in the context of an inheritance hierarchy: superclass and subclass. But it applies to semantic substitutability in general. As long as the replacement requires no more and guarantees no less, it is semantically compatible. It applies to functions substitutability, even an API.
+
