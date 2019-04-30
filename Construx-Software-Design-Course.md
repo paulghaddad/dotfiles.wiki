@@ -621,3 +621,35 @@ Bridge designers consider these forces when designing a bridge and then choose a
 [insert pattern forces 1]
 
 [insert pattern forces 2]
+
+### Advantages and Disadvantages of the Design Pattern Paradigm
+
+[insert design patterns summary]
+
+## Paradigm: Aspect-Oriented Design
+
+[insert aspect 1]
+[insert aspect 2]
+[insert aspect 3]
+
+## Paradigm: Agent-Oriented Design
+
+Agent-oriented design combines object-orientation (where most objects are reactive) with AI or an inference engine  to make a proactive engine.
+
+[insert agent 1]
+
+## Paradigm: Jackson System Development
+
+Most popular in the 80s and 90s and not as relevant now.
+
+[insert jackson 1]
+
+You write code that looks like the diagram.
+
+[insert jackson 2]
+
+[insert jackson 3]
+
+[insert jackson 4]
+
+
