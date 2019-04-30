@@ -734,3 +734,29 @@ A real-world example is airline scheduling systems.
 [insert backplane 1]
 
 [insert backplane 2]
+
+## Architecture Level Design Style: Model-View-Controller
+
+[Insert MVC 1]
+
+[Insert MVC 2]
+
+[Insert MVC 3]
+
+[Insert MVC 4]
+
+Note that the same model can be used for different view/controller combinations.
+
+## Architecture Level Design Style: Service-Oriented Architecture
+
+[insert soa 1]
+
+[insert soa 2]
+
+### SOA Principles
+
+[insert soa-principles]
+
+[insert soa 3]
+
+[insert soa 4]
