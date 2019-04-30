@@ -4,6 +4,7 @@
 * [Design Creativity](#design-creativity)
 * [Data Structure Design](#data-structure-design)
 * [Detailed Design](#detailed-design)
+* [High Level Design]()
 
 ***
 
@@ -537,3 +538,4 @@ On error handling: The much bigger problem in software reliability is not how we
 
 [insert importance of error handling]
 
+# High Level Design
