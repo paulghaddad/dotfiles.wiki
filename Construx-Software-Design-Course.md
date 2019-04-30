@@ -593,3 +593,31 @@ A subclass must require no more and promise no less than its superclass.
 
 Most literature presents Liskov Substitutability in the context of an inheritance hierarchy: superclass and subclass. But it applies to semantic substitutability in general. As long as the replacement requires no more and guarantees no less, it is semantically compatible. It applies to functions substitutability, even an API.
 
+Accidental polymorphism is when a replacement has the same syntax but different semantics and leads to trouble. Liskov is about semantics.
+
+### Principle: Favor Association over Inheritance
+
+* Inheritance reuses behavior across the static hierarchy, so you can't change behavior at run time.
+* Inheritance can break encapsulation because the subclass is very tightly coupled to the superclass.
+
+[insert favor association]
+
+### Advantages and Disadvantages of the Object-Oriented Paradigm
+
+[insert oo advantages]
+
+## Paradigm: Design Patterns
+
+A design pattern is standard solution to a recurring problem within a particular context.
+
+[insert design patterns text 1]
+
+Patterns are prevalent in many professions, such as civil engineering, such as bridges.
+
+[insert bridge forces]
+
+Bridge designers consider these forces when designing a bridge and then choose a standard bridge that works best for them. They don't create a solution based on what's trendy.
+
+[insert pattern forces 1]
+
+[insert pattern forces 2]
