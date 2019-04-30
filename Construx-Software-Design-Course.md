@@ -682,3 +682,55 @@ Advantages:
 Disadvantages:
 
 [insert pipes 5]
+
+## Architecture Level Design Style: Event Distributor
+
+An event recognizer dispatches events to specific handlers that respond appropriately to those kinds of events.
+
+[insert event distributor 1]
+
+An example is operating systems for computers and phones.
+
+[insert event distributor 2]
+
+## Architecture Level Design Style: Implicit Invocation
+
+Commonly known as Pub-Sub.
+
+[insert implicit invocation 1]
+
+[insert implicit invocation 2]
+
+[insert implicit invocation 3]
+
+[insert implicit invocation 4]
+
+## Architecture Level Design Style: Interpreter
+
+[insert interpreter 1]
+
+[insert interpreter 2]
+
+[insert interpreter 3]
+
+## Architecture Level Design Style: Plug-In
+
+[insert plug-in 1]
+
+[insert plug-in 2]
+
+## Architecture Level Design Style: Blackboard
+
+[insert blackboard 1]
+
+A real-world example is airline scheduling systems.
+
+[insert blackboard 2]
+
+[insert blackboard 3]
+
+## Architecture Level Design Style: Backplane
+
+[insert backplane 1]
+
+[insert backplane 2]
