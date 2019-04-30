@@ -654,3 +654,31 @@ You write code that looks like the diagram.
 [insert jackson 4]
 
 # Architecture Level Design
+
+These architectural styles are not mutually exclusive. You can embed styles within other styles.
+
+[insert arch level of design]
+
+At this level, we see emergent properties of the system that you can't see at lower levels.
+
+[insert overview]
+
+## Architecture Level Design Style: Pipes and Filters
+
+[insert pipes 1]
+
+This is the fundamental style of Unix.
+
+Example: Each filter is primitive, but by piping them they achieve complex work. 
+
+[insert pipes 2]
+
+[insert pipes 3]
+
+Advantages:
+
+[insert pipes 4]
+
+Disadvantages:
+
+[insert pipes 5]
