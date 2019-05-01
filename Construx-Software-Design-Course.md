@@ -6,6 +6,7 @@
 * [Detailed Design](#detailed-design)
 * [High Level Design](#high-level-design)
 * [Architecture Level Design](#architecture-level-design)
+* [Non-Functional Requirements]()
 
 ***
 
@@ -760,3 +761,46 @@ Note that the same model can be used for different view/controller combinations.
 [insert soa 3]
 
 [insert soa 4]
+
+## Architecture Level Design Style: Representational State Transfer
+
+[insert rest 1]
+
+### Principles:
+
+[insert rest 2]
+
+### Examples
+
+Note the difference between "chunky" and "chatty" requests. The former puts more data in each request, such as posting all the students' grades, while the latter does puts on each individual student.
+
+## Architecture Level Design Style: Layered System
+
+## Architecture Level Design Style: Recursive Design
+
+## How to Choose an Architectural Design
+
+# Non-Functional Requirements
+
+## ISO/IEC 25010 Software Production Quality Model
+
+[insert iso 1]
+
+[insert iso 2]
+
+## Other "-ilities" not in ISO/IEC 25010
+
+[insert other 1]
+
+[insert other 2]
+
+[insert other 3]
+
+## Non-Functional "How Well" Requirements
+
+For any requirement, there is a broader issue:
+
+## Conflicting "illities"
+
+
+
