@@ -6,7 +6,7 @@
 * [Detailed Design](#detailed-design)
 * [High Level Design](#high-level-design)
 * [Architecture Level Design](#architecture-level-design)
-* [Non-Functional Requirements]()
+* [Non-Functional Requirements](#conflicting-illities)
 
 ***
 
