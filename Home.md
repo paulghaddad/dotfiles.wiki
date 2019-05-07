@@ -57,6 +57,7 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 
 * [SQL](sql)
 * [PostgreSQL](postgresql)
+* [Data Modeling](Data-Modeling)
 
 ## Notes
 * [Lambda School CS Curriculum](https://github.com/paulghaddad/dotfiles/wiki/Lambda-School-CS-Curriculum)
