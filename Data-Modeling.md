@@ -12,6 +12,14 @@ Good references:
 
 [Postgres Tutorial](http://www.postgresqltutorial.com)
 
+## Data Normalization
+
+The normalization rules are designed to prevent update anomalies and data inconsistencies. With respect to performance tradeoffs, these guidelines are biased toward the assumption that all non-key fields will be updated frequently. They tend to penalize retrieval, since data which may have been retrievable from one record in an unnormalized design may have to be retrieved from several records in the normalized form.
+
+### First Normal Form
+
+All occurrences of a record type must contain the same number of fields; there should be no variable number of fields.
+
 ## Ensure all tables have a primary key
 
 To distinguish every row in a table, it must have a primary key that is unique and not `NULL`. A primary key should have the following characteristics:
