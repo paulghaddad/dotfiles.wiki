@@ -20,6 +20,96 @@ The normalization rules are designed to prevent update anomalies and data incons
 
 All occurrences of a record type must contain the same number of fields; there should be no variable number of fields.
 
+### Second Normal Form
+
+This is violated when a non-key field is a fact about a subset of a key (ie a composite key). 
+Take this table for example:
+
+```
+part
+warehouse
+quantity
+warehouse_address
+```
+
+The composite key is part-warehouse, but the warehouse_address is only a fact about warehouse.
+
+This table should be decomposed into two:
+
+```
+part
+warehouse
+quantity
+```
+
+```
+warehouse
+warehouse_address
+```
+
+### Third Normal Form
+
+This is violated when a non-key field is a fact about another non-key field. For example:
+
+```
+employee (key)
+department
+location
+```
+
+department and location are non-key fields, but location is a fact about department. We should decompose:
+
+```
+employee (key)
+department
+```
+
+```
+department (key)
+location
+```
+
+**In second and third normal forms, all fields should either be part of the key itself, or provide a fact about the _entire_ key and nothing else.
+
+### Fourth Normal Form
+
+A record type should not contain two or more _independent_ multivalued facts about an entity.
+
+Consider employees, skills and languages. There are two many-to-many relationships: an employee has many skills and an employee has many languages. Thus, if we have the following table, fourth normal form is violated because there are two independent facts about employees.
+
+```
+employees
+skills
+languages
+```
+
+We should decompose into two record types:
+
+```
+employees
+skills
+```
+
+```
+employees
+languages
+```
+
+Note that this applies when the fields are independent. If they are _interdependent_, then keeping them in the same record conveys important information. For example:
+
+If an employee can only employee a skill in certain languages, then the pairing of skill and language is meaningful. For example, if someone can only cook French cuisine, but type in German and French.
+```
+employee
+skill
+language
+```
+
+### Fifth Normal Form
+
+This form deals with cases where information can be reconstructed from smaller pieces of information, and could be maintained with less redundancy. This always involves some sort of constraint imposed on the data, such as agents may only sell a product for a single company.
+
+
+
 ## Ensure all tables have a primary key
 
 To distinguish every row in a table, it must have a primary key that is unique and not `NULL`. A primary key should have the following characteristics:
