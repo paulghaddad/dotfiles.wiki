@@ -30,7 +30,7 @@ The relational model occupies the middle ground between the very simple (ie usin
 
 There are three levels of abstraction in a database:
 
-
+![Three levels of Database Abstraction](https://github.com/paulghaddad/dotfiles/blob/master/images/bradfield/apis/three_levels_of_abstraction.png)
 
 
 
