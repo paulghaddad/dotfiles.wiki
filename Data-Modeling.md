@@ -1,4 +1,5 @@
 * [Data Model Design](#data-model-design)
+  * [Data Normalization](#data-normalization)
 * [Index Design](#index-design)
 * [When you can't change the design](#when-you-cant-change-the-design)
 
