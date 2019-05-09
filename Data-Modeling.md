@@ -1,4 +1,5 @@
 * [Data Model Design](#data-model-design)
+  * [Entity-Relationship Diagrams and the Relational Model]()
   * [Data Normalization](#data-normalization)
 * [Index Design](#index-design)
 * [When you can't change the design](#when-you-cant-change-the-design)
@@ -12,6 +13,8 @@ Good references:
 [Database Design for Mere Mortals](https://www.amazon.com/Database-Design-Mere-Mortals-Hands/dp/0321884493/ref=sr_1_1?ie=UTF8&qid=1534418554&sr=8-1&keywords=database+design+for+mere+mortals)
 
 [Postgres Tutorial](http://www.postgresqltutorial.com)
+
+## Entity-Relationship Diagrams and the Relational Model
 
 ## Data Normalization
 
