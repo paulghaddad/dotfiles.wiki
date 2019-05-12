@@ -100,10 +100,13 @@ Run a container in the background: docker run [options] image [command to run in
 List all running containers: docker container ls
 List all containers: docker container ls --all
 List all container in quiet mode: docker container ls -aq
+Create a container in stopped mode: docker create nginx
 Stop a running container: docker container stop container_id
 Rename/name a container: docker rename or add --name to the run command
 Restart a container: docker restart container_id
 Start a container: docker start container_id (takes the -i and -a flags)
+Display logs: docker logs container_name -f
+See what processes are running inside a container: docker top container_name
 Run a command inside a running container: docker exec -it name bash
   Useful options:
     * -i: run in interactive mode (keep STDIN open even if not attached)
