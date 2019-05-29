@@ -23,7 +23,10 @@
   * Use a Python metaclass to perform activities after the class declaration.
   * Create a `Table` object according to the class we created.
   * Associate the `Table` object to our class with a `Mapper` object.
-* [`Table`](https://docs.sqlalchemy.org/en/13/core/metadata.html#sqlalchemy.schema.Table) objects are part of a larger collection: [`MetaData`](https://docs.sqlalchemy.org/en/13/core/metadata.html#sqlalchemy.schema.MetaData) objects. 
+* [`Table`](https://docs.sqlalchemy.org/en/13/core/metadata.html#sqlalchemy.schema.Table) objects are part of a larger collection: [`MetaData`](https://docs.sqlalchemy.org/en/13/core/metadata.html#sqlalchemy.schema.MetaData) objects.
+
+# MetaData
+
 * We can obtain the `MetaData` object through our declarative base instance:
 
 ```
@@ -33,3 +36,40 @@ Base.metadata
 * The `MetaData` object is a collection of `Table` objects and their associated schema constructs. It has a number of schema altering operations, including:
   * `create_all()`
   * `drop_all()`
+
+
+* When building mapped classes, refer to this [page](https://docs.sqlalchemy.org/en/13/core/metadata.html) of the documentation. It covers describing tables, columns, foreign keys, and working with schemas.
+* The documentation on [Column and Data Types](https://docs.sqlalchemy.org/en/13/core/type_basics.html) covers how to describe individual columns.
+* See the documentation on [Constraints and Indexes](https://docs.sqlalchemy.org/en/13/core/constraints.html#metadata-foreignkeys) on how to specify them tables and columns.
+
+# Relationships
+
+* To create a relationship, you have to do two things:
+  * Add a `ForeignKey` as an attribute to the referenced column.
+  * Add a `relationship` directive to the related class that tells the ORM to link the class to the related class. A relationship directive should also be added to the class on the other side of the relationship.
+
+```
+from sqlalchemy import Integer, ForeignKey, String, Column
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import relationship
+
+Base = declarative_base()
+
+class User(Base):
+    __tablename__ = 'user'
+    id = Column(Integer, primary_key=True)
+    name = Column(String)
+
+    addresses = relationship("Address", back_populates="user")
+
+class Address(Base):
+    __tablename__ = 'address'
+    id = Column(Integer, primary_key=True)
+    email = Column(String)
+    user_id = Column(Integer, ForeignKey('user.id'))
+
+    user = relationship("User", back_populates="addresses")
+```
+
+* `back_populates` tells each relationship about the other side of the relationship. This also establishes bi-directional behavior, such as when you append an object on one side of the relationship, it is reflected on the other.
+* In contrast, the old `back_ref` attribute is only needed on one side of the relationship. It is a shortcut for adding `relationship` to the other side of the relationship. Remember, when the `backref` keyword is used on a single relationship, it’s exactly the same as if the above two relationships were created individually using `back_populates` on each.
