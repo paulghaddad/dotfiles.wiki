@@ -151,3 +151,38 @@ session.add_all([item1, item2, item3])
     * Closing
   * [Session State Management](https://docs.sqlalchemy.org/en/13/orm/session_state_management.html)
 
+## Querying Data
+
+* If we use `all()`, we get back all the records at once.
+* Basic queries:
+  * When we pass in specific columns to the `query` method, it will return named tuples.
+  * Use `label` to control the column names returned
+  * Use `order_by` for ordering and `desc` to order in descending order.
+```
+session.query(User)
+=> returns mapper class instances
+
+session.query(User.name, User.fullname)
+=> returns named tuples
+
+session.query(User.name.label('name_label')).all()
+```
+
+* Returning lists and scalars
+  * `all()`
+  * `first()`: applies a `LIMIT` of 1
+  * `one()`: fully fetches all rows and returns a record if one found, or an error if 0 or multiple records found.
+  * `one_or_none()`: Like `one()` except returns `None` if multiple records found.
+  * `scalar`: invokes `one()` and returns the first column of the row.
+  * Tips:
+    * Use the iterable version of the query over the `all()` method, and operate one record at a time over the result set.
+    * To get a single record, use `first()` over `one()` or `scalar()`. Only use `one()` if there must be one and only one result.
+    * Use `scalar()` sparingly.
+
+  
+* Documentation
+  * [Querying Tutorial](https://docs.sqlalchemy.org/en/13/orm/tutorial.html#querying)
+    * Common Filter Operations
+    * Returning Lists and Scalars
+    * Textual SQL
+    * Counting
