@@ -73,3 +73,27 @@ class Address(Base):
 
 * `back_populates` tells each relationship about the other side of the relationship. This also establishes bi-directional behavior, such as when you append an object on one side of the relationship, it is reflected on the other.
 * In contrast, the old `back_ref` attribute is only needed on one side of the relationship. It is a shortcut for adding `relationship` to the other side of the relationship. Remember, when the `backref` keyword is used on a single relationship, it’s exactly the same as if the above two relationships were created individually using `back_populates` on each.
+
+# Session
+
+* The session serves as the ORM's handle to the database.
+* You create a factory class that creates session instances:
+
+```
+from sqlalchemy.orm import sessionmaker
+Session = sessionmaker(bind=engine) # create the session factory
+
+session = Session() # create a new session instance
+```
+
+* Each session instance will retrieve a database connection from the pool when it's used, and hold onto it until we do a commit, rollback or close it.
+* The Session is capable of having a lifespan across many transactions, though only one at a time. We refer to these two concepts as `transaction scope` and `session scope`.
+* Session lifecycle tips:
+  * As a general rule, keep the lifecycle of the session separate and external from functions and objects that access and/or manipulate database data. This will greatly help with achieving a predictable and consistent transactional scope.
+  * Make sure you have a clear notion of where transactions begin and end, and keep transactions short, meaning, they end at the series of a sequence of operations, instead of being held open indefinitely.
+  * As a general rule, the application should manage the lifecycle of the session externally to functions that deal with specific data. This is a fundamental separation of concerns which keeps data-specific operations agnostic of the context in which they access and manipulate that data.
+
+Documentation:
+* [Session Tutorial](https://docs.sqlalchemy.org/en/13/orm/tutorial.html#creating-a-session)
+* [Session Basics](https://docs.sqlalchemy.org/en/13/orm/session_basics.html#session-basics)
+* [Session FAQ](https://docs.sqlalchemy.org/en/13/orm/session_basics.html#session-frequently-asked-questions)
