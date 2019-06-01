@@ -97,3 +97,57 @@ Documentation:
 * [Session Tutorial](https://docs.sqlalchemy.org/en/13/orm/tutorial.html#creating-a-session)
 * [Session Basics](https://docs.sqlalchemy.org/en/13/orm/session_basics.html#session-basics)
 * [Session FAQ](https://docs.sqlalchemy.org/en/13/orm/session_basics.html#session-frequently-asked-questions)
+
+# Using the Session
+
+## Adding New or Existing Items
+
+* Use `add()` to place instances in the session.
+
+```
+user1 = User(name='user1')
+user2 = User(name='user2')
+session.add(user1)
+session.add(user2)
+
+session.commit()     # write changes to the database
+```
+
+* Use `add_add()` to add multiple items at once.
+
+```
+session.add_all([item1, item2, item3])
+```
+
+* `add()` will cascade with the [#save-update](https://docs.sqlalchemy.org/en/13/orm/cascades.html#save-update) cascade.
+* Use `session.dirty` to see a modified `IdentitySet`.
+* Use `session.new` to see pending objects.
+* Use `session.commit()` to commit and end the transaction. `commit()` flushes the remaining changes to the database, and commits the transaction. The connection resources referenced by the session are now returned to the connection pool. Subsequent operations with this session will occur in a new transaction, which will again re-acquire connection resources when first needed.
+* Object instances also have [object states](https://docs.sqlalchemy.org/en/13/orm/session_state_management.html#quickie-intro-to-object-states):
+  * Transient
+  * Pending
+  * Persistent
+  * Deleted
+  * Detached
+* Flushing vs. Committing
+  * When the Session is used with its default configuration, the flush step is nearly always done transparently. Specifically, the flush occurs before any individual Query is issued, as well as within the `commit()` call before the transaction is committed. It also occurs before a `SAVEPOINT` is issued when `begin_nested()` is used.
+  * Regardless of the autoflush setting, a flush can always be forced by issuing flush(): `session.flush()`
+  * The flush process always occurs within a transaction. So there can be multiple flushes within a transaction. Commits or rollbacks then end the transaction.
+  * `commit()` is used to commit the current transaction. It always issues flush() beforehand to flush any remaining state to the database
+* Rollbacks
+  * `rollback()` rolls back the current transaction.
+* Closing
+  * The `close()` method issues a expunge_all(), and releases any transactional/connection resources. When connections are returned to the connection pool, transactional state is rolled back as well.
+* There are also [bulk operation methods](https://docs.sqlalchemy.org/en/13/orm/persistence_techniques.html#bulk-operations) available on the session, but keep in mind they bypass many of the ORM features for increased performance.
+* Documentation:
+  * [Adding and Updating Objects Tutorial](https://docs.sqlalchemy.org/en/13/orm/tutorial.html#adding-and-updating-objects()
+  * [Basics of Using a Session](https://docs.sqlalchemy.org/en/13/orm/session_basics.html#basics-of-using-a-session)
+    * Querying
+    * Adding New or Existing Items
+    * Deleting
+    * Flushing
+    * Committing
+    * Rolling Back
+    * Closing
+  * [Session State Management](https://docs.sqlalchemy.org/en/13/orm/session_state_management.html)
+
