@@ -262,4 +262,4 @@ class User(Base):
 
 Documentation:
 * [Configuring the delete-delete orphan Cascade](https://docs.sqlalchemy.org/en/13/orm/tutorial.html#configuring-delete-delete-orphan-cascade)
-* [All about cascades](
+* [All about cascades](https://docs.sqlalchemy.org/en/13/orm/cascades.html)
