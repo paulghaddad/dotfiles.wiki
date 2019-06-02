@@ -158,6 +158,19 @@ session.add_all([item1, item2, item3])
   * When we pass in specific columns to the `query` method, it will return named tuples.
   * Use `label` to control the column names returned
   * Use `order_by` for ordering and `desc` to order in descending order.
+  * Use the `func` module to use SQL functions, such as `COUNT` and `SUM`.
+  * `filter` can take in a number of operators:
+    * `==`
+    * `!=`
+    * `LIKE`
+    * `ILIKE`
+    * `IN`
+    * `NOT IN`
+    * `IS NULL`
+    * `IS NOT NULL`  
+    * `AND`
+    * `OR`
+    * `MATCH`: uses `MATCH` or `CONTAINS` SQL keywords
 ```
 session.query(User)
 => returns mapper class instances
@@ -166,6 +179,18 @@ session.query(User.name, User.fullname)
 => returns named tuples
 
 session.query(User.name.label('name_label')).all()
+
+# filter_by
+>>> for name, in session.query(User.name).\
+...             filter_by(fullname='Ed Jones'):
+...    print(name)
+ed
+
+# filter
+>>> for name, in session.query(User.name).\
+...             filter(User.fullname=='Ed Jones'):
+...    print(name)
+ed
 ```
 
 * Returning lists and scalars
