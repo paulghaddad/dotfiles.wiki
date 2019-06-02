@@ -171,6 +171,7 @@ session.add_all([item1, item2, item3])
     * `AND`
     * `OR`
     * `MATCH`: uses `MATCH` or `CONTAINS` SQL keywords
+  * A key point is that the `Query` object is fully generative, meaning that most method calls return a new Query object upon which further criteria may be added. 
 ```
 session.query(User)
 => returns mapper class instances
@@ -191,6 +192,13 @@ ed
 ...             filter(User.fullname=='Ed Jones'):
 ...    print(name)
 ed
+
+# The Query object is generative
+>>> for user in session.query(User).\
+...          filter(User.name=='ed').\
+...          filter(User.fullname=='Ed Jones'):
+...    print(user)
+<User(name='ed', fullname='Ed Jones', nickname='eddie')>
 ```
 
 * Returning lists and scalars
