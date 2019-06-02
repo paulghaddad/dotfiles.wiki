@@ -220,3 +220,46 @@ ed
     * Textual SQL
     * Counting
 
+# Deleting
+
+* Use the `delete` method:
+
+```
+>>> session.delete(jack)
+SQL>>> session.query(User).filter_by(name='jack').count()
+0
+```
+
+* But notice that any associated objects don't reflect this. You must tell SQLAlchemy to delete related objects.
+* To do this, you must configure the `delete/delete-orphan` cascade option on the parent object:
+
+```
+class User(Base):
+...     __tablename__ = 'users'
+...
+...     id = Column(Integer, primary_key=True)
+...     name = Column(String)
+...     fullname = Column(String)
+...     nickname = Column(String)
+...
+...     addresses = relationship("Address", back_populates='user',
+...                     cascade="all, delete, delete-orphan")
+...
+...     def __repr__(self):
+...        return "<User(name='%s', fullname='%s', nickname='%s')>" % (
+...                                self.name, self.fullname, self.nickname)
+
+>>> class Address(Base):
+...     __tablename__ = 'addresses'
+...     id = Column(Integer, primary_key=True)
+...     email_address = Column(String, nullable=False)
+...     user_id = Column(Integer, ForeignKey('users.id'))
+...     user = relationship("User", back_populates="addresses")
+...
+...     def __repr__(self):
+...         return "<Address(email_address='%s')>" % self.email_address
+```
+
+Documentation:
+* [Configuring the delete-delete orphan Cascade](https://docs.sqlalchemy.org/en/13/orm/tutorial.html#configuring-delete-delete-orphan-cascade)
+* [All about cascades](
