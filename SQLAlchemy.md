@@ -304,8 +304,14 @@ query = session.query(User, Address).select_from(Address).join(User)
 * If you have the same table referenced multiple times in the same join query, you'll have to alias the tables.
 * You can use `subquery()` to produce a SQL Expression construct representing a `SELECT` embedded within an alias:
 * You can use `aliased()` to associate an “alias” of a mapped class to a subquery.
+* The `EXISTS` keyword in SQL is a boolean operator which returns True if the given expression contains any rows. It may be used in many scenarios in place of joins, and is also useful for locating rows which do not have a corresponding row in a related table.
+  * You can use `exists` explicitly: `from sqlalchemy.sql import exists`
+  * Or implicitly by using `any()`
+  * And `has()` is the same operator as `any()` for many-to-one relationships
 
 Documentation:
 * [Basic Joins](https://docs.sqlalchemy.org/en/13/orm/tutorial.html#querying-with-joins)
 * [Table Aliasing](https://docs.sqlalchemy.org/en/13/orm/tutorial.html#using-aliases)
 * [Subqueries](https://docs.sqlalchemy.org/en/13/orm/tutorial.html#using-subqueries)
+* [Using EXISTS](https://docs.sqlalchemy.org/en/13/orm/tutorial.html#using-exists)
+* [Common Relationship Operators](https://docs.sqlalchemy.org/en/13/orm/tutorial.html#common-relationship-operators)
