@@ -171,6 +171,7 @@ session.add_all([item1, item2, item3])
     * `AND`
     * `OR`
     * `MATCH`: uses `MATCH` or `CONTAINS` SQL keywords
+  * `gruop_by` for using aggregate functions.
   * A key point is that the `Query` object is fully generative, meaning that most method calls return a new Query object upon which further criteria may be added. 
 ```
 session.query(User)
@@ -293,3 +294,18 @@ Documentation:
 * [Configuring the delete-delete orphan Cascade](https://docs.sqlalchemy.org/en/13/orm/tutorial.html#configuring-delete-delete-orphan-cascade)
 * [All about cascades](https://docs.sqlalchemy.org/en/13/orm/cascades.html)
 * [`passive-deletes`](https://docs.sqlalchemy.org/en/13/orm/collections.html#using-passive-deletes)
+
+# Joins
+* The `Query.join()` method will typically join from the leftmost item in the list of entities. To control the first entity in a series of joins, use the `Query.select_from()` method:
+
+```
+query = session.query(User, Address).select_from(Address).join(User)
+```
+* If you have the same table referenced multiple times in the same join query, you'll have to alias the tables.
+* You can use `subquery()` to produce a SQL Expression construct representing a `SELECT` embedded within an alias:
+* You can use `aliased()` to associate an “alias” of a mapped class to a subquery.
+
+Documentation:
+* [Basic Joins](https://docs.sqlalchemy.org/en/13/orm/tutorial.html#querying-with-joins)
+* [Table Aliasing](https://docs.sqlalchemy.org/en/13/orm/tutorial.html#using-aliases)
+* [Subqueries](https://docs.sqlalchemy.org/en/13/orm/tutorial.html#using-subqueries)
