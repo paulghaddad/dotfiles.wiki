@@ -220,7 +220,7 @@ ed
     * Textual SQL
     * Counting
 
-# Deleting
+# Deleting and Cascades
 
 * Use the `delete` method:
 
@@ -260,6 +260,36 @@ class User(Base):
 ...         return "<Address(email_address='%s')>" % self.email_address
 ```
 
+* Cascades refer to how operations performed on a “parent” object relative to a particular Session should be propagated to items referred to by that relationship (e.g. “child” objects).
+* There are six cascade types:
+  * `save-update`: if an object is placed in a session, all objects associated with it are also added to the session.
+  * `delete`: indicates that when a “parent” object is marked for deletion, its related “child” objects should also be marked for deletion.
+  * `delete-orphan`: adds behavior to the `delete` cascade, such that a child object will be marked for deletion when it is de-associated from the parent, not just when the parent is marked for deletion. 
+  * `merge`: propagates `session.merge()` to child objects.
+  * `refresh-expire`: propagates `session.expire()` to child objects.
+  * `expunge`: propagates `session.expire()` to child objects.
+* The defaults are `save-update` and `merge`.
+* If a child object should only exist if they are attached to a parent, the `delete` and `delete-orphan` cascades should be added.
+* The `all` keyword applies the `save-update`, `merge`, `refresh-expire`, `expunge`, `delete`. You'll typically see it combined with `delete-orphan` to indicate that the child object should follow along with its parent in all cases, and be deleted once it is no longer associated with that parent: `cascade="all, delete-orphan"`.
+* This cascade functionality is difference from that at the database level. The database is far more efficient. See the green box in this [section](https://docs.sqlalchemy.org/en/13/orm/cascades.html#delete). You can take advantage of this by using the `passive_deletes` option in conjunction with correctly configured foreign key constraints.
+
+```
+class MyClass(Base):
+    __tablename__ = 'mytable'
+    id = Column(Integer, primary_key=True)
+    children = relationship("MyOtherClass",
+                    cascade="all, delete-orphan",
+                    passive_deletes=True)
+
+class MyOtherClass(Base):
+    __tablename__ = 'myothertable'
+    id = Column(Integer, primary_key=True)
+    parent_id = Column(Integer,
+                ForeignKey('mytable.id', ondelete='CASCADE')
+                    )
+```
+
 Documentation:
 * [Configuring the delete-delete orphan Cascade](https://docs.sqlalchemy.org/en/13/orm/tutorial.html#configuring-delete-delete-orphan-cascade)
 * [All about cascades](https://docs.sqlalchemy.org/en/13/orm/cascades.html)
+* [`passive-deletes`](https://docs.sqlalchemy.org/en/13/orm/collections.html#using-passive-deletes)
