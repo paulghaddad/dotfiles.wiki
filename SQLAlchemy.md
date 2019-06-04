@@ -7,6 +7,7 @@
 * [Querying Data](#querying-data)
 * [Deleting and Cascades](#deleting-and-cascades)
 * [Joins](#joins)
+* [Exceptions](#exceptions)
 
 ***
 
@@ -352,3 +353,12 @@ Documentation:
 * [Subqueries](https://docs.sqlalchemy.org/en/13/orm/tutorial.html#using-subqueries)
 * [Using EXISTS](https://docs.sqlalchemy.org/en/13/orm/tutorial.html#using-exists)
 * [Common Relationship Operators](https://docs.sqlalchemy.org/en/13/orm/tutorial.html#common-relationship-operators)
+
+# Exceptions
+
+* All SQLAlchemy Exceptions live in the `sqlalchemy.orm.exc` module.
+* Common exceptions include:
+  * `MultipleResultsFound`: For example, when more than one row is returned when calling `one()` on a query.
+  * `DetachedInstanceError`: When we've expunged a parent record from the session, and then try to access associated records. Since relations are lazy loaded, this results in an error because it can't retrieve the records from the database.
+
+* [Documentation](https://docs.sqlalchemy.org/en/13/orm/exceptions.html)
