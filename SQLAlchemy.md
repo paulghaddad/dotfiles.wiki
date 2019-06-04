@@ -141,6 +141,31 @@ session.add_all([item1, item2, item3])
   * Persistent
   * Deleted
   * Detached
+* To see the current state of an object, the `inspect()` method is very useful:
+
+```
+# Loop through all states
+for state in ['transient', 'pending', 'persistent', 'deleted', 'detached']:
+    print(f'{state}: {getattr(insp, state)}')
+
+# get status of a particular state
+insp.transient
+insp.pending
+insp.persistent
+insp.deleted
+insp.detached
+
+# see if the object has modifications
+insp.modified
+
+# see which attributes have changes
+for attr, attr_state in insp.attrs.items():
+    if attr_state.history.has_changes():
+        print(f'{attr}: {attr_state.value}')
+        print(f'(History: {attr_state.history}\n')
+
+```
+
 * Flushing vs. Committing
   * When the Session is used with its default configuration, the flush step is nearly always done transparently. Specifically, the flush occurs before any individual Query is issued, as well as within the `commit()` call before the transaction is committed. It also occurs before a `SAVEPOINT` is issued when `begin_nested()` is used.
   * Regardless of the autoflush setting, a flush can always be forced by issuing flush(): `session.flush()`
