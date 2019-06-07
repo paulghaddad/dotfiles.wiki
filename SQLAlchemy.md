@@ -438,4 +438,7 @@ Documentation:
 
 # Resources
 
-* [Building the App](https://www.youtube.com/watch?v=5SSC6nU314c&feature=player_embedded0
+* [Building the App](https://www.sqlalchemy.org/library.html#buildingtheapp)
+* [SQLAlchemy and data access in Python](https://www.sqlalchemy.org/library.html#sqlalchemyanddataaccessinpython)
+* [Mike Bayer Tutorial](https://www.sqlalchemy.org/library.html#introductiontosqlalchemy)
+
