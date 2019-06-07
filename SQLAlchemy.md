@@ -9,6 +9,7 @@
 * [Joins](#joins)
 * [Exceptions](#exceptions)
 * [Transactions](#transactions)
+* [Resources](#resources)
 
 ***
 
@@ -434,3 +435,7 @@ session.commit() # commits u1 and u2
 Documentation:
 * [Basics of Transactions](https://docs.sqlalchemy.org/en/13/orm/session_transaction.html#managing-transactions)
 * [SAVEPOINT Transactions](https://docs.sqlalchemy.org/en/13/orm/session_transaction.html#using-savepoint)
+
+# Resources
+
+* [Building the App](https://www.youtube.com/watch?v=5SSC6nU314c&feature=player_embedded0
