@@ -18,7 +18,7 @@
 
 ![Structural Overview](https://github.com/paulghaddad/dotfiles/blob/master/images/sqlalchemy/overview.png)
 
-
+SQLAlchemy is structured as components that are built on top of each other. So the ORM is a layer above Core, and goes through the Core to do its work.
 
 # Engine
 
