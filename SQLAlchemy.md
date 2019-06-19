@@ -21,13 +21,18 @@
 SQLAlchemy is structured as components that are built on top of each other. So the ORM is a layer above Core, and goes through the Core to do its work.
 
 * DBAPI: Underlying Python abstraction to work with databases.
-    
+* Core:
+  * Engine: a registry that provides connectivity to a particular database server.
+  * Dialect: interprets generic SQL and database commands in terms of a specific DBAPI and database backend.
+  * Connection Pool: holds a collection of database connections in memory for fast reuse.
+  * SQL Expression Language: Allows SQL statements to be written using Python expressions.
+  * Schema/Types: Uses Python objects to represent tables, columns and datatypes.
 
 # DBAPI
 
 Resources:
 * [Talk](https://www.egenix.com/library/presentations/EuroPython2008-Using-the-Python-Database-API/)
-* [SQLLite library for DBAPI](https://docs.python.org/3.9/library/sqlite3.html)
+* [SQLlite library for DBAPI](https://docs.python.org/3.9/library/sqlite3.html)
 
 # Engine
 
