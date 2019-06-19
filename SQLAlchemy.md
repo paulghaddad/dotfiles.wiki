@@ -16,6 +16,8 @@
 
 # Overview
 
+![Structural Overview](https://github.com/paulghaddad/dotfiles/blob/master/images/sqlalchemy/overview.png)
+
 
 
 # Engine
