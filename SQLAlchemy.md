@@ -35,9 +35,11 @@ SQLAlchemy is structured as components that are built on top of each other. So t
 
 # DBAPI
 
+* psycopg is the Postgres adapter for the the DBAPI.
+
 Resources:
 * [Talk](https://www.egenix.com/library/presentations/EuroPython2008-Using-the-Python-Database-API/)
-* [SQLlite library for DBAPI](https://docs.python.org/3.9/library/sqlite3.html)
+* [psycopg](http://initd.org/psycopg/docs/)
 
 # Engine
 
