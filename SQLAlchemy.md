@@ -27,6 +27,11 @@ SQLAlchemy is structured as components that are built on top of each other. So t
   * Connection Pool: holds a collection of database connections in memory for fast reuse.
   * SQL Expression Language: Allows SQL statements to be written using Python expressions.
   * Schema/Types: Uses Python objects to represent tables, columns and datatypes.
+* ORM:
+  * Allows construction of Python objects that can be _mapped_ to relational database tables.
+  * Transparently persists objects into their corresponding database tables using the *Unit of Work* Pattern.
+  * Provides a query system that loads objects and attributes using SQL generated from mappings.
+  * Builds on top of the Core: uses the Core to generate SQL and talk to the database.
 
 # DBAPI
 
@@ -462,4 +467,5 @@ Documentation:
 * [Building the App](https://www.sqlalchemy.org/library.html#buildingtheapp)
 * [SQLAlchemy and data access in Python](https://www.sqlalchemy.org/library.html#sqlalchemyanddataaccessinpython)
 * [Mike Bayer Tutorial](https://www.sqlalchemy.org/library.html#introductiontosqlalchemy)
+* [Mike Bayer Tutorial Slides](https://speakerdeck.com/zzzeek/introduction-to-sqlalchemy-pycon-2013)
 
