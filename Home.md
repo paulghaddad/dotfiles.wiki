@@ -13,7 +13,7 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 
 ## Architecture
 
-* [RabbitMQ](#RabbitMQ)
+* [RabbitMQ](https://github.com/paulghaddad/dotfiles/wiki/RabbitMQ)
 
 ## Python
 
