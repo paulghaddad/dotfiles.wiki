@@ -19,3 +19,21 @@
   * Use the desired configuration with the `FLASK_CONFIG` environment variable: [Example](https://github.com/miguelgrinberg/flack/commit/d174a713603c0967f1a62629059156ba6f88c485#diff-bac57f41e19a1897dd172e35f1657cacR13)
   * Flask supports a number of ways to handle configuration, ie, classes, modules, etc.
   * [Example](https://github.com/miguelgrinberg/flack/commit/d174a713603c0967f1a62629059156ba6f88c485#diff-fdf313ed2303059c44a9ebfffbef8eeb)
+* Create an API Blueprint
+  * This helps modularize the application
+  * The purpose of a blueprint is to group related endpoints together. You can also apply certain properties to the endpoints in a Blueprint. In this [example](https://github.com/miguelgrinberg/flack/commit/cf0bdf2563b452050ad3517d8b4091ecf4397d9e#diff-bac57f41e19a1897dd172e35f1657cacR27), we apply the same `url_prefix` to all endpoints.
+  * [Example](https://github.com/miguelgrinberg/flack/commit/cf0bdf2563b452050ad3517d8b4091ecf4397d9e#diff-bfdfff0a0698bdeb59ea3088a72d19dd)
+* Use an application factory
+  * This allows you to work with more than one application, such as unit tests that need applications with different configurations
+  * Using an application factory requires a number of changes because we no longer have a global `app` variable:
+    * `app.route` cannot be used so we need to move all routes to Blueprints. This includes routes defined at the top-level, such as those [here](https://github.com/miguelgrinberg/flack/commit/96fd46fc81ddf964246e3a21d85ada5b240aac0a#diff-bac57f41e19a1897dd172e35f1657cacR9). They 
+    * References to `app` cannot be used, so we need to use the `current_app` context variable to access the application
+    * You'll need to manually push the app context when working outside the context of a request (such as in a background thread)
+  * The general structure of the application factory function is:
+    * Create application
+    * Initialize configuration
+    * Initialize Flask extensions
+    * Register routes through Blueprints
+    * Return `app`
+      
+  * [Example](https://github.com/miguelgrinberg/flack/commit/96fd46fc81ddf964246e3a21d85ada5b240aac0a#diff-755318665469b093af9d5c8c3e2cb3a1R17)
