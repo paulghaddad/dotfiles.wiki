@@ -11,9 +11,10 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 * [JavaScript](https://github.com/paulghaddad/dotfiles/wiki/JavaScript)
 * [Python to Javascript Cheatsheet](https://github.com/LambdaSchool/CS-Wiki/wiki/Javascript-Python-cheatsheet)
 
-## Architecture
+## Architecture and Applications
 
 * [RabbitMQ](https://github.com/paulghaddad/dotfiles/wiki/RabbitMQ)
+* [Flask](https://github.com/paulghaddad/dotfiles/wiki/Flask)
 
 ## Python
 
