@@ -101,3 +101,13 @@
   * The `async` decorator can be modified to send tasks to Celery.
   * To start the celery work processes, use: `./manage.py celery`
   * [Example](https://github.com/miguelgrinberg/flack/commit/68f6af7f50563c20782cd107e6fa97472c9de971)
+  * So we can vertically scale in two ways: either increase the number of servers handling web requests or increase the number of celery workers.
+
+* Battling Request/Response Churn
+  * With REST, clients are forced to poll to stay updated, adding extra load.
+  * Switching to a "server-pushed" model can help. You have four options:
+    * Streaming: Flask supports this with a generator function
+    * Long-polling
+    * WebSocket
+    * Socket.IO (long-polling + WebSocket)
+      * [Example](https://github.com/miguelgrinberg/flack/commit/2aa4c643ae0b3b992e1104a6e8db27f7d665d2e0)
