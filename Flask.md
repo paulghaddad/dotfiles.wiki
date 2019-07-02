@@ -44,3 +44,44 @@
   * `models.py` can become a package, with a module per model inside.
   * The api module can have submodules for different API versions.
   * The client-side application can be moved to a separate project.
+
+# Production Scaling
+
+* Scaling web servers
+  * Multiple Threads
+    * Limited use of multiple threads due to the GIL
+    * Application might need to synchronize access to shared resources 
+  * Multiple Processes
+    * Great way to take advantage of multiple cores
+    * Synchronization problems are less common than with threads
+  * Green threads/coroutines (eventlet; gevent; asyncio)
+    * Extremely lightweight; thousands of threads have minimal impact
+    * Cooperative multi-tasking makes synchronization much easier
+    * Non-blocking IO and threading functions
+
+* Using Production Web Servers
+  * Gunicorn
+    * Written in Python, fairly robust and easy to use
+    * Supports multiple processes, and eventlet or gevent green threads
+    * Limited load balancer
+  * Uwsgi
+    * Written in C, very fast, extensive and somewhat hard to configure
+    * Supports multiple threads, multiple processes and gevent green threads
+  * Nginx
+    * Written in C, very fast
+    * Ideal to serve static files in production, bypassing Python application
+    * Great as reverse proxy and load balancer in front of gunicorn
+
+* Scaling with nginx
+    * Place nginx between the client and server.
+    * nginx can handle SSL, so traffic between it and the client is encrypted while that between nginx and the server are not
+    * Scaling is easy since nginx is a reverse proxy: simply place multiple servers behind nginx
+
+* Bottlenecks: IO-bound vs. CPU-bound
+  * IO bottlenecks arise when your processes are waiting on IO to complete
+    * Solutions:
+      * Concurrent request handlers through multiple threads, processes or green threads
+      * Make IO heave requests async
+  * CPU bottlenecks
+    * Solutions:
+      * Make CPU intensive requests async and offload the CPU heavy tasks to auxiliary threads or processes to keep the server unblocked
