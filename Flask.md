@@ -94,3 +94,10 @@
   * Requests sent to the status URL should continue to return 202 while the background task is still in progress. The response body can include progress updates if desired.
   * After the background task is finished, the status URL should return the response from the task, as it would have been returns by a synchronous version of the request.
   * [Example](https://github.com/miguelgrinberg/flack/commit/0c372464b341a2df60ef8d93bdca2001009a42b50)
+
+* Celery Workers
+  * Sometimes it is desirable to have a fixed pool of workers dedicated to running async tasks.
+  * Celery runs a pool of worker processes that listen for tasks provided by the main process. The processes communicate through a message queue, such as Redis or RabbitMQ.
+  * The `async` decorator can be modified to send tasks to Celery.
+  * To start the celery work processes, use: `./manage.py celery`
+  * [Example](https://github.com/miguelgrinberg/flack/commit/68f6af7f50563c20782cd107e6fa97472c9de971)
