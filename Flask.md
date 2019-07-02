@@ -35,5 +35,12 @@
     * Initialize Flask extensions
     * Register routes through Blueprints
     * Return `app`
-      
   * [Example](https://github.com/miguelgrinberg/flack/commit/96fd46fc81ddf964246e3a21d85ada5b240aac0a#diff-755318665469b093af9d5c8c3e2cb3a1R17)
+* Create an API package
+  * Replacing the API module with a package leaves more space for growth by having one module per resource.
+  * You basically put the initialization code in an `__init__.py` and then use `from . import api`.
+  * [Example](https://github.com/miguelgrinberg/flack/commit/667b0c1537bd2e9f795e75ed088dec82e8696eba)
+* We can continue small refactorings in this manner; some possibilities include:
+  * `models.py` can become a package, with a module per model inside.
+  * The api module can have submodules for different API versions.
+  * The client-side application can be moved to a separate project.
