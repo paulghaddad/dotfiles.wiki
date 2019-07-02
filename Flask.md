@@ -71,6 +71,7 @@
     * Written in C, very fast
     * Ideal to serve static files in production, bypassing Python application
     * Great as reverse proxy and load balancer in front of gunicorn
+  * [Example](https://github.com/miguelgrinberg/flack/commit/a56033368ff067d6b77a9e18c16e63f34a7833a1)
 
 * Scaling with nginx
     * Place nginx between the client and server.
@@ -80,8 +81,16 @@
 * Bottlenecks: IO-bound vs. CPU-bound
   * IO bottlenecks arise when your processes are waiting on IO to complete
     * Solutions:
-      * Concurrent request handlers through multiple threads, processes or green threads
+      * Concurrent request handlers through multiple threads, processes or green threads; putting multiple servers behind nginx, but this is only going to scale until your concurrent heavy requests exceeds the number of servers.
       * Make IO heave requests async
   * CPU bottlenecks
     * Solutions:
       * Make CPU intensive requests async and offload the CPU heavy tasks to auxiliary threads or processes to keep the server unblocked
+
+* Asynchronous HTTP Requests
+  * The requests should start the actual task in the background and return.
+  * The status code in the response should be 202 (Accepted).
+  * The Location header should include a URL where the client can ask for status for the async task
+  * Requests sent to the status URL should continue to return 202 while the background task is still in progress. The response body can include progress updates if desired.
+  * After the background task is finished, the status URL should return the response from the task, as it would have been returns by a synchronous version of the request.
+  * [Example](https://github.com/miguelgrinberg/flack/commit/0c372464b341a2df60ef8d93bdca2001009a42b50)
