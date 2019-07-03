@@ -110,4 +110,5 @@
     * Long-polling
     * WebSocket
     * Socket.IO (long-polling + WebSocket)
-      * [Example](https://github.com/miguelgrinberg/flack/commit/2aa4c643ae0b3b992e1104a6e8db27f7d665d2e0)
+      * [Example of implementing Socket.IO](https://github.com/miguelgrinberg/flack/commit/2aa4c643ae0b3b992e1104a6e8db27f7d665d2e0)
+      * [Example of Celery integration](https://github.com/miguelgrinberg/flack/commit/e998ee00b4e222135bfe75d074d929bd1d8ffee3)
