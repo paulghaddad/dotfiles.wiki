@@ -49,3 +49,16 @@ For example, let's say you wanted to set a new start value for the sequence, you
 ```
 ALTER TABLE people6 ALTER COLUMN id RESTART WITH 10;
 ```
+
+# Trading durability for extra performance
+
+Durability in Postgres is the concept of ensuring that any data-related operations you perform get committed successfully to disk, so that if the server Postgres is running on suddenly restarts or loses power, it can return to the right state later on.
+
+The need for durability can vary depending on your use case or what operations you want to perform. For example, when loading a large data set into a new database, you might trade short term durability for raw performance, whereas if you're running an account ledger in real time, durability is more important than performance!
+
+If you're happy to trade durability for raw performance, temporarily or not, there are several settings you can tweak (in the file shown by SHOW config_file;) to make it happen:
+
+* Turn off the fsync setting to stop Postgres from ensuring all updates are physically written to disk. They will be eventually anyway, but this stops Postgres from making sure.
+* Disable full page writes. This goes hand in hand with fsync to some extent.
+* Set synchronous_commit to 'off' to make transactions be considered successful even before WAL records are written to disk.
+* Increase the checkpoint_segments and checkpoint_timeout options to reduce how often WAL entries get committed to disk.
