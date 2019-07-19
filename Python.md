@@ -1824,6 +1824,12 @@ def test_insert(database):
   database.insert(123)
 ```
 
+To see a list of fixtures in your tests:
+
+```
+pytest --fixtures
+```
+
 ### Parameterized Test Scenarios
 
 ```
