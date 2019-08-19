@@ -87,6 +87,7 @@ Can view with `import this`.
 
 * [PDB Commands](https://docs.python.org/3/library/pdb.html)
   * `where`: the current line of execution to be done, along with the call stack.
+  *  Use the `-i` flag to drop you in a PDB session when running a file.
 
 ## Documentation
 
