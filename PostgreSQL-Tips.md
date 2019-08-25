@@ -97,3 +97,19 @@ VACUUM numbers;
 ```
 
 Re-running pgstattuple at this stage will show no dead rows, but the free_space will jump up.. with table_len remaining the same! The reason for this is that VACUUM will clean up dead rows and convert them into free space (which can be re-used for new rows), but you need to go one step further and use VACUUM FULL if you really want Postgres to rewrite the table and free up that space (though you need to take care of doing that on a production table as it can be very slow and locks the table for the entire time).
+
+# Putting comments on objects in your database
+
+Did you know Postgres supports storing comments against almost anything (such as columns, roles, domains, tables, triggers, and more) in your database? The process is pretty simple.
+
+```
+COMMENT ON [thing] IS 'your comment goes here'
+```
+
+Here's one example of why this is useful.
+
+Let's say you have a database a little like ours. If you use psql and run \dt+ you get a view of the tables in the database along with an (empty) description column:
+
+The 'description' field comes via comments left upon the tables. Let's set one of our own:
+
+This is the absolute most basic example of using comments, but they have a lot more utility (for example, you could give basic descriptions of more complex indexes, triggers, procedures, etc. that will help other people on your project to understand your database). You can learn more in the COMMENT command documentation.
