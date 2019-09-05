@@ -113,3 +113,67 @@ Let's say you have a database a little like ours. If you use psql and run \dt+ y
 The 'description' field comes via comments left upon the tables. Let's set one of our own:
 
 This is the absolute most basic example of using comments, but they have a lot more utility (for example, you could give basic descriptions of more complex indexes, triggers, procedures, etc. that will help other people on your project to understand your database). You can learn more in the COMMENT command documentation.
+
+# Using DISTINCT ON
+
+Where SELECT DISTINCT selects unique values from a column, SELECT DISTINCT ON selects the first rows that can distinctly match a variety of conditions. This is hard to explain in writing alone, so let's try the simplest of examples.
+
+Let's create a table to store temperatures in different locations. In the real world, you'd probably have a time-related column too, but we'll skip it for brevity:
+
+```
+CREATE TABLE temperatures
+  (location TEXT,
+   temp INT);
+   
+INSERT INTO temperatures
+  (location, temp)
+  VALUES
+  ('Springfield', 71),
+  ('Springfield', 74),
+  ('Springfield', 64),
+  ('Springfield', 56),
+  ('Miami', 84),
+  ('Miami', 77),
+  ('Miami', 91);
+```
+
+Now, let's say we want to only get the highest temperature recorded in each location. SELECT DISTINCT ON to the rescue:
+
+```
+SELECT DISTINCT ON(location) * 
+  FROM temperatures
+  ORDER BY location, temp DESC;
+  
+    location | temp
+--------------------
+       Miami | 91 
+ Springfield | 74
+```
+
+If we hadn't used DISTINCT ON we would have got all of the locations and temperatures with the temperatures in descending order. DISTINCT ON(location), however, stripped the results down to the first matching result for each location, netting us the highest temperature for each location.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
