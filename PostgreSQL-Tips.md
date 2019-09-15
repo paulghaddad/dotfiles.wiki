@@ -152,8 +152,43 @@ SELECT DISTINCT ON(location) *
 
 If we hadn't used DISTINCT ON we would have got all of the locations and temperatures with the temperatures in descending order. DISTINCT ON(location), however, stripped the results down to the first matching result for each location, netting us the highest temperature for each location.
 
+# Turning query results into JSON
 
+Did you know that Postgres includes a function for turning query result rows into JSON? It's called row_to_json. Let's create a basic table containing records of two people, along with an array column of 'interests', to play with:
 
+```
+CREATE TABLE people
+  (name text, age int, interests text[]);
+
+INSERT INTO people (name, age, interests)
+  VALUES
+  ('Jon', 12, ARRAY ['Golf', 'Food']),
+  ('Jane', 45, ARRAY ['Art']);
+```
+
+The most basic way to use row_to_json is by using the ROW row constructor like so:
+
+```
+SELECT row_to_json(ROW(name, age, interests)) FROM people;
+
+row_to_json
+-----------------------------------
+{"f1":"Jon","f2":12,"f3":["Golf","Food"]}
+{"f1":"Jane","f2":45,"f3":["Art"]}
+```
+
+We can see that the different types of data in the table (strings, integers, arrays) are reflected in the output, but the column names aren't! Luckily there's a better way to tackle this by using a subquery instead:
+
+```
+SELECT row_to_json(q1) FROM
+  (SELECT * FROM people LIMIT 1) q1;
+
+row_to_json
+-----------------------------------
+{"name":"Jon","age":12,"interests":["Golf","Food"]}
+```
+
+It has no relevance to our example here, but row_to_json has an optional second argument which 'prettifies' the output in certain circumstances – to enable it, you'd use row_to_json(q1, true) in the example query above instead.
 
 
 
