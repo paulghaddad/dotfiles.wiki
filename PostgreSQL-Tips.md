@@ -190,8 +190,30 @@ row_to_json
 
 It has no relevance to our example here, but row_to_json has an optional second argument which 'prettifies' the output in certain circumstances – to enable it, you'd use row_to_json(q1, true) in the example query above instead.
 
+# The enigmatic TABLE command
 
+Given a simple schema:
 
+```
+CREATE TABLE x (id int);
+INSERT INTO x VALUES (10),(20),(30);
+```
+
+`TABLE` lets you quickly see the entire table:
+
+```
+TABLE x;
+  
+ id
+----
+ 10
+ 20
+ 30
+```
+
+It's a bit naive and it doesn't support WHERE or GROUP clauses, but it does support ORDER, LIMIT, and OFFSET.
+
+The main use case, in my opinion? If you want to rapidly look into a table while in psql or a similar tool, TABLE table-name is shorter and less awkward to type than SELECT * FROM table-name
 
 
 
