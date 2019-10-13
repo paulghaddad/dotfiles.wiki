@@ -215,7 +215,23 @@ It's a bit naive and it doesn't support WHERE or GROUP clauses, but it does supp
 
 The main use case, in my opinion? If you want to rapidly look into a table while in psql or a similar tool, TABLE table-name is shorter and less awkward to type than SELECT * FROM table-name
 
+# Shortcuts / variables for your queries in psql
 
+If you're spending some serious time in psql coming up with queries, doing some optimization, or otherwise working on your database, you might find yourself typing the same things over and over, such as putting EXPLAIN ANALYZE before your queries in order to look at their query plans. Rather than typing this out each time, psql lets you define 'variables' which you can use as shortcuts in your queries.
+
+Here's an example using EXPLAIN ANALYZE in particular:
+
+```
+\set ea 'EXPLAIN ANALYZE'
+```
+
+This sets a variable called ea to EXPLAIN ANALYZE and it can be used as simply as this:
+
+```
+:ea SELECT * FROM [...rest of query here]
+```
+
+It's certainly a lot easier to prefix a query with :ea than SELECT ANALYZE. You can also add these to a .psqlrc file if you want them to be defined each time you use psql.
 
 
 
