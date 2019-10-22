@@ -668,7 +668,7 @@ alt = map(lambda x: x**2, filter(lambda x: x % 2 == 0, a))
 x = ['A', 'B', 'C']
 y = ['1', '2', '3']
 
-comp = [x+y for letter in x for number in y]
+comp = [letter+number for letter in x for number in y]
   => ['A1', 'A2', 'A3', 'B1', 'B2', 'B3', 'C1', 'C2', 'C3']
 ```
 
