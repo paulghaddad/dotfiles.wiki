@@ -673,7 +673,7 @@ comp = [letter+number for letter in x for number in y]
 ```
 
 Summary points:
-* List comprehensions are clearer than the `map` and `filter` build-in functions because they don't require extra lambda expressions.
+* List comprehensions are clearer than the `map` and `filter` build-in functions because they don't require extra lambda expressions. (Note: 'map' doesn't automatically produce a list/tuple/set/dict result, instead a map iterable)
 * List comprehensions allow you to easily skip items from the input list, a behavior `map` doesn't support without help from `filter`.
 * Dictionaries and sets also support comprehension expressions.
 
