@@ -1,3 +1,17 @@
+# Tmux Objects
+
+Client - Contains one or more sessions. Recommend only having a single client.
+Session - A named collection of one or more windows.
+Window - A single screen within tmux, similar to tabs in terminal applications. At any given time, a client will be attached to a single window.
+Pane - A portion of a window running a single process, e.g. Vim, zsh, man, etc. Panes can be oriented either vertically or horizontally and resized as needed.
+
+# Sessions
+
+Create session: `tmux new-session -s home`
+Switch sessions: `tmux switch-client -t home`
+Kill session: `tmux kill-session -t session_name`
+Toggle to last session: `<prefix> L`
+
 # Commands
 
 * Swap panes: `<prefix> {`
