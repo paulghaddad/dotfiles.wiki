@@ -31,6 +31,7 @@
 * [Python Libraries](#python-libraries)
 * [Pytest](#pytest)
 * [Organizing Large Programs](#organizing-large-programs)
+* [Good Articles](#good-articles)
 
 ***
 
@@ -1998,3 +1999,7 @@ Testing tips:
 * By importing a package, and then calling the `.__file__` attribute on the package, it will return the `__init__.py` file for the package.
 
 ![Packages vs. Modules](https://github.com/paulghaddad/dotfiles/blob/master/images/python/modules_v_packages.png)
+
+### Good Articles
+
+[Python Itertools](https://realpython.com/python-itertools)
