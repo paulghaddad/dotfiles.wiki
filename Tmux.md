@@ -12,6 +12,11 @@
 * Kill session: `tmux kill-session -t session_name`
 * Toggle to last session: `<prefix> L`
 
+# Interacting with Tmux
+
+* Normally, you just use the tmux executable: `tmux`.
+* If you're in the context of another process, ie Vim, you won't be able to use the normal bind-key to execute Tmux commands. But if you add a colon, you can: `<prefix>:`.
+
 # Commands
 
 * Swap panes: `<prefix> {`
