@@ -233,8 +233,38 @@ This sets a variable called ea to EXPLAIN ANALYZE and it can be used as simply a
 
 It's certainly a lot easier to prefix a query with :ea than SELECT ANALYZE. You can also add these to a .psqlrc file if you want them to be defined each time you use psql.
 
+# Putting multiple LIKE patterns into an array
 
+A simple way to perform arbitary searches over the contents of columns is by using the LIKE clause in your queries. For example, in a table of blog posts, this query could find all posts with a title containing the string `'Java'`:
 
+```
+SELECT * FROM posts WHERE title LIKE '%Java%';
+```
+
+IF you want to create more elaborate queries, things can soon become unwieldy:
+
+```
+SELECT * FROM posts
+WHERE title LIKE '%Java%' OR title LIKE '%Perl%' OR title LIKE '%Python%';
+```
+
+Postgres supports two SQL operators called `ANY` (`SOME` is an alias meaning the same thing) and `ALL` that can be used to perform a single check across a set of values, and we can use this with `LIKE` queries.
+
+`ANY` and `ALL` are more commonly used with subqueries, but we can put multiple LIKE match patterns into an array and then supply this to `ANY` or `ALL` like so:
+
+```
+SELECT * FROM posts
+WHERE title LIKE ANY(ARRAY['%Java%', '%Perl%', '%Python%']);
+```
+
+There's also a way to write array literals in a shorter style, if you prefer:
+
+```
+SELECT * FROM posts
+WHERE title LIKE ANY('{%Java%,%Perl%,%Python%}');
+```
+
+Naturally, while these queries will find any rows where title matches against any of the supplied patterns, you could also use `ALL` to ensure you only get back titles which contain all of the patterns.
 
 
 
