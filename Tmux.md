@@ -17,14 +17,32 @@
 * Normally, you just use the tmux executable: `tmux`.
 * If you're in the context of another process, ie Vim, you won't be able to use the normal bind-key to execute Tmux commands. But if you add a colon, you can: `<prefix>:`.
 
-# Commands
+# Commands for panes
 
+* Split pane horizontally: `<prefix> -`
+* Split pane vertically: `<prefix> \`
+* Resize panes in small increments: `<Shift> arrow`
+* Resize panes in big increments: `<Ctl> arrow`
 * Swap panes: `<prefix> {`
-* Switch sessions using Choose Tree: `<prefix> <ctr> - t`
+* Zoom into/out of pane: `<prefix> z`
+
+# Commands for windows
+
+* Navigate to a specific window: `<ctr> <window-number>`
+* Navigate to the last window: `<ctl> l`
 * Open new window: `<ctr> c`
 * Rename window: `<prefix> ,`
-* Zoom into/out of pane: `<prefix> z`
 * Break pane out into new window: `<prefix> d`
+
+# Commands for sessions
+
+* Break out of a session: `<prefix> d`
+* Switch sessions using Choose Tree: `<prefix> <ctr> t`
+* Switch between two sessions: `prefix L`
+* Use the `tat` command (which is a shell program) to create a new session automatically based on the name of the directory.
+
+# Commands
+
 * Select text in copy mode: v to start selection
 * Yank text in copy mode: y to copy the highlighted/selected text
 
