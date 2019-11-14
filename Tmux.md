@@ -41,8 +41,9 @@
 * Switch between two sessions: `prefix L`
 * Use the `tat` command (which is a shell program) to create a new session automatically based on the name of the directory.
 
-# Commands
-
+# Commands for scrollback
+* Start copy model: `<prefix [`
+  * You can then move around using Vim key bindings, like paging up or searching.
 * Select text in copy mode: v to start selection
 * Yank text in copy mode: y to copy the highlighted/selected text
 
