@@ -1,3 +1,8 @@
+# Basics
+
+* List all commands: `tmux list-commands`
+* List all current key bindings: `tmux list-keys`
+
 # Tmux Objects
 
 * Client - Contains one or more sessions. Recommend only having a single client.
