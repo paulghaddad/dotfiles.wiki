@@ -2,6 +2,7 @@
 
 * List all commands: `tmux list-commands`
 * List all current key bindings: `tmux list-keys`
+* Overlap current key bindings: `<prefix> ?`
 
 # Tmux Objects
 
