@@ -11,17 +11,21 @@
 * Window - A single screen within tmux, similar to tabs in terminal applications. At any given time, a client will be attached to a single window.
 * Pane - A portion of a window running a single process, e.g. Vim, zsh, man, etc. Panes can be oriented either vertically or horizontally and resized as needed.
 
-# Sessions
+# Interacting with Tmux
+
+* Normally, you just use the tmux executable: `tmux`.
+* If you're in the context of another process, ie Vim, you won't be able to use the normal bind-key to execute Tmux commands. But if you add a colon, you can: `<prefix>:`.
+
+# Commands for sessions
 
 * Create session: `tmux new-session -s home`
 * Switch sessions: `tmux switch-client -t home`
 * Kill session: `tmux kill-session -t session_name`
 * Toggle to last session: `<prefix> L`
-
-# Interacting with Tmux
-
-* Normally, you just use the tmux executable: `tmux`.
-* If you're in the context of another process, ie Vim, you won't be able to use the normal bind-key to execute Tmux commands. But if you add a colon, you can: `<prefix>:`.
+* Break out of a session: `<prefix> d`
+* Switch sessions using Choose Tree: `<prefix> <ctr> t`
+* Switch between two sessions: `prefix L`
+* Use the `tat` command (which is a shell program) to create a new session automatically based on the name of the directory.
 
 # Commands for panes
 
@@ -39,13 +43,6 @@
 * Open new window: `<ctr> c`
 * Rename window: `<prefix> ,`
 * Break pane out into new window: `<prefix> d`
-
-# Commands for sessions
-
-* Break out of a session: `<prefix> d`
-* Switch sessions using Choose Tree: `<prefix> <ctr> t`
-* Switch between two sessions: `prefix L`
-* Use the `tat` command (which is a shell program) to create a new session automatically based on the name of the directory.
 
 # Commands for scrollback
 * Start copy model: `<prefix [`
