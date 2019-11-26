@@ -21,7 +21,6 @@
 * Create session: `tmux new-session -s home`
 * Switch sessions: `tmux switch-client -t home`
 * Kill session: `tmux kill-session -t session_name`
-* Toggle to last session: `<prefix> L`
 * Break out of a session: `<prefix> d`
 * Switch sessions using Choose Tree: `<prefix> <ctr> t`
 * Switch between two sessions: `prefix L`
