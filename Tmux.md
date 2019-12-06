@@ -23,7 +23,7 @@
 * Kill session: `tmux kill-session -t session_name`
 * Break out of a session: `<prefix> d`
 * Switch sessions using Choose Tree: `<prefix> <ctr> t`
-* Switch between two sessions: `prefix L`
+* **Switch between two sessions**: `prefix L`
 * Use the `tat` command (which is a shell program) to create a new session automatically based on the name of the directory.
 
 # Commands for panes
@@ -32,7 +32,7 @@
 * Split pane vertically: `<prefix> \`
 * Resize panes in small increments: `<Shift> arrow`
 * Resize panes in big increments: `<Ctl> arrow`
-* Swap panes: `<prefix> {`
+* **Swap panes**: `<prefix> {`
 * Zoom into/out of pane: `<prefix> z`
 
 # Commands for windows
