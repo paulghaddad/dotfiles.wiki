@@ -1667,6 +1667,7 @@ deactivate
 * multi-processing: allows you to run multiple sub-processes from your application, while providing an API that makes them look like threads
 * operator: functions implementing basic Python operators to use as lambda functions
 * os
+* pathlib[https://docs.python.org/3/library/pathlib.html]
 * pprint
 * random
 * re
@@ -1675,9 +1676,11 @@ deactivate
 * shutil: high-level file functions
 * signal: handling POSIX signals
 * sys, tty, termios: system and platform-specific modules
+* tarfile[https://docs.python.org/3/library/tarfile.html]
 * tempfile: creating temporary files and directories
 * threading: high-level threading functionality
 * uuid
+* zipfile[https://docs.python.org/3/library/zipfile.html]
 
 ### tox
 
