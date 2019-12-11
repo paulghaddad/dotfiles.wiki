@@ -54,10 +54,6 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 * [Vim](https://github.com/paulghaddad/dotfiles/wiki/Vim)
 * [Gitsh](https://github.com/paulghaddad/dotfiles/wiki/Gitsh)
 
-## Data Science
-
-* [Python Programming](python-programming)
-
 ## Databases
 
 * [SQL](sql)
