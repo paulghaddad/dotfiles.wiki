@@ -52,3 +52,4 @@
 # Resources
 
 * Scrollback / Copy Mode: http://robots.thoughtbot.com/tmux-copy-paste-on-os-x-a-better-future
+* Cheatsheet: https://gist.github.com/MohamedAlaa/2961058
