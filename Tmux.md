@@ -37,7 +37,7 @@
 
 # Commands for windows
 
-* Navigate to a specific window: `<ctr> <window-number>`
+* Navigate to a specific window: `<prefix> <window-number>`
 * Navigate to the last window: `<ctl> l`
 * Open new window: `<ctr> c`
 * Rename window: `<prefix> ,`
