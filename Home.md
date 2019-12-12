@@ -5,7 +5,7 @@ This wiki has a list of commands and shortcuts for all my workflow tools and doc
 * [Clean Code](https://github.com/paulghaddad/dotfiles/wiki/Clean-Code)
 * [Construx Software Design Course](https://github.com/paulghaddad/dotfiles/wiki/Construx-Software-Design-Course)
 * [Design of Computer Programs Course with Peter Norvig](https://github.com/paulghaddad/dotfiles/wiki/Design-of-Computer-Programs-Course-with-Peter-Norvig)
-* [Object-Oriented Design with Simon Allardice](#Object-Oriented-Programming)
+* [Object-Oriented Design with Simon Allardice](https://github.com/paulghaddad/dotfiles/wiki/Object-Oriented-Programming)
 
 ## Languages
 
