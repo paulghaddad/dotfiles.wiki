@@ -266,17 +266,40 @@ WHERE title LIKE ANY('{%Java%,%Perl%,%Python%}');
 
 Naturally, while these queries will find any rows where title matches against any of the supplied patterns, you could also use `ALL` to ensure you only get back titles which contain all of the patterns.
 
+# See how psql's commands use SQL behind the scenes
 
+When you use psql, you are almost certainly using commands like `\dt` to get a list of tables or `\l` to list tables — but how do they work?
 
+I've tended to think of such commands as 'magic' since it's easy to assume that psql has a view into Postgres that I don't, but under the hood it's actually just issuing SQL queries like any that I might choose to run too. Can we see what these SQL queries are? Yes!
 
+psql has a `ECHO_HIDDEN` variable you can set to show (or 'echo') any SQL queries performed behind the scenes by backslash commands. Set it like so:
 
+```
+\set ECHO_HIDDEN on
+```
 
+Then, see what happens when you run a command like \dl:
 
+```
+=> \l
+    
+********* QUERY **********
+SELECT d.datname as "Name",
+       pg_catalog.pg_get_userbyid(d.datdba)
+         as "Owner",
+       pg_catalog.pg_encoding_to_char(d.encoding)
+         as "Encoding",
+       d.datcollate as "Collate",
+       d.datctype as "Ctype",
+       pg_catalog.array_to_string(d.datacl, E'\n')
+         AS "Access privileges"
+FROM pg_catalog.pg_database d
+ORDER BY 1;
+**************************
+  
+... list of databases follows here as usual ...
+```
 
+If you were to copy and paste this query for yourself, you'd get the very same results that `\l` usually does.
 
-
-
-
-
-
-
+The practical utility of this tip may seem limited at first, but could help provide you with an understanding of how things are represented behind the scenes, and potentially tweak such queries to better suit your own database interrogation needs.
