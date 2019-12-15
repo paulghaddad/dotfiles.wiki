@@ -303,3 +303,19 @@ ORDER BY 1;
 If you were to copy and paste this query for yourself, you'd get the very same results that `\l` usually does.
 
 The practical utility of this tip may seem limited at first, but could help provide you with an understanding of how things are represented behind the scenes, and potentially tweak such queries to better suit your own database interrogation needs.
+
+# See how much space your tables (and indexes!) are taking up
+
+Leaning on a provider's admin system or a DB management tool to show you your total usage is a fine idea, but if you want to quickly grab some numbers from psql, there are some ways to do the same thing with SQL:
+
+```
+SELECT
+   relname AS table_name,
+   pg_size_pretty(pg_total_relation_size(relid)) AS total,
+   pg_size_pretty(pg_relation_size(relid)) AS internal,
+   pg_size_pretty(pg_table_size(relid) - pg_relation_size(relid)) AS external,
+   pg_size_pretty(pg_indexes_size(relid)) AS indexes
+    FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC;
+```
+
+Here we can see how much space a table is taking up in total (if you include both data stored in the table itself and in attached TOAST tables) as well as the indexes for each table.
