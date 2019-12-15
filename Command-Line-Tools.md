@@ -1,5 +1,6 @@
 * [chmod](#chmod)
 * [join](#join)
+* [make](#make)
 * [Pipes](#pipes)
 * [Redirection](#redirection)
 * [screen](#screen)
@@ -24,6 +25,11 @@ chmod +x spell
 The relational database operator that allows you to operate on sets. Examples:
 
 * Join on the first field and report values that are in the first set but not the second: `join -v1 nodup words > errors`
+
+# make
+
+References:
+  * [Basics of makefiles](https://blog.mindlessness.life/2019/11/17/the-language-agnostic-all-purpose-incredible-makefile.html)
 
 # Pipes
 
