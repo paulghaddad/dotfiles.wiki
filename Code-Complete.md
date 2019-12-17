@@ -338,9 +338,29 @@ Because the underlying code will likely change, this will break our client code'
 * While implementation clearly affects code quality, it is interfaces that affect the longevity, extendability, scalability, of a system.
 * It is much better to have excellent interfaces, even more so than great implementation. Most programmers focus more on implementation code, and it would be much better for them to focus on great interfaces followed by great implementation behind those interfaces.
 
+### Cohesion
 
+* Each routine or class should do exactly one thing, and do that thing entirely.
+* Cohesion allows us to chunk our programs in our mind and reduce complexity. We can manipulate a chunk as a whole entity.
+* If a chunk isn't cohesive, our brain has to think of it as a chunk plus some deltas.
+* A difficulty in creating a clear name is often a sign of poor cohesion. If so, back up and really think about the design of the routine and what it's supposed to do.
 
+### Separation of Concerns
 
+* Separate the program into areas of concern.
+* This tends to work best at higher levels of design, such as decomposition into sub-systems. Areas of concern tend to be business rules, UI, database other large area.
+* This tends to be unenforceable through language constructs. But if we program _into_ a language, we can use coding conventions and directory structures to support this.
+* The idea is essentially "divide and conquer". We'll have a high-level view of the system, and then divide it into parts.
+* An example violation would be forms code (which is a UI concern) that has business rules and database calls interspersed throughout. This increases what you have to understand in order to work with a part of the system. Likewise, you shouldn't need to change multiple areas of a program because a business rule changes. This is a cross-cutting concern.
+* A first pass at creating separation of concerns is dividing a program into UI, DB, Business Rules and Graphics. But if you don't create communication rules between the concerns, then every concern will communicate with every other concern in every possible combination. We haven't decreased complexity because you still have to be aware of multiple areas of concern when working on one.
+* Instead, you'll want to set up communication rules to enforce which concern can communicate with which other concerns. For example, the UI can call the Business Rules; the Business Rules can call the DB, etc. This reduces the dependencies between concerns.
+
+### Complexity Management Summary
+
+* It is helpful to understand what role each tool plays in reducing complexity, and use each approach as a heuristic.
+* Understanding them also gives you different options for generating designs.
+* Best way to come up with a good idea is to come up with many ideas.
+* These different approaches give you different things to try.
 
 
 
