@@ -333,19 +333,19 @@ Because the underlying code will likely change, this will break our client code'
 * This is actually business as usual in most projects. If the interface doesn't tell us how to use a class, a natural response is to read the implementation to learn how the class works.
 * Instead, we need to do a much better job of focusing on creating interfaces other programmers can actually use without looking at their implementation. This will make our abstractions stronger and reduce semantic coupling.
 
-### Focus more on interfaces
+## Focus more on interfaces
 
 * While implementation clearly affects code quality, it is interfaces that affect the longevity, extendability, scalability, of a system.
 * It is much better to have excellent interfaces, even more so than great implementation. Most programmers focus more on implementation code, and it would be much better for them to focus on great interfaces followed by great implementation behind those interfaces.
 
-### Cohesion
+## Cohesion
 
 * Each routine or class should do exactly one thing, and do that thing entirely.
 * Cohesion allows us to chunk our programs in our mind and reduce complexity. We can manipulate a chunk as a whole entity.
 * If a chunk isn't cohesive, our brain has to think of it as a chunk plus some deltas.
 * A difficulty in creating a clear name is often a sign of poor cohesion. If so, back up and really think about the design of the routine and what it's supposed to do.
 
-### Separation of Concerns
+## Separation of Concerns
 
 * Separate the program into areas of concern.
 * This tends to work best at higher levels of design, such as decomposition into sub-systems. Areas of concern tend to be business rules, UI, database other large area.
@@ -355,14 +355,64 @@ Because the underlying code will likely change, this will break our client code'
 * A first pass at creating separation of concerns is dividing a program into UI, DB, Business Rules and Graphics. But if you don't create communication rules between the concerns, then every concern will communicate with every other concern in every possible combination. We haven't decreased complexity because you still have to be aware of multiple areas of concern when working on one.
 * Instead, you'll want to set up communication rules to enforce which concern can communicate with which other concerns. For example, the UI can call the Business Rules; the Business Rules can call the DB, etc. This reduces the dependencies between concerns.
 
-### Complexity Management Summary
+## Complexity Management Summary
 
 * It is helpful to understand what role each tool plays in reducing complexity, and use each approach as a heuristic.
 * Understanding them also gives you different options for generating designs.
 * Best way to come up with a good idea is to come up with many ideas.
 * These different approaches give you different things to try.
 
+# Naming
 
+## Overview
+
+This section of the course will talk about:
+* Variable Names
+* Routine Names
+
+The general guideline is to create meaningful names. Naming is a significant part of programming, and naming applies to everything: variables, named constants, enumerated types, routines, classes, etc.
+
+Naming is not only part of code comprehension, but also part of design quality, playing a role in abstraction, encapsulation and information hiding.
+
+## Variable Names
+
+Status variables
+
+* Avoid names like "status", "flag" and other uninformative names that are more about the computer science implementation.
+* Strive to create a name that represents the real-world entity, ie, `data_ready` or `character_type`.
+
+Loop indexes
+
+* Using a variable like `i` instead of `month` represents a missed documentation opportunity.
+* Strive to enable others to just read the code instead of figuring out the code.
+* For example, `i` to `52` could represent weeks or playing cards.
+
+In general, names that are non-specific enough to be used for more than one purpose in a routine are bad names.
+
+Simple, straight-forward and obvious is the goal.
+* Make names as specific as possible.
+* The more obvious, the better.
+* Pushing names toward the real-world (and less technical or CS-like) is often a useful heuristic.
+
+## Routine Names
+
+* Naming is not always naming; sometimes it's design.
+* Let real-world entities drive your naming.
+
+Basic rules:
+* Describe everything the routine does (if if doesn't, it could be a bad name or poor design--then split the routine into multiple routines).
+* Make names of routines as long as necessary.
+* Meaningless or vague verbs are warnings. Examples like `calc`, `handle_calc`, `perform_service`, or `handle_input` indicate the programmer needs to think deeper about the specific thing the routine does.
+* Push names to a level of abstraction needed to hide implementation details.
+
+## Routine Names: Example
+
+For example, a name like `get_next_link` does not hide its implementation. A better name is `get_next_employee`. If the underlying implementation changes to an array, we don't need to change the name at all. This is why naming is so important. A better name can actually stop the ripple effect of a change and does a better job of information hiding.
+
+* The abstraction is better.
+* Hides a more important "secret" than the syntax of pointer operation.
+* It's closer to the business problem than the computer science solution.
+* A different name is actually a better design.
 
 
 
