@@ -414,7 +414,16 @@ For example, a name like `get_next_link` does not hide its implementation. A bet
 * It's closer to the business problem than the computer science solution.
 * A different name is actually a better design.
 
+## Naming Conventions
 
+* Goal is to establish patterns for common operations to avoid accidental complexity, such as getting an id.
+  * `dependent.get_id()`
+  * `supervisor()`
+  * `employee.id.get()`
+  * `candidate.id`
+* This is an example of needless variability: when we do similar things in different ways, when they don't have to be.
+* The same issue happens in abbreviations: put emphasis on read-time convenience.
+* If you don't establish conventions, you'll use all possible conventions.
 
 
 
