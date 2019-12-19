@@ -425,6 +425,42 @@ For example, a name like `get_next_link` does not hide its implementation. A bet
 * The same issue happens in abbreviations: put emphasis on read-time convenience.
 * If you don't establish conventions, you'll use all possible conventions.
 
+# Technical Debt
+
+## Overview
+
+Definition: A design or construction approach that is expedient in the short-term but that creates a technical context in which the same work will take longer or cost more to do later than it would cost to do now.
+
+## The Business View vs. the Technical View
+
+The Business view:
+
+Reasons to take on technical debt:
+
+* Shorten time to market
+* Preserve startup capital
+* In general: delay development expense
+
+The Technical view:
+
+Reasons to **not** take on technical debt:
+* It creates a vicious circle:
+  * it usually starts when we're behind schedule
+  * we take on the debt
+  * It reduces productivity
+  * less time for new features
+  * leading to being further behind schedule
+
+* The business tends to be optimistic about the benefit of taking on the debt and the costs of carrying the debt.
+* The technical staff feels the opposite.
+* The truth is usually in the middle.
+* The technical debt metaphor is a good starting point to have constructive discussions and the relative tradeoffs of the decision to take on debt.
+
+Reasons to discuss technical debt:
+* Helps to educate engineers about business decision-making.
+* Helps to educate the business about technical decision-making.
+* Raises awareness and transparency of an issue that is often ignored.
+* Allows technical debt to be managed more explicitly.
 
 
 
