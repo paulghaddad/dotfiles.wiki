@@ -462,8 +462,18 @@ Reasons to discuss technical debt:
 * Raises awareness and transparency of an issue that is often ignored.
 * Allows technical debt to be managed more explicitly.
 
+## Short-Term vs. Long-Term Technical Debt
 
+This is one of the main distinctions.
 
+Short-term debt: We take on the debt with the expectation that we will pay off the debt in the short-term. This _may_ be okay if we in fact follow through. Examples include skipping unit tests to ship something or violating coding standards to get out a hotfix.
 
+Long-term debt: Expectation is there is a strategic reason for taking on debt that will be paid off over the long-term. We should be getting a return from doing this that's higher than the cost to pay it off. It's difficult to find examples of long-term technical debt. Perhaps a decision that favors the current release instead of a second release years later.
 
+## Intentional vs. Unintentional Technical Debt
 
+Unintentional debt occurs despite our best efforts to write clean, quality code and designs. Examples include a junior developer writing bad code and not detecting it or a major design strategy turns out poorly. Another example is one company taking over another with technical debt, and now you own it. Another common one is a comprehensive refactoring that goes sideways and have to go backwards. 
+
+**If you don't have a significant business reason for a large-scale refactoring, it is almost always best not to do it.**
+
+Sometimes we take our best shot and it doesn't turn out as planned.
