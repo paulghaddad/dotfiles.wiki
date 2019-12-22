@@ -477,3 +477,24 @@ Unintentional debt occurs despite our best efforts to write clean, quality code 
 **If you don't have a significant business reason for a large-scale refactoring, it is almost always best not to do it.**
 
 Sometimes we take our best shot and it doesn't turn out as planned.
+
+## Consider the debt's interest rate
+
+* We want to look at the relationship between the cost to pay off the debt vs. the impact of paying it off. For example, if we have a high impact and low cost, we'll probably want to pay it off. If it's the opposite, where the impact is low and the cost high, we'll likely never pay off the debt. Then there's the area in the middle where we'll need to apply judgement.
+* Pay off high-interest debt before low-interest debt.
+
+## Categories of technical debt
+
+* Unintentional Debt: Debt incurred unintentionally due to low quality work.
+  * Honest mistakes
+  * Careless mistakes
+
+We should strive to never take on unintentional debt as much as it's possible to avoid it. There is no business benefit for it.
+
+* Intentional debt: debt incurred on purpose.
+  * Short-term: usually incurred reactively for tactical reasons.
+    * Focused short-term debt: Individually identifiable shortcuts (like a car loan, ie, partial implementation of a class)
+    * Unfocused short-term debt: Numerous tiny shortcuts (like credit card debt, ie, not following the coding standard)
+  * Long-term: Usually incurred proactively for strategic reasons. We need to have a good business reason to take this on.
+
+There are only two categories of "good" technical debt: Focused short-term debt and Long-term debt.
