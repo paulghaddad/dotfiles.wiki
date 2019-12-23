@@ -498,3 +498,26 @@ We should strive to never take on unintentional debt as much as it's possible to
   * Long-term: Usually incurred proactively for strategic reasons. We need to have a good business reason to take this on.
 
 There are only two categories of "good" technical debt: Focused short-term debt and Long-term debt.
+
+## Technical Debt Decision Making
+
+* We're only talking about technical debt when we have at least two options. One that's the "clean" or purist option, and the other that's quick and dirty, and that has "interest payments."
+* You should always consider a third option, one that's quick and dirty, but that also has no interest payments. This allows us some flexibility to pay off the debt since there's no high, ongoing interest payment.
+
+## Tracking Technical Debt
+
+* All good debt can be tracked and there are a variety of ways to do so, from logging it as a defect to putting it in the backlog.
+* The key is that it must be tracked.
+
+## Good and bad reasons to pay down debt
+
+* Good reasons are normally based on business need or benefit. Find some way to explain in business terms why the debt should be paid down instead of technical reasons.
+* Be wary of unfocused refactoring or re-architecting work, which tend to fail.
+* Bad reasons are normally technical sounding. They are unlikely to be accepted by the business.
+* Some debt reduction can be planned into the normal work flow, and is part of doing your job well, and shouldn't need justification. You don't need permission to do your job well. The business likely expects this.
+
+## Approaches to paying down technical debt
+
+* Do a debt reduction iteration immediately following a release (helps on short-term debt). If you have frequent releases, like daily, then just pick a point in time, such as once a week or once a month. We do not want to continually push it out.
+* Individuals rotate through debt-reduction duty.
+* Amortize small debt payments into each iteration. The business likely expects some ongoing effort to keeping the system in good shape and doesn't require permission. Above a certain threshold requires a discussion.
