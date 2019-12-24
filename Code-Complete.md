@@ -521,3 +521,44 @@ There are only two categories of "good" technical debt: Focused short-term debt 
 * Do a debt reduction iteration immediately following a release (helps on short-term debt). If you have frequent releases, like daily, then just pick a point in time, such as once a week or once a month. We do not want to continually push it out.
 * Individuals rotate through debt-reduction duty.
 * Amortize small debt payments into each iteration. The business likely expects some ongoing effort to keeping the system in good shape and doesn't require permission. Above a certain threshold requires a discussion.
+
+# Code-Level Optimization
+
+## Reasons to be defensive about code-level optimization
+
+What is it? It's "Semantic Preserving Transformations" of the program at the detailed coding level motivated by the desire to improve performance. In other words, we're not changing the inputs or outputs, but rather how the program transforms the input to the output.
+
+It is not algorithm selection, but rather changes at the statement level intended to improve performance or reduce resource usage.
+
+These optimizations must be made with a defensive-programming mindset because most optimizations don't actually achieve their purpose or actually decrease performance.
+
+A very small part of most programs are responsible for most performance issues. Only 3% of code is responsible. **Make it right before making it fast--maybe.**
+
+Reasons to be defensive with these optimizations:
+* It has an adverse effect on complexity and code quality. The former which is our main imperative to reduce.
+* Great example of adding accidental complexity. Not an attribute of the problem and entirely part of the solution.
+
+## Defensive approach to code-level optimization
+
+1. Write initial code emphasizing simplicity, readability, maintainability, modularity, etc.
+
+If the performance is then not satisfactory (and most programs won't pass this test):
+
+2. Measure performance hot-spots. We don't guess.
+3. Perform semantic-preserving transformations _one at a time_.
+4. Measure the impact of each transformation, and back out the 2/3 of transformations that don't work or don't work well enough.
+5. Repeat until done in a targeted and disciplined way.
+
+## McConnell's One Rule of Code Optimization
+
+**You have to measure to know.**
+
+First corollary: If you haven't measured, you don't know.
+Second corollary: If you think you know, and you still haven't measured, you still don't know.
+
+## Code Optimization is Counterintuitive
+
+See examples in Chapter 26 of Code Complete.
+
+
+
