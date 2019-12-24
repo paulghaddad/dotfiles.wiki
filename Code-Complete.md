@@ -560,5 +560,10 @@ Second corollary: If you think you know, and you still haven't measured, you sti
 
 See examples in Chapter 26 of Code Complete.
 
+## Conventional Wisdom is Wrong
 
+## Do Good Coding Practices Adversely Affect Performance?
 
+* This is conventional wisdom that is not true, and normally, false.
+* It is not worth writing less clear code for the hopes of improving performance, unless you're willing to measure the affect.
+* You cannot predict the effects of one style vs. another, such as using large number of small functions vs. a small number of large functions. Often the conventional wisdom is wrong for reasons you can predict. Always focus first on readability.
