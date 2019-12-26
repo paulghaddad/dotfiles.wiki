@@ -690,3 +690,41 @@ Ways to reduce this lag:
 ## The Principle Extends Beyond Coding
 
 * Requirement inspections
+* UI Prototyping
+* Architecture inspections
+* Architecture Proof of Concept
+  * Spikes in general - these are highly recommended
+* Putting the work in front of customers
+* Frequent releases
+
+## Single Stepping
+
+* As soon as we finish writing code, we go into our debugger and watch the code execute line by line.
+* Excellent to do with unit tests
+* Form of self-review; be on the lookout for anything unanticipated.
+* We should have expectations of how the code should execute in our minds and be on the lookout for anything that differs.
+
+# High-Quality Routines
+
+* If we ever catch ourselves choosing to gloss over code because it's too complicated, that's a big warning sign. We must step back and improve it.
+* Document in code whenever possible.
+* Use a boolean routine to create the smallest, useful routine for a particular purpose.
+* Copy and paste is a design error. Anytime we find ourselves doing this is an opportunity to properly factor our code.
+
+Valid reasons for creating a routine:
+* Avoid duplication
+* Reduce complexity
+* Increase readability
+* Hide sequences
+* Hide pointer operations
+* Improve portability
+* Simplify complicated boolean tests
+* Isolate complexity
+* Hide implementation details
+* Limit effects of changes to stop rippling effects of changes
+* Hide global data
+* Make central points of control
+* Facilitate reusable code, especially forward-looking reuse (speculative requirements)
+* Support debugging
+* Entry point for testing (ie, to bypass the UI)
+* Subbing out incomplete functionality
