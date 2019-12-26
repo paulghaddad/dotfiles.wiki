@@ -672,3 +672,21 @@ Situations that call for asserts:
 
 1. Putting code that needs to be executed in production in an assertion. An assertion should never include side effects.
 2. Confusing assertions with error processing. Assertions should be thought of as specialized comments, whereas error processing should be thought of as code. As yourself if you can replace the assertion or error with a comment to distinguish the two.
+
+# Defect Detection Gap
+
+## Minimize the gap between defect insertion and detection
+
+* This is a key principle, and assertions have a role here.
+* Defects are a function of the number of hours we work. What's not a constant is how quickly we remove them. On most projects, defect detection occurs after a significant lag after insertions, especially at the start of a project after a large amount of code has been written. This gap represents a hidden pool of latent defects that introduce uncertainty and issues. Then we have to fix them reactively and this often puts projects behind.
+* On a well-run project, defect detection activities run closely behind detect insertion activities. This reduces uncertainty and issues that crop up down the line. Additionally, the costs of defects caught early are much smaller because they have less interaction effects.
+
+Ways to reduce this lag:
+* Assertions
+* Unit tests, especially using TDD (this creates the smallest gap possible)
+* Pair programming
+* Single-stepping the code through a debugger
+
+## The Principle Extends Beyond Coding
+
+* Requirement inspections
