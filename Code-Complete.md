@@ -629,3 +629,46 @@ The error processing options from the previous section are on a spectrum from mo
 * Error processing has system-wide construction implications (25%-75%).
 * It also has system-wide performance implications (for robustness and correctness).
 * Error processing is an architectural decision; you don't want to handle these decisions on a case-by-case basis. This is a major contributor to accidental complexity. We need to standardize the approaches to take instead of having needless variability.
+
+# Assertions
+
+## Overview
+
+The assertions we're talking about here are those in the main program, not unit tests. They take the form:
+
+```
+assert condition, error text
+```
+
+and they are always expected to be true.
+
+* Assertions document the design assumptions the routine or class is based on.
+* Always consider using an assertion when you're thinking of documenting a design assumption in a comment. Assertions are better.
+* Assertions document conditions that are true 100% of the time. This is different than error conditions, which we expect to crop up every now and then.
+* If an assertion fails, the corrective action is to change the code.
+* Conceptually, assertions are a development aid, they shouldn't be used in production software.
+* They are normally compiled-in for development; compiled-out for production.
+
+## The role of assertions
+
+* Especially useful in Design by Contract.
+* Design by Contract consists of:
+  * Preconditions: Promises the calling routine makes to the called routine, ie, 0 will never be passed as an input; the list passed in is already sorted.
+  * Postconditions: Promises the called routine makes to the calling routine, the things the calling routine can count on.
+* Asserts are used to enforce these promises.
+* Asserts are used for correctness, not robustness. Error handling tend towards robustness.
+
+Situations that call for asserts:
+* Large programs
+* Complex programs
+* Large team
+* Geographically-distributed teams
+* Long-lived codebases
+* High-reliability requirements
+
+* They are a defensive technique to prevent others from using your code incorrectly.
+
+## Two Common Assertion Mistakes
+
+1. Putting code that needs to be executed in production in an assertion. An assertion should never include side effects.
+2. Confusing assertions with error processing. Assertions should be thought of as specialized comments, whereas error processing should be thought of as code. As yourself if you can replace the assertion or error with a comment to distinguish the two.
