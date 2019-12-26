@@ -614,3 +614,18 @@ Role of Error Processing
   * Real systems shouldn't use these approach in all areas
 * Shutdown
   * The best option is critical applications
+
+## A Key Error-Processing Decision: Correctness vs. Robustness
+
+* Correct: never returning an incorrect result, even if a result isn't returned at all. It is better to return no result than an inaccurate result.
+* Robust: always returning a result, even if it is sometimes inaccurate.
+
+Safety-critical applications favor correctness while consumer applications favor robustness. And some have a mixture of both.
+
+The error processing options from the previous section are on a spectrum from more robust (ie, using a neutral value) to correct (ie, shutting down).
+
+## The importance of error processing
+
+* Error processing has system-wide construction implications (25%-75%).
+* It also has system-wide performance implications (for robustness and correctness).
+* Error processing is an architectural decision; you don't want to handle these decisions on a case-by-case basis. This is a major contributor to accidental complexity. We need to standardize the approaches to take instead of having needless variability.
