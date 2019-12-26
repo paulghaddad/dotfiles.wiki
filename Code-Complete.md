@@ -570,4 +570,47 @@ See examples in Chapter 26 of Code Complete.
 
 # Error Processing
 
-## 
+## Error Processing Situations and Decisions
+
+Situations calling for error processing:
+* Input values that are out of range
+* Input values of the wrong type
+* Input values that are incomplete (missing one of the values we expect)
+* Input values that are inconsistent with each other (ie, functions for triangles)
+* Input values that are unusual
+* Input values that are undefined
+* Input values that are excessive (denial attacks)
+
+Error processing decisions
+* We must answer the following questions:
+  * What does the program do with bad input values?
+  * Do you need to handle every conceivable error, or just the common ones? It depends on the type of application you're building.
+  * What parts of the program are responsible for doing the error processing?
+  * What language mechanisms do you use to implement the error processing?
+  * Should all errors be handled the same way?
+  * Should all parts of the program handle errors the same way?
+  * Are these coding decisions, design decisions or architectural decisions? There should be guidance; most common is lassez-faire.
+
+## How much of the system's code exists to handle errors?
+
+Role of Error Processing
+* 25-75% of a typical system's code exists to implement the answers to the questions above.
+* The key point is that a significant part of building a program is writing the error-handling code. This contributes much of the complexity that we introduce to our system.
+ 
+## Error Processing Options
+
+* Return a neutral value
+* Substitute the next piece of valid data
+* Return same answer as last time
+* Use the closest legal value
+* Log a warning message
+* Return an error code
+  * This is an architectural decision that error processing is not handled at a low level, instead error information is passed through calling hierarchies.
+  * Don't just program "into" a language, make the decision and then program in a language.
+* Call an error processing routine
+  * Introduces coupling
+* Print/display an error message
+  * Implies errors are handled locally
+  * Real systems shouldn't use these approach in all areas
+* Shutdown
+  * The best option is critical applications
