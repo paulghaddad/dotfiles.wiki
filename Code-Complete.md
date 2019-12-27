@@ -779,3 +779,23 @@ Take a look at the handout of sources of change.
 * Use simple routines that perform simple, small functions.
 * Keep unrelated operations separate
 * Separate code for general functionality from specialized functionality
+
+# Teamwork is Communication
+
+## Who are you writing code for?
+
+* Writing code for the computer is a given.
+* Writing code that others can understand is the true mark of a professional programmer. This is the mindset to go after once you get beyond mastering the syntax of programming.
+
+## Program layout as communication
+
+* Layout your program to help the human reader.
+* The visual layout of the code should reflect the logical layout of the code.
+
+## Programming as a communication activity
+
+* There are typically 10 generations of maintenance programmers that ultimately work on a piece of code.
+* 50-60% of their time is spent just reading to understand what the code does.
+* Thus, the principles of creating simple and readable code pays dividends for the life of a piece of code.
+* Code reading is where we get the majority of our efficiency gains by writing good code.
+
