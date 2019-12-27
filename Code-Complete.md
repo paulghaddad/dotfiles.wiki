@@ -728,3 +728,54 @@ Valid reasons for creating a routine:
 * Support debugging
 * Entry point for testing (ie, to bypass the UI)
 * Subbing out incomplete functionality
+
+# Pseudocode Programming
+
+## The Pseudocode programming process
+
+1. Write each step of the process in English in comments (focus on the what and not the how)
+2. Review the pseudocode and look for improvements
+3. Fill in the code below each comment
+  * You may need to apply the process recursively (needed because the "how" from step 1 expands to the "what")
+4. keep the pseudocode as comments
+
+## Advantages of this process
+
+* Easier to code initially--particularly if you have coder's block
+* Easier to review
+* Results in better organized code
+* Automatic comments
+* Easier to resume work when interrupted
+* Fewer errors because it forces you to think about the design before coding. There's less investment in what you've done so you're more likely to change the design if necessary.
+
+# Anticipating Change
+
+## Sources of Change
+
+* One characteristic of great designers is their ability to anticipate change, and then do something about it, which is a separate point.
+
+Sources:
+* Hardware dependencies
+* File formats
+* Inputs and outputs
+* Nonstandard language features
+* Difficult design and implementation areas
+* Global variables
+* Implementation of specific data structures
+* Business rules
+* Sequences of which items will be processed
+* Items just barely left out from the last release
+* Features planned for the next version
+
+Take a look at the handout of sources of change.
+
+## General Techniques for Anticipating Change
+
+* Use abstract interfaces
+* Use named-constants for data structure changes
+* Use late binding strategies
+* Use table-driven techniques
+* Use routines instead of duplicating code. Much easier to change something in one place.
+* Use simple routines that perform simple, small functions.
+* Keep unrelated operations separate
+* Separate code for general functionality from specialized functionality
