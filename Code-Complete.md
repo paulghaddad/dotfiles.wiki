@@ -812,3 +812,5 @@ Effective:
 * Description of the code's intent
 * Information that cannot be put in the code itself, ie links to references
 * Overview or introduction to the code
+
+Always ask yourself, "Who are you writing the code for?"
