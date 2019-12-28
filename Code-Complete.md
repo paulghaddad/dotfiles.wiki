@@ -799,3 +799,16 @@ Take a look at the handout of sources of change.
 * Thus, the principles of creating simple and readable code pays dividends for the life of a piece of code.
 * Code reading is where we get the majority of our efficiency gains by writing good code.
 
+## Effective vs. Ineffective Comments
+
+Ineffective:
+* Repeat of the code
+* Explanation of the code
+* Maintenance comments - ie, when a bug on a line was fixed; belongs in version control commit comment
+
+Effective:
+* Marker in the code - ie FIXME, TODO - only okay temporarily and if they are standardized so you can search for it
+* Summary of the code
+* Description of the code's intent
+* Information that cannot be put in the code itself, ie links to references
+* Overview or introduction to the code
