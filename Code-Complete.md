@@ -855,3 +855,34 @@ Most debugging is easy if we follow the scientific approach. However, sometimes 
 * Ask if it's a test data error. Make sure your test data matches what's in production and has the same assumptions.
 * Avoid defects in the first place by writing good code, using defensive programming practices and strive for simplicity.
 
+## Tips for Fixing Defects
+
+* Understand the root cause and not the symptom of the problem before fixing it.
+* Understand the surrounding program and context around the problem, and not just the problem itself. This will help prevent introducing another error.
+* Confirm the error diagnosis. Your hypothesis needs to explain both when the error occurs and when it does not.
+* Relax.
+* Make sure you're able to get back to the last stable state of the code by committing often when fixing the defect.
+* Make one change at a time to avoid destabilizing the code and introducing another error.
+* Check your fix
+* Run the tests
+* Commit and run build
+* Check for similar errors elsewhere
+
+## Brute Force Debugging
+
+* This is a debugging approach that you know will work but is time consuming.
+* Make sure you set a time to do an adhoc debugging process before shifting to brute force debugging. Don't be stubborn and don't avoid brute force approaches. Be aware of doing debugging for too long before shifting to better approaches.
+* Make a list of things to try.
+
+## Examples of brute force debugging
+
+* Throw away the section of code and redesign/rebuild it from scratch. You'll probably have lessons to use from debugging the original code.
+* Compile with full debugging information.
+* Set the warning levels at the most picky level.
+* Break on every exception.
+* Strap on a unit test harness. Can separate whether the problem is a single routine or an interaction with other parts of the code.
+* Step through a loop 150 times to get the error.
+* Instrument the code with print statements.
+* Replicate the end user's full machine configuration.
+* Perform a full design or code review to the problematic section of code.
+* Integrate code in small pieces and test each to confirm it works. Back up if necessary.
