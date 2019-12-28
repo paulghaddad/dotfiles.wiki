@@ -812,3 +812,46 @@ Effective:
 * Description of the code's intent
 * Information that cannot be put in the code itself, ie links to references
 * Overview or introduction to the code
+
+# Debugging
+
+## The Scientific Method of Debugging
+
+Popular approach: Debugging by superstition
+* Just guess what the error is
+* Don't waste time trying to understand the problem
+* Fix the error with the most obvious fix
+
+Debugging by superstition is a terrible approach and is the reason for much bad code.
+
+Contrast this with the scientific method of debugging:
+
+1. Stabilize the error by making it reproducible.
+2. Locate the source of the error, the actual root cause.
+3. Fix the error at the root cause
+4. Review the fix with your brains, and then test it with the computer
+5. Learn from the error
+  * Look for similar errors. Was the error copied elsewhere?
+  * Do a root cause analysis: could you have used an assert or other programming technique to avoid the error and detect it sooner?
+
+## Tips for finding defects
+
+Most debugging is easy if we follow the scientific approach. However, sometimes that doesn't even surface the error. In that case, a checklist of tips is greatly helpful.
+
+* Use all the data available to make your hypothesis. Your hypothesis must explain all the cases you're seeing.
+* Refine the test cases that produce the error. Using an binary search with the inputs that do or don't produce the error.
+* Try to reproduce the error in several different ways. Triangulate on the error.
+* Use the results of negative tests, those that _don't_ produce the error. They provide big hints because they provide cases of when the code actually works.
+* Narrow the suspicious part of the code. Again, using binary search is a good process.
+* Expand the suspicious part of the code. Sometimes you are so confident that the error is in a certain area and the answer lies outside. We can sometimes get blinders.
+* Be suspicious of routines that have had errors before. There are modules and routines that can account for the majority of errors (80/20 principle).
+* Check code that recently changed. Use version control to narrow down the search space. Using continuous integration greatly helps support this.
+* Check for common errors that you're prone to making.
+* Talk to someone else about the problem.
+* Take a break from the problem. Harness the power of your subconscious mind.
+* Bring up the code in the debugger.
+* Read any compiler or interpreter warnings. Turn warning levels up.
+* If after a long time of searching, ask if it's a design error (mismatch or bad design) at a higher-level.
+* Ask if it's a test data error. Make sure your test data matches what's in production and has the same assumptions.
+* Avoid defects in the first place by writing good code, using defensive programming practices and strive for simplicity.
+
