@@ -42,3 +42,16 @@
 ### JavaScript Foundations Sprint Challenge
 
 [Challenge](https://github.com/paulghaddad/Sprint-Challenge--JavaScript)
+
+# Computer Science
+
+## C Programming Topics
+
+### Introduction To C
+
+* describe and use header files, basic types, arrays, strings, flow control, and functions in C
+* describe how a computer’s memory model works and how pointers relate to this memory model in C
+* utilize pointers appropriately in order to work with dynamic memory
+* use structs to create more complex composite types in C
+
+[Project](https://github.com/paulghaddad/Intro-to-C)
