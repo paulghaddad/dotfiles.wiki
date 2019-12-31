@@ -6,6 +6,28 @@
 
 # Web Fundamentals
 
+## User Interface
+
+### User Interface II
+
+* identify and use all properties in the box model
+* use CSS display properties to build user interface
+* implement a CSS reset and understand why it’s important for cross browser development
+
+[Project](https://github.com/paulghaddad/User-Interface)
+
+### User Interface III
+
+* describe and understand that flexbox is a module
+* demonstrate understanding of flex container properties in flex box
+* demonstrate understanding of flex item properties in flexbox
+
+[Project](https://github.com/paulghaddad/UI-III-Flexbox)
+
+### User Interface and Responsive Web Sprint Challenge
+
+[Challenge](https://github.com/paulghaddad/Sprint-Challenge--User-Interface)
+
 ## JavaScript Fundamentals
 
 ### JavaScript I
