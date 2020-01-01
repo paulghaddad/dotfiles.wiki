@@ -67,6 +67,36 @@
 
 # Computer Science
 
+## Computer Architecture
+
+### Computer Architecture: Basics, Number Bases
+
+* describe the functional components of a CPU
+* convert between and understand decimal, binary, and hexadecimal
+
+### Computer Architecture: Bitwise Operations
+
+* perform basic bitwise operations
+
+### Computer Architecture: The System Stack
+
+* describe the CPU stack and how it’s useful
+* describe how interrupts work and why they’re useful
+
+### Computer Architecture: Subroutines, CALL/RET
+
+* describe how the CPU handles subroutines
+
+[Project](https://github.com/paulghaddad/Computer-Architecture-1)
+
+### Sprint Challenge
+
+* Convert a variety of number between binary, decimal, and hex
+* Answer basic questions about computer architecture
+* Extend the LS-8 Emulator to support conditional branching
+
+[Project](https://github.com/paulghaddad/Sprint-Challenge--Computer-Architecture)
+
 ## C Programming Topics
 
 ### Introduction To C
