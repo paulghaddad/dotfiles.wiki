@@ -8,6 +8,17 @@
 
 ## User Interface
 
+### User Interface I
+
+* describe and use semantic HTML tags to markup content
+* demonstrate the use of CSS selectors to style markup
+* demonstrate CSS specificity and inheritance to create and update styles
+
+[Project 1](https://codepen.io/lambdaschool/pen/vaKejB)
+[Project 2](https://codepen.io/lambdaschool/pen/vaXWWG/?editors=0100)
+
+
+
 ### User Interface II
 
 * identify and use all properties in the box model
@@ -27,6 +38,42 @@
 ### User Interface and Responsive Web Sprint Challenge
 
 [Challenge](https://github.com/paulghaddad/Sprint-Challenge--User-Interface)
+
+## Advanced CSS
+
+### Responsive Design I
+
+* describe the differences in fixed, fluid, adaptive, and responsive layouts
+* demonstrate knowledge of media queries by correctly implementing them in a project
+* build responsive layouts using an effective approach
+
+[Project](https://github.com/paulghaddad/responsive-web-design-I)
+
+### Responsive Design II
+
+* describe and use responsive units to create a fully responsive website
+* describe why responsive design impacts accessibility
+
+[Project](https://github.com/paulghaddad/portfolio-website)
+
+### Preprocessing I
+
+* install Node, Yarn, LESS, and less-watch-compiler on Windows (if needed)
+* install Node, Yarn, LESS, and less-watch-compiler on Mac (if needed)
+* implement variables, mixins, nesting, nested at-rules in LESS
+
+[Project](https://github.com/paulghaddad/Preprocessing-I)
+
+### Preprocessing II
+
+* create parametric mixins, use functions, and incorporate escaping
+* create a master LESS file and use importing to create a project.
+
+[Project](https://github.com/paulghaddad/Preprocessing-II)
+
+### Advanced CSS Sprint Challenge
+
+[Project](https://github.com/paulghaddad/Sprint-Challenge--Advanced-CSS)
 
 ## JavaScript Fundamentals
 
