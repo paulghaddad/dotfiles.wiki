@@ -65,6 +65,47 @@
 
 [Challenge](https://github.com/paulghaddad/Sprint-Challenge--JavaScript)
 
+# Web Applications I
+
+## Applied JavaScript
+
+### DOM I
+
+* explain what the DOM is, and how it relates to an html page
+* use DOM selectors, and describe the differences in the behavior of each
+* use different properties and methods to manipulate a selected element
+* create a new element, manipulate it, and add it to the DOM
+
+[Project](https://github.com/paulghaddad/DOM-I)
+
+### DOM II
+
+* explain what events are in the browser window, and how event listeners can listen for those events.
+* add event listeners and event handlers to elements
+* recognize event propagation and the method used to prevent it
+
+[Project](https://github.com/paulghaddad/DOM-II)
+
+### Components I
+
+* describe what a component is and identify different parts of a component
+* write a function that utilizes createElement and returns a new DOM element
+* iterate over a list of data creating a new component for each item and attaching that component to the DOM
+
+[Project](https://github.com/paulghaddad/Newsfeed-Components)
+
+### Components II
+
+* understand and utilize asynchronous Javascript and Promises
+* understand HTTP requests and get data from a server using axios
+* iterate over a list of data received from a server, creating a set of components and adding them to the DOM
+
+[Project](https://github.com/paulghaddad/github-usercard)
+
+### Applied JavaScript Challenge
+
+
+
 # Computer Science
 
 ## Computer Architecture
