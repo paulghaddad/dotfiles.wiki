@@ -151,7 +151,48 @@
 
 ### Applied JavaScript Challenge
 
+## Intro to React
 
+### React Components and Component State
+
+* describe ReactJS and the problems that it tries to solve
+* explain what components are and how they work in React
+* explain what state is in web applications and demonstrate how to make a React component stateful
+* change the state of the component with a click listener
+
+[Project](https://github.com/paulghaddad/react-american-football-scoreboard)
+
+### Composing React Components and Passing Data Via Props
+
+* use JavaScript modules to export and import components
+* describe props and how data flows in a React application
+* demonstrate the ability to compose React components to build out a UI
+* pass props as dynamic data to a React component
+
+[Project](https://github.com/paulghaddad/lambda-calculator)
+
+### Component Side Effects
+
+* explain what side effects are in React components
+* demonstrate how to sync side effects with state and props using the effect hook
+* fetch data from an API using the effect hook
+* demonstrate how to clean up side effects in the effect hook
+
+[Project](https://github.com/paulghaddad/nasa-photo-of-the-day)
+
+### Advanced Styling Techniques
+
+* bootstrap a React application with Create React App
+* understand how to style React components using Reactstrap
+* use styled-components to add functional styles to their React Components
+
+[Project](https://github.com/paulghaddad/nasa-photo-of-the-day)
+
+### Sprint Challenge - React Wars
+
+This project will have you consuming a list of data from a server that we’re pulling in. The idea is to build out the proper components in order to get this list of data rendered to the screen using ReactJS and styling your app to be presentable.
+
+[Challenge](https://github.com/paulghaddad/Sprint-Challenge-React-Wars)
 
 # Computer Science
 
