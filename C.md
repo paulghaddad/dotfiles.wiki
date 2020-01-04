@@ -101,3 +101,54 @@ Note when evaluating conditions in such statements:
 Also, all scalars have a truth value
 
 ![](https://github.com/paulghaddad/dotfiles/blob/master/images/c/scalar_types.png)
+
+The following keywords are also useful in iteration statements:
+* `break`: stops and exits the loop
+* `continue`: exits the current iteration of the loop, but then goes back to the condition and possibly enters the loop on a subsequent iteration
+
+## do
+
+The condition is first checked after the do statement is executed once. Also note the trailing semicolon;
+```
+do {
+  x *= (2.0 - a*x);
+} while (fabs(1.0 - a*x) >= eps);
+```
+
+## Switch
+
+```
+switch (arg) {
+  case 'm': puts "this is m");
+            break;
+  case 'n': puts "this is n");
+            break;
+  default: puts ("This is the default");
+}
+```
+
+Note that once you jump into a block, execution continues until you reach a `break` or the end of the block. In this case, if count is `3`, all statements after `case 3` will be executed:
+
+```
+switch (count) {
+  default: puts ("++++...++++");
+  case 4: puts ("++++");
+  case 3: puts ("+++");
+  case 2: puts ("++");
+  case 1: puts ("+");
+  case 0:;
+}
+
+/// Output:
++++
+++
++
+```
+
+# Standard Library Functions
+
+Useful functions from `<stdlib.h>`:
+* `strtod`: Convert string to double
+
+Useful functions from `<stdio.h>`:
+* `puts`: Outputs a line with the string that is passed as an argument
