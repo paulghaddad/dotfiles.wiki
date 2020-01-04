@@ -84,3 +84,18 @@ Statements are actions using identifiers. There are three main flavors:
 
 An important point about function calls is that C uses **call by value** for function arguments, not **call by reference**. The former doesn't change the argument, whereas the latter can. While C doesn't use call by reference, it uses pointers to pass control of a variable to a function (and change it).
 
+# Control Flow
+
+There are five conditional statements:
+* `if`
+* `for`
+* `while`
+* `do`
+* `switch`
+
+Note when evaluating conditions in such statements:
+* The value 0 represents logical false.
+* Any value different from 0 represents logical true.
+* Don't compare to 0, false or true; instead use the type system
+
+Also, all scalars have a truth value
