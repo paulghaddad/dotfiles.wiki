@@ -145,6 +145,10 @@ switch (count) {
 +
 ```
 
+Caveats:
+* `case` values must be integer constant expressions
+* `case` labels must not jump beyond a variable definition
+
 # Standard Library Functions
 
 Useful functions from `<stdlib.h>`:
