@@ -99,3 +99,5 @@ Note when evaluating conditions in such statements:
 * Don't compare to 0, false or true; instead use the type system
 
 Also, all scalars have a truth value
+
+![](https://github.com/paulghaddad/dotfiles/blob/master/images/c/scalar_types.png)
