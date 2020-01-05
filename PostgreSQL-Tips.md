@@ -341,3 +341,42 @@ select pg_sleep(10) /* just testing */;
 ```
 
 Note the presence of the comment within the query, that'll appear in the log too so that anyone else monitoring will be aware of what's going on.
+
+# How to track long-waiting locks in your database
+
+Reading and understanding your database's logs can give you useful visibility into what’s going on in your database. pganalyze has written a book covering the top 6 Postgres log events you need to be monitoring, and we're looking at one here.
+
+Certain database operations (such as adding columns to a table or some types of update) require that either tables or rows are locked, preventing other queries from being able to perform operations on those tables or rows.
+
+Lock related issues can be difficult to analyze, but if you're trying to dig into a lock related issue, you can add this to your Postgres config file to get more insight:
+
+```
+log_lock_waits = on
+```
+
+Follow this with `SELECT pg_reload_conf();` to reload the config, and Postgres will now log any situations where a lock request isn't granted within 1 second, like so:
+
+```
+LOG: process 2078 still waiting for ShareLock on transaction 1045207414 after 1000.100 ms
+```
+
+This will then be followed by further information about the context of the situation, what is currently holding the lock, and the query involved, so that you can begin to investigate further.
+
+# Using FILTER to turn entity/value tables into rows of entities
+
+The `FILTER` clause essentially adds an extra `WHERE` clause to aggregate functions (such as MIN, MAX and SUM) allowing you to scope them.
+
+This comes in very handy for pulling out values from our val column based upon the value of the attr column, therefore allowing us to turn a table of entities, attributes and values into a more classical set of columns.
+
+```
+SELECT id,
+       MAX(val) FILTER(WHERE attr='name') AS name,
+       MAX(val) FILTER(WHERE attr='age') AS age,
+       MAX(val) FILTER(where attr='city') AS city
+FROM props GROUP BY id;
+```
+
+ou might need to reproduce this table and play with the query to get the feel of what's going on, but essentially we are selecting each row grouped by the ID (i.e. the ID of the underlying entity) and then picking the value associated with each ID that matches certain attribute names, allowing us, in this case, to extract the name, age, and city values. MAX works fine as an aggregate function here as there is only one attr/val pair per entity.
+
+The FILTER clause has a lot more uses than this, but I felt this was both a pretty neat and perhaps unexpected example of its use.
+
