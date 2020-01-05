@@ -196,6 +196,46 @@ This project will have you consuming a list of data from a server that we’re p
 
 # Computer Science
 
+## Intro to Python and OOP
+
+### Introduction to Python I
+
+* create a simple Python program that utilizes the basic types and data structures, uses correct syntax throughout, and employs conditionals and loops
+* compare and contrast the characteristics of Lists, Tuples, Sets, and Dictionaries in Python
+* write Python code that shows the ability to perform operations on each Lists, Dictionaries, Tuples, and Sets
+
+[Project](https://github.com/paulghaddad/Intro-Python-I)
+
+### Introduction to Python II
+
+* name and describe the details of each step of Lambda’s Problem Solving Framework
+* examine and interpret project requirements and create an action plan based on those requirements
+* create a Python program, demonstrate its successful performance, and explain the process used to create the program
+
+[Project - same as previous](https://github.com/paulghaddad/Intro-Python-I)
+
+### Introduction to Python III
+
+* understand and apply the concepts of object-oriented design using Python
+
+[Project](https://github.com/paulghaddad/Intro-Python-II)
+
+### Introduction to Python IV
+
+* demonstrate an understanding of inheritance through appropriate method overriding and use of super()
+* demonstrate an understanding of association through appropriate class design
+
+[Project - same as previous](https://github.com/paulghaddad/Intro-Python-II)
+
+### Challenge - Intro to Python and Object-Oriented Programming
+
+* Demonstrate proficiency with writing Python code
+* Demonstrate an understanding of Class Inheritance
+* Demonstrate proficiency with Python List Comprehensions
+* Demonstrate your ability to search documentation and implement methods from unfamiliar Python libraries.
+
+[Challenge](https://github.com/paulghaddad/Sprint-Challenge--Intro-Python)
+
 ## Computer Architecture
 
 ### Computer Architecture: Basics, Number Bases
