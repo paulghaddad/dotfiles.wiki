@@ -170,7 +170,10 @@ Useful functions from `<stdio.h>`:
 
 `size_t` are values that correspond to "sizes". It represents values in the range 0 to `SIZE_MAX`.
 
-The following tables show the operators for values, objects and types:
+The following tables show the operators for:
+* values
+* objects
+* types
 
 ![Value Operators](https://github.com/paulghaddad/dotfiles/blob/master/images/c/value_operators.png)
 
