@@ -1,9 +1,9 @@
 * [Working with C](#working-with-c)
   * Compiling
-* Principal Structure of Programs
+* [Principal Structure of Programs](#principal-structure-of-programs)
   * Grammar
-* Control Flow
-* Types
+* [Control Flow](#control-flow)
+* [Types](#types)
 
 ***
 
