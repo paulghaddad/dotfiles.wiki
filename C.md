@@ -3,7 +3,7 @@
 * [Principal Structure of Programs](#principal-structure-of-programs)
   * Grammar
 * [Control Flow](#control-flow)
-* [Types](#types)
+* [Types and Operators](#types-and-operators)
 
 ***
 
