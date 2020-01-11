@@ -1,3 +1,12 @@
+* Working with C
+  * Compiling
+* Principal Structure of Programs
+  * Grammar
+* Control Flow
+* Types
+
+***
+
 # Working with C
 
 ## Compiling
@@ -156,3 +165,5 @@ Useful functions from `<stdlib.h>`:
 
 Useful functions from `<stdio.h>`:
 * `puts`: Outputs a line with the string that is passed as an argument
+
+# Types
