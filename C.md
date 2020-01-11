@@ -166,4 +166,6 @@ Useful functions from `<stdlib.h>`:
 Useful functions from `<stdio.h>`:
 * `puts`: Outputs a line with the string that is passed as an argument
 
-# Types
+# Types and Operators
+
+`size_t` are values that correspond to "sizes". It represents values in the range 0 to `SIZE_MAX`.
