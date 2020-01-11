@@ -1,4 +1,4 @@
-* Working with C
+* [Working with C](#working-with-c)
   * Compiling
 * Principal Structure of Programs
   * Grammar
