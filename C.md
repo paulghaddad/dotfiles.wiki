@@ -180,3 +180,17 @@ The following tables show the operators for:
 ![Object Operators](https://github.com/paulghaddad/dotfiles/blob/master/images/c/object_operators.png)
 
 ![Type Operators](https://github.com/paulghaddad/dotfiles/blob/master/images/c/type_operators.png)
+
+## Increment/Decrement operators
+
+```
+Prefix version
+++x: Do the operation first and then return the result, similar to x+=1
+
+Postfix version
+x++: Return the value before the operation and perform the object modification afterwards
+```
+
+## Booleans
+
+Remember that `false` and `true` are fancy names for `0` and `1`. Any logic operator like `a and b` returns `false` or `true`.
