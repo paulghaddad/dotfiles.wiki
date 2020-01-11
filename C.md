@@ -169,3 +169,11 @@ Useful functions from `<stdio.h>`:
 # Types and Operators
 
 `size_t` are values that correspond to "sizes". It represents values in the range 0 to `SIZE_MAX`.
+
+The following tables show the operators for values, objects and types:
+
+![Value Operators](https://github.com/paulghaddad/dotfiles/blob/master/images/c/value_operators.png)
+
+![Object Operators](https://github.com/paulghaddad/dotfiles/blob/master/images/c/object_operators.png)
+
+![Type Operators](https://github.com/paulghaddad/dotfiles/blob/master/images/c/type_operators.png)
