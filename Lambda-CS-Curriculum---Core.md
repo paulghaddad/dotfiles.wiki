@@ -14,6 +14,7 @@
 * demonstrate the use of CSS selectors to style markup
 * demonstrate CSS specificity and inheritance to create and update styles
 
+Projects:
 * [Project 1](https://codepen.io/lambdaschool/pen/vaKejB)
 * [Project 2](https://codepen.io/lambdaschool/pen/vaXWWG/?editors=0100)
 
