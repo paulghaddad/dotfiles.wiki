@@ -7,7 +7,7 @@
 * [Functions](#functions)
   * [main](#main)
 * [C Library Functions](#c-library-functions)
-  * [Input, Output and File Manipulation]()
+  * [Input, Output and File Manipulation](#input-output-and-file-manipulation)
 
 ***
 
@@ -232,3 +232,30 @@ The table below lists common C library headers:
 ![C Library Headers](https://github.com/paulghaddad/dotfiles/blob/master/images/c/c_library_headers.png)
 
 ## Input, Output and File Manipulation
+
+* `puts`: simply outputs a string with no formatting
+* `putchar`: output a character
+* `printf`: simply outputs a string with formatting
+
+Format specifications for `printf` and similar functions:
+
+When selecting the specifier, there are normally multiple options to choose from. Use the one most appropriate for the _meaning_ of the value the output should convey.
+
+* Use `%d` and `%u` for integer values.
+* Use `%x` for bit patterns.
+* Use `%g` to print floats.
+
+The modifier, `LL`, specifies the width of the type. Using an inappropriate width my lead it to read more or fewer bytes. For this reason, `%zu` is very common.
+
+The width, `WW`, and `.PP` controls the appearance of a value. For example:
+* `%20.10g` specifies an output field of 20 characters with at most 10 significant digits.
+
+Use `%+d`, `%#X` and `%a` for conversions that are later read from a file.
+
+![ Format specifiers for printf and similar functions](https://github.com/paulghaddad/dotfiles/blob/master/images/c/table_8-7.png)
+
+![Hexadecimal values and bit patterns](https://github.com/paulghaddad/dotfiles/blob/master/images/c/table_8-8.png)
+
+![Format modifiers for printf and similar functions](https://github.com/paulghaddad/dotfiles/blob/master/images/c/table_8-9.png)
+
+![Format flags for printf and similar functions](https://github.com/paulghaddad/dotfiles/blob/master/images/c/table_8-10.png)
