@@ -7,6 +7,7 @@
 * [Functions](#functions)
   * [main](#main)
 * [C Library Functions](#c-library-functions)
+  * [Input, Output and File Manipulation]()
 
 ***
 
@@ -229,3 +230,5 @@ Functions defined in a C library have one or both of the following properties:
 The table below lists common C library headers:
 
 ![C Library Headers](https://github.com/paulghaddad/dotfiles/blob/master/images/c/c_library_headers.png)
+
+## Input, Output and File Manipulation
