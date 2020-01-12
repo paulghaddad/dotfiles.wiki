@@ -209,6 +209,6 @@ int main(int argh, char* argv[argc+1]);
 ```
 
 * Use `EXIT_SUCCESS` or `EXIT_FAILURE` as return values for `main`.
-* You can call `exit(s` inside `main` to terminate early. It is equivalent to `return s`.
+* You can call `exit(s)` inside `main` to terminate early. It is equivalent to `return s`.
 * For the arguments to `main` in the second version, all arguments are transferred as strings.
 * `argv[0]` holds the name of the program invocation.
