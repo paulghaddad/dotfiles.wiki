@@ -217,3 +217,5 @@ int main(int argh, char* argv[argc+1]);
 * You can call `exit(s)` inside `main` to terminate early. It is equivalent to `return s`.
 * For the arguments to `main` in the second version, all arguments are transferred as strings.
 * `argv[0]` holds the name of the program invocation.
+
+# C Library Functions
