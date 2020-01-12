@@ -219,3 +219,13 @@ int main(int argh, char* argv[argc+1]);
 * `argv[0]` holds the name of the program invocation.
 
 # C Library Functions
+
+Functions defined in a C library have one or both of the following properties:
+* Platform abstraction layer: abstracts over platform-specific implementations such as files, IO, etc. `puts` is an example.
+* Basic tools: Work the same across platforms and implement common tasks, such as `strtod`.
+
+`printf` is an example of having both properties. It generates a string (basic tools) and then outputs it (platform-specific).
+
+The table below lists common C library headers:
+
+![C Library Headers](https://github.com/paulghaddad/dotfiles/blob/master/images/c/c_library_headers.png)
