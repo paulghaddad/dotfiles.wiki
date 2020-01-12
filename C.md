@@ -4,6 +4,7 @@
   * Grammar
 * [Control Flow](#control-flow)
 * [Types and Operators](#types-and-operators)
+* [Functions](#functions)
 
 ***
 
@@ -194,3 +195,19 @@ x++: Return the value before the operation and perform the object modification a
 ## Booleans
 
 Remember that `false` and `true` are fancy names for `0` and `1`. Any logic operator like `a and b` returns `false` or `true`.
+
+# Functions
+
+## main
+
+* Only use one of the following prototypes:
+
+```
+int main(void);
+int main(int argh, char* argv[argc+1]);
+```
+
+* Use `EXIT_SUCCESS` or `EXIT_FAILURE` as return values for `main`.
+* You can call `exit(s` inside `main` to terminate early. It is equivalent to `return s`.
+* For the arguments to `main` in the second version, all arguments are transferred as strings.
+* `argv[0]` holds the name of the program invocation.
