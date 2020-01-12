@@ -6,7 +6,7 @@
 * [Types and Operators](#types-and-operators)
 * [Functions](#functions)
   * [main](#main)
-* [C Library Functions]()
+* [C Library Functions](#c-library-functions)
 
 ***
 
