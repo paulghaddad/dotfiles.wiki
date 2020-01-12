@@ -6,6 +6,7 @@
 * [Types and Operators](#types-and-operators)
 * [Functions](#functions)
   * [main](#main)
+* [C Library Functions]()
 
 ***
 
@@ -192,6 +193,10 @@ Prefix version
 Postfix version
 x++: Return the value before the operation and perform the object modification afterwards
 ```
+
+## Other Operators
+
+* Note that division between two integers will truncate the result. So `5/9 => 0`. But if an integer is divided by a float, the result will be a float.
 
 ## Booleans
 
