@@ -5,6 +5,7 @@
 * [Control Flow](#control-flow)
 * [Types and Operators](#types-and-operators)
 * [Functions](#functions)
+  * [main](#main)
 
 ***
 
