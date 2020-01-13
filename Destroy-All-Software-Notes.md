@@ -1,4 +1,34 @@
+## 4-1: Sucks/Rocks 1: The Rails App
 
+In this series, we'll rebuild Sucks/Rocks from scratch. It's currently broken because the services it relies on have been discontinued. We'll rebuild it as a Rails app using both TDD loops (acceptance and unit), and using many of the design principles discussed in earlier Destroy All Software screencasts.
+
+## 4-2: Sucks/Rocks: Computing Scores
+
+In part two, we begin the unit-level TDD for Sucks/Rocks. I try to explain every little decision I make as I'm TDDing: how the examples are chosen, when to generalize, and how to force the code to return a specific data type.
+
+## 4-3: Sucks/Rocks 3: The Search Engine
+
+In part three, we integrate Bing as our search engine source, using VCR for record/playback of interactions when testing it. We also get our first passing Cucumber scenario, but find a bug in the process.
+
+## 4-4: Sucks/Rocks: Caching
+
+We now add a caching layer to Sucks/Rocks. It's another plain old Ruby object that uses the RockScore service. This is part four of the series, and in it we add our third class, but we still don't need any Rails at all!
+
+## 4-5: Sucks/Rocks 5: a Bug and a Model
+
+In part five, we go back and fix the bug that we found in part three. Then, we complete the caching layer by pushing down to the ActiveRecord model. Finally, five screencasts in, we introduce a database schema and use Rails.
+
+## 4-6: Sucks/Rocks 6: a Controller
+
+Finally, we actually serve the new Sucks/Rocks app as a web site. Using the old static assets, we introduce a tiny controller method to wire our services up to to Rails. This ends up revealing a bug, which we write a test for and fix.
+
+## 4-7: Sucks/Rocks 7: More Cucumber
+
+In the previous part of this series, we did some exploratory testing to ensure that the controller was working. To avoid repeating that work in the future, we'll automate it by writing more Cucumber tests. In the process, we'll find and fix yet another bug.
+
+## 4-8: Sucks/Rocks 8: The Whole Design
+
+In the last part of the series, we start by elevating the Cucumber features to run against the full stack, not just the service layer. Then, we step back and look at the whole design: how could we have handled NoScore without a sentinel? What was the result of the obsession with avoiding nil? And how would the design allow us to easily switch to a new search engine? The full source of Sucks/Rocks is available on GitHub.
 
 ## 4-9: Pretty Git Logs
 
