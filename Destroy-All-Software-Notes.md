@@ -1,3 +1,369 @@
+## 1-1: Statistics Over Git Repositories
+
+We'll use the shell and the git command line tools to iterate over revisions, computing a statistic for each revision. Initially, it'll be a one-liner at the prompt. Then we'll promote it to a full script, refactor it, and add some more features.
+
+git rev-list HEAD: lists all the commits for a repository
+
+Reverse the commits: git rev-list —reverse HEAD
+
+git ls-tree: takes a commit and lists the files in it
+
+xargs: takes a multiline strings and smashes it together on one line:
+
+```
+$ echo ‘1
+2
+3’ | xargs
+=> 1 2 3
+```
+
+```
+git rev-list --reverse HEAD | while read rev; do echo; echo REV $rev; git ls-tree $rev | awk '{print $3}' | xargs git show | cat ; done | view -
+```
+
+Piping to view - reads this into vim
+
+Use the ! in vim to execute a command line prompt without leaving vim: :!./stats.sh
+
+```
+#!/bin/bash
+
+set -e # Script aborts if any command in this script fails
+
+file_pattern=$1
+
+function main {
+  for rev in `revisions`; do
+    echo "`number_of_lines` `commit_description`"
+  done
+}
+
+function revisions {
+  git rev-list --reverse HEAD
+}
+
+function commit_description {
+  git log --oneline -1 $rev
+}
+
+function number_of_lines {
+  git ls-tree $rev |
+  grep "$file_pattern" | # use quotes around the variable so grep has a pattern if there are no arguments passed in to the script
+  awk '{print $3}' |
+  xargs git show |
+  wc -l
+}
+
+main
+```
+
+## 1-4: Source Code History Integrity
+
+What history integrity means?
+
+Git is very liberal when it comes to source code integrity. You can do so many things, such as squashing, rebasing, etc, in order to make the history read well. 
+
+```
+#1: Amending commits
+Suppose we have a repository:
+
+We add something to it:
+echo > foo
+
+We stage it:
+git aa
+
+And then do a faulty commit:
+git ci -m ‘this is a fil’
+
+We then amend it:
+git commit —amend
+‘this is a file’
+
+#2: Rebasing
+Let’s rebase over two commits
+
+Before:
+* deee6eb (HEAD -> master) This is a file
+* bbaba68 Eloquent Ruby - Digging into Arrays and Strings
+* 5d6efb7 Module 1 - Part 1 String and Integer Riddles
+
+git rebase -i master~2
+and flip the last two commits:
+
+After, looking at three commits:
+git log -3
+
+* 1862f33 (HEAD -> master) Eloquent Ruby - Digging into Arrays and Strings
+* 4426fe8 This is a file
+* 5d6efb7 Module 1 - Part 1 String and Integer Riddles
+```
+
+One problem with rewriting history is that you’re introducing commits that have never had the tests run against them. This is not good if you rely on tools like git bisect. You can run the tests on each commit by doing the following loop:
+
+```
+# Will print check out each revision
+git rev-list —reverse master | while read rev; do git co $rev; done; git co master
+
+# Will run tests; cleaning the directory between runs
+git rev-list —reverse master | while read rev; do git co $rev && git clean -fd && rspec spec; done; git co master
+
+# We can also specify a range of commits to run this against. This one will run everything on master that has diverged from origin/master
+git rev-list —reverse origin/master..master | while read rev; do git co $rev && git clean -fd && rspec spec; done; git co master
+```
+
+One argument against this is that rebasing changes history and will actually change pre-existing commits, including their SHA values. But this isn’t a valid argument. Git will reject pushes that aren’t fast-forward updates. It won’t smash remote commits without the -f flag.
+
+Finally, your history is never lost. reflog allows us to recover our state. This gives us a safety net. Let’s go back before the rebase:
+
+```
+git reflog master
+=> 
+1862f33 master@{0}: rebase -i (finish): refs/heads/master onto 5d6efb72ffa4d6288c0a89b297dfb93b4f66c9a6
+deee6eb master@{1}: commit: This is a file
+b24892e master@{2}: commit (amend): This is a file
+168a916 master@{3}: commit: This is a fil
+ea21919 master@{4}: commit: Implement play or quit on game und
+99fe20f master@{5}: commit: Implement game time in exit message
+
+
+git reset —hard master@{1}
+
+Now the reflog starts with this:
+deee6eb master@{0}: reset: moving to master@{1}
+
+This state was never lost.
+```
+
+
+Here are the three arguments we discussed and why they are invalid:
+1. We will break the state of the history => You can avoid this by running your tests over the history.
+2. You’ll push and clobber things that other people are depending on => This is false as git requires you to force push if you want to do that.
+3. You’ll make mistakes and lose data => The reflog is your safety net.
+
+How do we enforce it?
+
+Why do we care?
+
+## 1-8 Processes and Jobs
+
+Processes and jobs—processes running in your shell—are the core of a Unix development workflow. For the first half of this screencast, we'll look at the shell's job control mechanisms, how GNU Screen works, and how I use them together for my development workflow. Then we'll look at an advanced use of process management that enables powerful composition of Unix tools beyond simple piping.
+
+
+## 1-9 Exceptions and Flow Control
+
+The mantra "don't use exceptions for control flow" is repeated often, but its real implications tend to be glossed over. Using an example, I'll show you exactly what I think about it, and why I'm OK with using exceptions in certain cases that some people would dismiss as control flow.
+
+
+## 1-10 Fast Tests With and Without Rails
+
+Rails' startup can make running tests, and especially doing TDD, painful. You can escape this for most tests by moving code into the lib directory and testing it outside of Rails. We'll look at the performance of tests with and without Rails, as well as how I configure my environment to automatically skip loading it when possible.
+
+
+## 1-11 Git Workflow
+
+Many people have asked about my git workflow, so here it is. Almost every command I run is an alias of some kind, but I explain them all. We'll go through a cycle of hacking, retroactively splitting commits, running tests over them, fetching from origin, rebasing over it, running tests over the new commits, and finally pushing. You can download my .gitconfig and the run-command-on-git-revisions script to use them yourself. Also see the "Source Code History Integrity" screencast for more on that topic.
+
+
+## 1-12 Packaging in Ruby and Python
+
+There's been an explosion in packaging tools in the last few years. Creation and installation aren't the hard parts any more: now we're managing multiple runtime versions, isolating package sets for different applications, and specifying dependencies in a repeatable way. This screencast looks at the landscapes in Ruby and Python, comparing their solutions to these problems. A companion table of packaging-related commands in Ruby and Python is available to review the tools used in this screencast.
+
+
+## 1-13 File Navigation in Vim
+
+Vim's file navigation features are weak, so customization can speed you up a lot. We'll cover finding and opening files, including Rails-specific hacks that help you avoid the problem of finding one file among many with similar names. Then we'll look at the customizations I use to make splitting and window management work well with an outside-in TDD workflow. To try these customizations yourself, see the reference that accompanies this screencast.
+
+
+## 1-14 Extracting Objects in Django
+
+This is a sequel to the original Extracting Domain Objects screencast. Once again, we'll look at Destroy All Software's catalog logic, pulling it out of the Django View (equivalent to a Rails controller), and moving it into its own domain-relevant class. Then we'll isolate and simplify the tests for both the view and the new Catalog class. Finally, we'll use the newly isolated tests to extend the behavior of the Catalog without changing or breaking the view and its tests.
+
+
+## 1-15: Quick and Easy Perf Tests
+
+Writing traditional arrange-act-assert tests for performance is difficult: what do you assert on? In this screencast, we'll look at a simple method for doing ongoing performance analysis: running small benchmarks across the commits in version control. With a few lines of shell scripts and RSpec, we can get a visual sense of our system's performance over time, allowing us to catch performance problems before they make it to production. The run-command-on-git-revisions script used here is available on GitHub.
+
+
+## 1-16: A Refactoring Story
+
+While thinking about this week's screencast, I happened to do a pretty big refactoring on one of Destroy All Software's controllers. I translated a confusing mess of exception rescuing into a more sensible action, pushing validation and special cases down into lower-level classes. We'll look at the before picture, the changes I made, and then the after picture. There are naming changes, structural changes, and some important Rails behavior that was a little surprising. This is a departure from the normal Destroy All Software style, so please let us know what you think!
+
+
+## 1-17 Wrapping Third Party APIs
+
+Third party APIs can be a source of bad design in your applications. When you mix your application's logic with calls into an API, you're obscuring both responsibilities. In this screencast, we'll look at a class where I've done just that. Then we'll extract the API access out into a wrapper, simplifying the original class and adding clarity to both the production code and the tests.
+
+
+## 1-18: Clarity Via Isolated Tests
+
+Several Destroy All Software screencasts have touched on isolated testing, but never addressed it directly for its own sake. That's the topic of this screencast: why do we care about isolating the class under test from other classes? We'll look at an actual example I ran into: I started TDDing a class, letting it integrate with some other simple classes. After realizing that the test was becoming a mess, I deleted it, rewrote it in an isolated way, and it was far more readable. We'll retrace those steps to see the dramatic difference isolated testing made.
+
+## 2-1: Composing a Unix Command Line
+
+We've seen a lot of Unix commands, but never stopped to talk specifically about building a large command. That's what we'll do in this screencast: we'll solve a problem using a large one-off command, but the goal is to think about the command itself. Along the way, we'll see most of the utilities you need to do text processing in Unix. If you learn each of these, you'll be able to manipulate text streams quite well.
+
+
+## 2-2: Tar, Fork and the Tar Pipe
+
+The tar pipe is my favorite Unix command. It combines several important Unix concepts around files, subprocesses, and interprocess communication in just a few characters. We'll look at the tar pipe and what it does, then dive down into what the shell is doing to make it work, including forking and the creation of pipes. We'll also look at some raw tar data, which you rarely see in the wild.
+
+
+## 2-3: Coupling and Abstraction
+
+Coupling and abstraction are closely related: by introducing a method to reify an abstraction, you often naturally decrease the coupling between two classes. We'll explore this with a simple model/controller example, as well as a case where the situation isn't so straightforward: a method call that looks like a good, simple abstraction but is actually dangerous because it's third-party. Finally, we'll see the way that isolated, outside-in TDD naturally encourages you to build good abstractions early.
+
+
+## 2-4: Test Isolation and Refactoring
+
+Isolated unit tests have many benefits, but one drawback is a loss of confidence in the integrated system. At high levels of isolation, you lack a feedback mechanism for learning that the pieces don't actually work together: for example, they call the wrong methods, or call them with the wrong number of arguments. This can make refactoring with isolated tests scary. In this screencast, we'll look at the technique I use as a first line of defense. It's a hybrid between fully isolated unit testing and slow, expensive integration testing.
+
+## 2-5: Spiking and Continuous Spiking
+
+To spike code, you stop doing TDD, throw some code together without tests to learn something, then delete the code and do it the right way. In this screencast, we'll look at spiking, and specifically the idea of "continuous spiking": instead of throwing the code away, transitioning it into TDDed production code iteratively. It's a dangerous practice, but doing it with care can help you through unclear parts of your application development.
+
+
+## 2-6: Notes on Stubbing
+
+In this screencast we look just at stubbing: not other types of test doubles, and not when to use a test double or not. We'll hit three stub-specific topics: the difference between incidental and essential interactions; a method for testing mix-ins without depending on a class that mixes them in; and creating more focused test examples by pulling out common stubs and mutating them for each example.
+
+## 2-7: Controller Refactoring Demo Part 1
+
+This is the first of two screencasts showing a live refactoring of a large controller method. In the first half, we break the method down into smaller methods so that we can understand it better. In the second half, we'll reason about those small pieces, find good names for them, and clarify. The end goals are small, understandable methods; better names; reduced early returns, conditionals, and other control structures; and better clarification of intent.
+
+## 2-8: Controller Refactoring Demo Part 2
+
+This is the second of two screencasts showing a live refactoring of a large controller method. In this half, we try to improve the names of all of our new methods by at least a little bit. Along the way, we extract some more fine-grained methods. At the end, we look at how breaking this class down makes it easy to move code out of the controller and into other classes. The final version of the class is available if you'd like to look over it.
+
+## 2-9: Extracting from Controller to Model
+
+This is a follow-up to the two-part controller refactoring series. Here, we step outside the controller itself, moving small pieces of model querying and logic into the model. This clarifies the controller's intent, provides points for reuse, and simplifies testing of both the controller and the newly-extracted model methods.
+
+
+## 2-10: Acceptance Tests
+
+In this screencast, we look at Cucumber for writing high-level acceptance tests with examples taken from Destroy All Software's Cucumber suite. We'll touch on step naming and the abstract/detailed split between features and steps, as well as some performance tips and notes about browser engines.
+
+
+## 2-11: Extracting From Models
+
+Returning to ChiliProject, we now extract some application logic from a model into some naked classes in lib. This results in removing code from the model, centralizing knowledge, eliminating duplication, and providing points for reuse. A method marked "This method [...] is to be kept as is" even gets refactored. (I'm sure it'll be fine!)
+
+
+## 2-12: Some Vim Tips
+
+This is a screencast full of tips for learning Vim. They range from introductory (how do I learn to use Vim effectively?) to specific questions I'm asked (what plugins do I use?) to advanced (how should I guide my use of plugins to maximize speed?), so there should be something for everyone. We also touch on color schemes a couple times: both my grb256 color scheme based on ir_black (available on GitHub) and Solarized, which is a more subtle choice.
+
+
+## 2-13: History Spelunking With Unix
+
+In this screencast, we once again analyze the history of a git repository. This time, though, we go further: we first generate a chart showing test runtimes across revisions, using only the command line. We then focus on a sudden change in runtime that the chart reveals, repurposing git bisect to make git find the commit that caused the change automatically.
+
+
+## 2-14: Performance of Different Test Sizes
+
+This time, we analyze the execution time of testing a small piece of behavior at four different levels: from Cucumber, from the controller, from the view, and from an isolated Ruby class. This lets us quantify the performance benefit of fine-grained testing and make more objective decisions about what should be tested at a given level.
+
+
+## 2-15: Simple Bash Script Testing
+
+Cowboying a shell script is fun, but how do we test it? We'll look at a basic method in this screencast, using nothing except standard shell tools. In the process, we'll also see a simple method for using a git repository as a fixture for testing a tool that operates on it. Everything shown is Bash-compatible, though the screencast is a mix of Bash and Zsh.
+
+## 2-16: Splitting Into Fine Grained Tests
+
+The bigger a single test is, the worse the feedback. We'll look at a test that's already good but can be split further, comparing the failure patterns it generates before and after splitting. By turning one test into three, we'll be able to understand the failures simply by looking at the test names, instead of having to analyze the actual assertion failures.
+
+## 2-17: Which Tests to Write
+
+In this screencast, we'll revisit the example from "Performance of Different Test Sizes", where we wrote similar pairs of tests at four different levels. We'll go through each level, asking which of those tests we should keep, and why. Along the way, we'll compare the layers a test claims to test to the layers it actually interacts with, and see how that indicates the quality of the test.
+
+## 2-18: TDDing Spikes Away With Rebase
+
+A spike is a small, disposable experiment in code. After learning about your problem or solution via the spike, you throw it away and rewrite the code using TDD. Here, we look at a process for doing that incrementally, using the spike as a guide and git's rebase functionality as the means. It's only appropriate when the spiked code is heavily constrained by external interfaces. But, in that case, it can guide you through tricky third party interactions. Because this is a subtle topic, the screencast is necessarily demonstrating a simplified form: the spiked and TDDed code are identical. When doing this in practice, the rebases will result in nontrivial conflicts since the implementations won't be identical. The more dissimilar they are, the closer you are to true test driven design, and the less useful this technique is.
+
+
+## 3-1: What Goes in Active Records
+
+Several screencasts have talked about moving logic out of models and into naked Ruby classes, but what are the things we should leave behind in the ActiveRecord models? That's what we'll address here: a walk through the types of methods that belong on AR models, and why they belong there.
+
+
+## 3-2: What Goes in Active Records Part 2
+
+In the second part of this series, we'll actually remove the various parts of the model that don't belong, as shown in the part 1. Most of the time will be spent removing the two ActiveRecord callbacks, replacing them with a class that sits between the controller and model, mediating the lifecycle of the User and Braintree API objects. We'll also briefly replace the other two methods with implementations outside the ActiveRecord class.
+
+
+## 3-3: Outside-In TDD: Stubs vs. Stash
+
+When doing TDD from the outside in, stubs are the norm. We build the outermost class first, stubbing its dependencies, which may not even exist yet. Those stubs tell us what the interface of the next layer down should be; this is how TDD drives the design. When we're not isolating our tests, though, we can't do this. We can still start at the top, but we can't make the test pass without an actual implementation. This can lead to large, unwieldy commits. We'll look at how to avoid those large commits using the git stash, and then compare the results of outside-in TDD with stubs vs. outside-in TDD with the stash.
+
+
+## 3-4: Web Apps: When to Test in Isolation
+
+With 40 screencasts in the catalog, many of which discuss testing, we now have enough context to talk about when to test in isolation and when to integrate. It comes down to one main question: who owns the interfaces you depend on? We'll go through the major components in a modern web app, looking at why each can be tested in isolation or not, or why they're somewhere between those extremes, and see exactly why each one falls where it does.
+
+## 3-5: Untested Code Part 1: Introduction
+
+This is part one of a three part series on dealing with legacy code. We'll start with a completely untested Rails controller, put tests around it that cover all of the cases, and then extract pieces of the code safely using the tests, while simultaneously pushing the tests down to lower levels of isolation. In this screencast, we introduce the code and try to create an exhaustive list of pending RSpec contexts and examples.
+
+## 3-6: Untested Code Part 2: Adding Tests
+
+In part 2 of this series, we write actual tests for the context structure we discovered in part 1. Along the way, we'll verify that each test is actually testing something by breaking the code in a very small way to see it fail. (Ideally, this would cause an assertion failure each time; some erroring tests are allowed to slip by for speed's sake.) (The respond_to block used in this screencast could be replaced with `post :foo, :id => 12, :format => :js` in the test, leaving the production code unchanged.)
+
+
+## 3-7: Untested Code Part 3: Refactoring 1
+
+Now that we have tests, we can finally refactor! We'll do some minor cleaning on the structure of the controller action, and then extract some model logic into a new model method. During the process, we'll disentangle the book-finding logic from the book-adding logic. This will allow us to extract the book finding logic in part 4, reducing the controller to very little code.
+
+
+## 3-8: Untested Code Part 4: Refactoring 2
+
+In the final part of this series, we pull a large piece of code out of the controller, moving it into its own class. That class is tested in isolation by using the controller's integration tests as a guide. While doing this, one of the tests stands out with very complex stubbing, so we make a small design change to simplify it. Finally, we step back and look at the final suite of tests we've created.
+
+
+## 3-9: Emacs, Chainsaw of Chainsaws
+
+Most Destroy All Software screencasts have used Vim, so let's take a moment to appreciate Emacs, the other "One True Editor". We'll look at some of my customizations from my past as an Emacs user, as well as some of the features I miss when I'm in Vim. (After publication, Avdi Grimm reminded me of Evil, which you may want to try for better Vim emulation in Emacs.)
+
+
+## 3-10: Stubbing Unloaded Dependencies
+
+Writing fast tests often means testing without loading the rest of the application. When you want to stub a method on a class that isn't loaded, how do you do it? There are many ways, and here we'll quickly look at five of them, four of which have no test performance impact at all.
+
+Note: After the publiciation of this screencast, RSpec gained a "stub_const" function. Using this is generally easier than creating an empty class, but provides similar results. The trade-offs are slightly different from the empty class approach, but almost all of the disussion in this screencast holds.
+
+## 3-11: Brittle and Fragile Tests
+
+The terms "fragility" and "brittleness" get thrown around: proponents of integration tests claim that mocking is fragile; proponents of mocking claim the opposite. It turns out that they're both right, and we'll look at why, then end with a look at an arguably incorrect use of the terms as applied to truly isolated tests.
+
+## 3-12: Repository Statistics in Raptor
+
+We revisit an old topic: computing statistics over a repository. This time, we have a concrete example taken from the Raptor web framework, which has its own statistics script that results in very detailed plots. Along the way, we'll see some shell details, including some confusing behavior from the `time` builtin. Raptor's statistics script and the run-command-on-git-revisions script are both available if you'd like to try them out.
+
+
+## 3-13: Generating Coupons in Bash
+
+Destroy All Software coupon codes are each composed of three random Unix words, like "ls ruby fi". We'll build the coupon generation script from scratch. It starts with the list of man pages on the host system and turns them into random three-word coupon codes. Although the script is fundamentally one long chain of pipes, we'll take care to keep the names and structure readable throughout.
+
+## 3-14: Shorter Class Syntax
+
+How terse can Ruby class definition get without changing the language or impacting readability? We'll give it a shot in this screencast, finding it surprisingly easy to turn six lines of declaration into two. The resulting helper code has been cleaned up, had its monkey patches removed, and is available as a gem.
+
+## 3-15: When to Generalize in TDD
+
+When a TDDed test fails, you can often make it pass by "sliming": making the method in question return a hard-coded value, instead of computing the answer in the "right" way. When you write that slimed code, when should you generalize to the full implementation, and when should you write another test to force the generalization? We'll look at some specific cases where I jump straight to the generalization.
+
+## 3-16: The .vimrc
+
+By popular demand, we'll talk a trip through my .vimrc file—not a line-by-line examination, but a look at the most interesting parts that you might want to steal. We'll see tab key overloading, customizations to ease the rougher edges of Ruby syntax, and my system for running only the tests that are needed. My vimrc is on GitHub, as is the test running plugin that was mentioned.
+
+## 3-17: Pushing Complexity Down
+
+Pushing complexity down to lower levels is a common refactoring. We'll TDD a small class to work on, then look at two ways to push a particular conditional down to a lower level. One of them will result in a much better design than the other. This shows that merely pushing down isn't enough; sometimes it's simply redrawing the lines in the same bad design.
+
+## 3-18: Three Test Shapes
+
+When keeping tests small, they tend to repeatedly form a few consistent shapes. This time, we'll look at the three main test shapes that are relevant to mutability: immutability, local mutation, and global mutation (or, equivalently: nondestructive, locally destructive, and globally destructive). Then, we'll look at three ways that these tests can go wrong by being implementation-obsessed.
+
 ## 4-1: Sucks/Rocks 1: The Rails App
 
 In this series, we'll rebuild Sucks/Rocks from scratch. It's currently broken because the services it relies on have been discontinued. We'll rebuild it as a Rails app using both TDD loops (acceptance and unit), and using many of the design principles discussed in earlier Destroy All Software screencasts.
