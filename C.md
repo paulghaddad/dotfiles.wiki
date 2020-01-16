@@ -4,7 +4,7 @@
   * Grammar
 * [Control Flow](#control-flow)
 * [Types and Operators](#types-and-operators)
-* [Basic Values and Data]()
+* [Basic Values and Data](#basic-values-and-data)
 * [Functions](#functions)
   * [main](#main)
 * [C Library Functions](#c-library-functions)
@@ -205,6 +205,13 @@ x++: Return the value before the operation and perform the object modification a
 Remember that `false` and `true` are fancy names for `0` and `1`. Any logic operator like `a and b` returns `false` or `true`.
 
 # Basic Values and Data
+
+## Abstract State Machine
+
+* All values are numbers or translate into numbers in C.
+* All values have a type that is statically determined.
+* Possible operations on a value are determined by its type.
+* A value's type determines the results of all operations.
 
 # Functions
 
