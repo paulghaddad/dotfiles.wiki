@@ -195,6 +195,57 @@ This project will have you consuming a list of data from a server that we’re p
 
 [Challenge](https://github.com/paulghaddad/Sprint-Challenge-React-Wars)
 
+## Single Page Applications
+
+### React Router I
+
+* explain the purpose of client-side routing
+* add React Router to an application and set up basic routing
+* describe the Route component and set up routes within a React Application
+* use the Link component to navigate between routes
+* create dynamic routes using URL parameters and the match object
+
+[Project 1](https://github.com/paulghaddad/React-Router-Basic-Nav)
+[Project 2](https://github.com/paulghaddad/React-Router-Movies)
+[Project 3](https://github.com/paulghaddad/React-Router-Apple-Nav)
+
+### React Router II
+
+* pass data to components rendered by React Router via the render prop
+* add nested routes to an application and display sub-nav views
+* use the built in history object to programmatically navigate to other routes
+* explain the difference between Link and NavLink and when to use which to navigate declaratively between routes
+
+[Project 1](https://github.com/paulghaddad/React-Router-Movies)
+[Project 2](https://github.com/paulghaddad/React-Router-Apple-Nav)
+
+### Form Management
+
+* demonstrate how to build a form with the basic HTML form elements
+* use the onChange handler to capture input values
+* utilize a form’s submit event to work with form data
+* demonstrate the ability to handle multiple inputs in a form
+* use controlled inputs to manage form data
+
+[Project](https://github.com/paulghaddad/team-builder)
+
+### Advanced Form Management
+
+* use Formik to control forms
+* validate user input in forms
+* make POST requests to pass data collected from a form to a database
+
+[Project](https://github.com/paulghaddad/User-Onboarding)
+
+### Sprint Challenge: React (SPA) w/ Routes and Hooks
+
+Students will build out a Single Page Application with client side routing & React Hooks.
+
+[Project](https://github.com/paulghaddad/Sprint-Challenge-Single-Page-Apps)
+
+
+
+
 # Computer Science
 
 ## Intro to Python and OOP
