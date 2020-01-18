@@ -152,6 +152,8 @@ Projects:
 
 ### Applied JavaScript Challenge
 
+[Challenge](https://github.com/paulghaddad/Sprint-Challenge-Applied-Javascript)
+
 ## Intro to React
 
 ### React Components and Component State
@@ -243,6 +245,27 @@ Students will build out a Single Page Application with client side routing & Rea
 
 [Project](https://github.com/paulghaddad/Sprint-Challenge-Single-Page-Apps)
 
+# Web Applications II
+
+## Advanced React
+
+### Class Components
+
+* explain class components, and use a class component to render some state data to the DOM
+* share data between components using state and props
+* respond to events triggered by user interaction and handle user input via forms in React
+
+Projects:
+* [Project 1](https://github.com/paulghaddad/React-Todo)
+* [Project 2](https://github.com/paulghaddad/React-Sorting-Hat)
+
+### The React Lifecycle
+
+* describe the three phases of the React Component Lifecycle
+* properly explain what the constructor and render methods do and what their place is in the React Component Lifecycle
+* use the componentDidMount function to set a component’s state post render
+
+[Project](https://github.com/paulghaddad/React-Github-User-Card)
 
 
 
