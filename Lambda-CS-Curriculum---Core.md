@@ -267,7 +267,28 @@ Projects:
 
 [Project](https://github.com/paulghaddad/React-Github-User-Card)
 
+### Composing and Sharing Non-Visual Behavior
 
+* define stateful logic
+* apply non-visual behavior (stateful logic) with custom hooks
+* compose hooks in a custom hook to extend multiple pieces of stateful logic
+
+[Project](https://github.com/paulghaddad/dark-mode)
+
+### Testing Web Applications
+
+* explain what automated testing is and its importance
+* use Jest to unit test functions
+* use a popular library for testing components
+* select DOM nodes using queries
+
+[Project](https://github.com/paulghaddad/Web-Application-Testing)
+
+### Sprint Challenge
+
+Build an app that displays data from Google Trends on how often players in the 2019 Women’s World Cup were searched on Google. Write a custom hook for you app, and test your React components with React Testing Library.
+
+[Challenge](https://github.com/paulghaddad/Sprint-Challenge-Advanced-React)
 
 # Computer Science
 
