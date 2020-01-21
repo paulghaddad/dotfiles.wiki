@@ -213,6 +213,26 @@ Remember that `false` and `true` are fancy names for `0` and `1`. Any logic oper
 * Possible operations on a value are determined by its type.
 * A value's type determines the results of all operations.
 
+Basic Types
+
+There are two different classes of numbers, each with two subclasses:
+* Unsigned integers
+* Signed integers
+* Real floating point numbers
+* Complex floating point numbers
+
+They differ according to their precision, which is the range of values they can hold.
+
+![](https://github.com/paulghaddad/dotfiles/blob/master/images/c/table_5-1.png)
+
+* Remember that `char` and `bool` types are simply narrow integer types.
+* Use `size_t` for sizes, cardinalities or ordinal numbers.
+* Use `unsigned` for small quantities that can't be negative.
+* Use `signed` for small quantities that bear a sign.
+* Use `ptrdiff_t` for large differences that bear a sign.
+* Use `double` for floating-point calculations.
+* Use `double complex` for complex calculations.
+
 # Functions
 
 ## main
