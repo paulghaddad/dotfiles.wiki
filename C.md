@@ -5,7 +5,7 @@
 * [Control Flow](#control-flow)
 * [Types and Operators](#types-and-operators)
 * [Basic Values and Data](#basic-values-and-data)
-* [Derived Data Types]()
+* [Derived Data Types](#derived-data-types)
 * [Functions](#functions)
   * [main](#main)
 * [C Library Functions](#c-library-functions)
@@ -238,7 +238,86 @@ They differ according to their precision, which is the range of values they can 
 
 ## Arrays
 
+* Arrays are not pointers, although they are closely related.
+
+To declare:
+
+```
+double a[4];
+
+// multi-dimensional arrays
+double C[M][N];
+```
+
+Array operations:
+* An array in a condition evaluates to `true`
+* Arrays can't be compared.
+
+There are two types of arrays: Fixed-Length Arrays and Variable-Length Arrays
+
+* The length of an FLA is determined by an integer constant or by an initializer.
+
+Initializers:
+
+```
+double E[] = { [3] = 42.0, [2] = 37.0 } // positions 0 and 1 are initialized to 0.0
+double F[] = { 22.0, 17.0, 1.0 };
+```
+
+You can use the `sizeof` operator to calculate the length of an array:
+
+```
+(sizeof A) / (sizeof A[0])
+```
+
+When arrays are passed as parameters, they are passed by reference.
+
+A string is simply an array of chars terminated by 0.
+
+To initialize a string:
+
+```
+// These four are all equivalent:
+char jay0[] = "jay";
+char jay1[] = { "jay" }
+char jay2[] = { 'j', 'a', 'y', 0 };
+char jay3[4] = { 'j', 'a', 'y', };
+
+// This is not a string since it isn't 0 terminated
+
+```
+char jay2[] = { 'j', 'a', 'y' };
+char jay3[3] = { 'j', 'a', 'y', };
+```
+
+### Functions from string.h
+
+Operate on char arrays:
+* memcpy
+* memcmp
+* memchr
+
+String functions:
+* strlen
+* strcpy
+* strcmp
+* stroll
+* strchr
+* strspn
+* strcspn
+
 # Functions
+
+## Simple Functions
+
+Prototype: the declaration and definition, including a parameter type-list and a return type.
+
+* All functions must have prototypes.
+* A function's `return` must be consistent with its type.
+
+Use `void` in two cases:
+* a definition or prototype that doesn't take in any parameters.
+* the function doesn't return a value
 
 ## main
 
