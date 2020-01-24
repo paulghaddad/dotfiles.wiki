@@ -5,6 +5,7 @@
 * [Control Flow](#control-flow)
 * [Types and Operators](#types-and-operators)
 * [Basic Values and Data](#basic-values-and-data)
+* [Derived Data Types]()
 * [Functions](#functions)
   * [main](#main)
 * [C Library Functions](#c-library-functions)
@@ -232,6 +233,10 @@ They differ according to their precision, which is the range of values they can 
 * Use `ptrdiff_t` for large differences that bear a sign.
 * Use `double` for floating-point calculations.
 * Use `double complex` for complex calculations.
+
+# Derived Data Types
+
+## Arrays
 
 # Functions
 
