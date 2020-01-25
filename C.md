@@ -285,10 +285,11 @@ char jay3[4] = { 'j', 'a', 'y', };
 
 // This is not a string since it isn't 0 terminated
 
-```
 char jay2[] = { 'j', 'a', 'y' };
 char jay3[3] = { 'j', 'a', 'y', };
 ```
+
+Also note that a character constant like `'x'` is different than a string containing a single letter: `"x"`. The former is an integer used to produce the numeric value of the letter `x` in the machine's character set. The latter is an array of characters than contains one character plus the null character.
 
 ### Functions from string.h
 
