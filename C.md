@@ -234,6 +234,43 @@ They differ according to their precision, which is the range of values they can 
 * Use `double` for floating-point calculations.
 * Use `double complex` for complex calculations.
 
+## Implicit Conversions
+
+For most mixed operations between values of different types, whenever the range of one type fits into the range of the other, the result has the type of the wider range.
+
+* Avoid operations with operands of different signedness.
+* Use unsigned types whenever you can.
+* Choose your arithmetic types such that implicit conversions are harmless.
+
+## Named Constants
+
+* All constants with a particular meaning must be named, and all constants with different meanings must be distinguished.
+* An object of `const`-qualified type is read-only.
+
+To create an array of constant strings, we don't use `char const[]`. Instead, we use `char const*const`:
+
+```
+char const*const bird[3] = {
+  "raven",
+  "magpie",
+  "jay",
+};
+```
+
+## Enumerations
+
+An enumeration is a list of constant integer values that allows us to associate constant values with names, and is an alternative to `#define`.
+
+```
+enum digit { NO, YES };
+```
+
+The first name has the value 0, the second 1, and so on., unless specified:
+
+```
+enum days { SUN = 1, MON, TUE, WED, THU, FRI, SAT }; // MON is 2, etc
+```
+
 # Derived Data Types
 
 ## Arrays
