@@ -380,3 +380,20 @@ ou might need to reproduce this table and play with the query to get the feel of
 
 The FILTER clause has a lot more uses than this, but I felt this was both a pretty neat and perhaps unexpected example of its use.
 
+# NOTNULL / ISNULL
+
+When dealing with NULL values in SQL, you have to use things like `IS NULL` or `IS NOT NULL` in your predicates:
+
+```
+SELECT * FROM people WHERE age IS NOT NULL;
+```
+
+But did you know that Postgres supports a shorter (though non-standard) approach if you want to save some characters?
+
+```
+SELECT * FROM people WHERE age NOTNULL;
+```
+
+There's also `ISNULL` for the `IS NULL` case, although the numbers of characters saved is somewhat reduced.
+
+And if you've ever wondered why you can't just go `age = NULL` or `age != NULL`, this is because `NULL` is defined to be an 'unknown' value and the SQL standard dictates that you can't compare an 'unknown' value with another.
