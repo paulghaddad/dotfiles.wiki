@@ -242,6 +242,16 @@ For most mixed operations between values of different types, whenever the range 
 * Use unsigned types whenever you can.
 * Choose your arithmetic types such that implicit conversions are harmless.
 
+## Explicit Casting
+
+To cast an expression to a type (this won't affect the type of the components of the expression):
+
+```
+(type-name) expression
+
+(double) n // n is unchanged
+```
+
 ## Named Constants
 
 * All constants with a particular meaning must be named, and all constants with different meanings must be distinguished.
