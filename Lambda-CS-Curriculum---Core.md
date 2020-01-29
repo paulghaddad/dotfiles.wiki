@@ -539,6 +539,103 @@ The data access layer is provided so you can concentrate on building the endpoin
 
 [Challenge](https://github.com/paulghaddad/Sprint-Challenge--Intro-Python)
 
+## Algorithms
+
+### Iterative Sorting
+
+* describe the differences between Linear and Binary Searching algorithms
+* demonstrate an understanding of the implementation of various iterative sorting algorithms
+
+[Project](https://github.com/paulghaddad/Sorting)
+
+### Recursive Sorting
+
+* identify when a problem is amenable to a recursive solution and utilize recursion in order to solve it
+* demonstrate an understanding of the implementation of various recursive sorting algorithms
+
+[Project](https://github.com/paulghaddad/Sorting)
+
+### A First-Pass Solution
+
+* approach a novel problem and come up with a workable first-pass solution.
+* define what runtime complexity is, differentiate between various classifications and categorize the performance of an algorithm using Big O notation
+
+[Project](https://github.com/paulghaddad/Algorithms)
+
+### Writing Better Solutions
+
+* apply techniques such as memoization or heuristics to improve an existing first-pass solution
+
+[Project](https://github.com/paulghaddad/Algorithms)
+
+### Sprint Challenge
+
+Sprint challenge to assess students’ understanding of writing algorithms, analyzing runtimes, and sorting.
+
+[Challenge](https://github.com/paulghaddad/Sprint-Challenge--Algorithms)
+
+## Data Structures
+
+### Linked Lists
+
+* construct a linked list and compare the runtime of operations to an array to make the optimal choice between them.
+
+[Project](https://github.com/paulghaddad/Data-Structures)
+
+### Queues and Stacks
+
+* construct a queue and stack and justify the decision to use a linked list instead of an array.
+
+[Project](https://github.com/paulghaddad/Data-Structures)
+
+### Binary Search Trees
+
+* construct a binary search tree class that can perform basic operations with O(log n) runtime.
+
+[Project](https://github.com/paulghaddad/Data-Structures)
+
+### Tree Traversal
+
+* complete a Depth First Traversal and a Breadth First Traversal of a tree
+
+### Hash Tables
+
+* implement and utilize a basic hash table.
+* handle collisions and resizing in a hash table.
+
+[Project](https://github.com/paulghaddad/Hash-Tables-1)
+
+### Sprint Challenge
+
+This Sprint Challenge assesses students’ understanding of data structures through several exercises related to binary search trees.
+
+[Challenge](https://github.com/paulghaddad/Sprint-Challenge--Data-Structures-Python)
+
+## Graphs
+
+### Graphs I
+
+* describe what graphs are, describe their components, what they’re useful for, and can draw graphs of different types
+
+[Project](https://github.com/paulghaddad/Graphs)
+
+### Graphs II
+
+* describe a depth-first search and its uses, and can manually run a DFS on a graph
+* describe what breadth-first search (BFS) is and its uses, and can manually run a sample BFS
+
+### Graphs III
+
+* demonstrate and understanding of randomness and its applications.
+
+### Graphs IV
+
+* describe what connected components are on a graph and their uses, and can implement an algorithm for finding connected components
+
+### Sprint Challenge
+
+[Challenge](https://github.com/paulghaddad/Sprint-Challenge--Graphs)
+
 ## Computer Architecture
 
 ### Computer Architecture: Basics, Number Bases
@@ -546,14 +643,20 @@ The data access layer is provided so you can concentrate on building the endpoin
 * describe the functional components of a CPU
 * convert between and understand decimal, binary, and hexadecimal
 
+[Project: LS-8 Emulator Multiply](https://github.com/paulghaddad/Computer-Architecture-1)
+
 ### Computer Architecture: Bitwise Operations
 
 * perform basic bitwise operations
+
+[Project: Implement file loading support](https://github.com/paulghaddad/Computer-Architecture-1)
 
 ### Computer Architecture: The System Stack
 
 * describe the CPU stack and how it’s useful
 * describe how interrupts work and why they’re useful
+
+[Project: LS-8 Stack](https://github.com/paulghaddad/Computer-Architecture-1)
 
 ### Computer Architecture: Subroutines, CALL/RET
 
