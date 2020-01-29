@@ -370,6 +370,129 @@ In this project you will create a login page and request a token from the server
 
 [Challenge](https://github.com/paulghaddad/react-bubbles)
 
+# Web API: Node
+
+## Build a Web API
+
+### Introduction to Node.js and Express
+
+* explain what Node.js is and its core features
+* explain what Express is and its core features
+* create an API that can respond to GET requests
+* use postman to manually test Web APIs
+
+[Project](https://github.com/paulghaddad/node-api1-project)
+
+### Server-Side Routing with Express
+
+* explain how routing works in an express application
+* read data from the query string, request body and route parameters.
+* explain the basics of the REST architectural style
+* use Express Routers to organize Web API code
+
+[Project](https://github.com/paulghaddad/node-api2-project)
+
+### Express Middleware
+
+* explain what middleware is and the different types
+* write custom middleware
+* write error handling middleware
+
+[Project](https://github.com/paulghaddad/node-api3-project)
+
+### Web Deployment and Best Practices
+
+* extract configuration into environment variables
+* deploy a web-api to Heroku
+
+[Project](https://github.com/LambdaSchool/node-api4-project)
+
+### Sprint Challenge
+
+In this project you will use the acquired knowledge about REST, Express and Node.js to design and build an API to performs CRUD operations on projects and actions.
+
+The data access layer is provided so you can concentrate on building the endpoints.
+
+[Challenge](https://github.com/paulghaddad/node-api-challenge)
+
+## Adding Data Persistence
+
+### Introduction to Relational Databases
+
+* explain what a Relational Database is and its core components
+* explain what SQL is and its advantages
+* query, insert, and modify data in SQL
+* write database queries using knex.js
+
+[Project](https://github.com/paulghaddad/node-db1-project)
+
+### Database Schema Design
+
+* use SQLite Studio on an existing database
+* explain what is a database schema
+* create and use knex migrations
+* create and use knex seeds
+
+[Project](https://github.com/paulghaddad/node-db2-project)
+
+### Multi-Table Queries
+
+* explain the role of a foreign key
+* query data from multiple tables
+* write database access methods
+
+[Project](https://github.com/paulghaddad/node-db3-project)
+
+### Data Modeling
+
+* explain data normalization
+* explain different table relationships
+* create table relationships using Knex
+
+[Project](https://github.com/paulghaddad/node-db4-project)
+
+### Sprint Challenge
+
+[Project](https://github.com/paulghaddad/node-db-challenge)
+
+## Authentication and Testing
+
+### Introduction to Authentication
+
+* explain what is authentication and provide guidelines for password security.
+* hash passwords before saving them to the database
+* verify passwords using bcrypt
+* Write middleware to verify credentials using bcrypt.js
+
+[Project](https://github.com/paulghaddad/node-auth1-project)
+
+### Using Sessions and Cookies
+
+* use in-memory sessions to persist authentication information across requests
+* implement logout using a sessions based API
+* restrict access to resources, allowing access only for authenticated users
+
+[Project](https://github.com/paulghaddad/node-auth1-project)
+
+### Using JSON Web Tokens (JWT)
+
+* explain the three different parts of a JSON web token
+* produce and send a JSON Web Token (JWT)
+
+[Project](https://github.com/paulghaddad/node-auth3-project)
+
+### Testing the Back End
+
+* test Web API Endpoints
+* test Data Access Code
+
+[Project](https://github.com/paulghaddad/node-server-testing-challenge)
+
+### Sprint Challenge
+
+[Challenge](https://github.com/paulghaddad/Sprint-Challenge-Authentication)
+
+
 
 
 
