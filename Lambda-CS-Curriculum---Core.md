@@ -290,6 +290,90 @@ Build an app that displays data from Google Trends on how often players in the 2
 
 [Challenge](https://github.com/paulghaddad/Sprint-Challenge-Advanced-React)
 
+## Advanced State Management
+
+### Context API
+
+* describe what the Context API is and the problem is solves
+* provide data to the component tree with a context provider
+* consume data from a context object in nested components
+
+[Project](https://github.com/paulghaddad/react-shopping-cart)
+
+### The Reducer Pattern
+
+* explain what immutability is in programming and demonstrate its benefits
+* describe reducer functions
+* employ the useReducer hook to manage state in a component
+
+[Project](https://github.com/paulghaddad/reducer-todo)
+
+### Redux
+
+* explain what Redux is and the problem it solves
+* create a Redux Store and connect it to a React application
+* use the connect() function to “connect” React components to the Redux store
+* write Actions and Action Creators to describe state changes
+* write Reducers to respond to actions and update state
+
+[Project](https://github.com/paulghaddad/Car-Sales)
+
+### Async Redux
+
+* describe the Finite State Machine pattern and it’s relationship to building Redux applications
+* implement Redux Middleware libraries into a Redux Store using applyMiddleware
+* effectively use redux-thunk and asynchronous action creators to consume data from external API’s
+
+[Project](https://github.com/paulghaddad/React-Redux-App)
+
+### Sprint Challenge
+
+In this project you will build an app that consumes data from a Smurfs API. You will be required to use either the context API or Redux as your state management system.
+
+[Challenge](https://github.com/paulghaddad/Sprint-Challenge-State-Management-Smurfs)
+
+## Advanced Web Applications
+
+### Testing React
+
+* test asynchronous code
+* use mocks in unit tests
+* fire events and test async operations
+
+[Project](https://github.com/paulghaddad/Testing-React)
+
+### Client-Side Authentication
+
+* handle authentication with tokens in a React app
+* implement protected routes using an authentication token and Redirect
+
+[Project](https://github.com/paulghaddad/Auth-Friends)
+
+### HTTP / AJAX II
+
+* make PUT requests to an external API using axios
+* make DELETE requests to an external API using axios
+
+[Project](https://github.com/LambdaSchool/HTTP-Movies-Assignment)
+
+### Deploying Web Apps
+
+* explain how the world wide web works
+* explain what it means to “deploy” a static web app
+* demonstrate the ability to deploy and maintain a React App using ZEIT
+
+[Project](https://github.com/paulghaddad/Deploying-Web-Apps)
+
+### Sprint Challenge
+
+In this project you will create a login page and request a token from the server that you’ll use to send all other requests to the server. You will then be able to fetch the color data array, update data, and delete data, and watch the fun happen as your data changes!
+
+[Challenge](https://github.com/paulghaddad/react-bubbles)
+
+
+
+
+
 # Computer Science
 
 ## Intro to Python and OOP
